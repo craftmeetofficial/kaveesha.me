@@ -1,11 +1,5 @@
 
 {
   "cleanUrls": true,
-  "trailingSlash": false,
-  "rewrites": [
-    {
-      "source": "/samples/:path*",
-      "destination": "/samples/:path*"
-    }
-  ]
+  "trailingSlash": false
 }
