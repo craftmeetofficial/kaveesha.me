@@ -1,0 +1,37 @@
+
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+
+  <!-- Main Portfolio -->
+  <url>
+    <loc>https://kaveeshame.vercel.app/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+
+  <!-- Sample Website 1 -->
+  <url>
+    <loc>https://kaveeshame.vercel.app/samples/nethmi-senanayake-portfolio</loc>
+    <priority>0.7</priority>
+  </url>
+
+  <!-- Sample Website 2 -->
+  <url>
+    <loc>https://kaveeshame.vercel.app/samples/ks-build-hardware-marketplace</loc>
+    <priority>0.7</priority>
+  </url>
+
+  <!-- Sample Website 3 -->
+  <url>
+    <loc>https://kaveeshame.vercel.app/samples/veridian-co-business-studio</loc>
+    <priority>0.7</priority>
+  </url>
+
+  <!-- Sample Website 4 -->
+  <url>
+    <loc>https://kaveeshame.vercel.app/samples/velvet-crumb-patisserie</loc>
+    <priority>0.7</priority>
+  </url>
+
+</urlset>
