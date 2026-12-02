@@ -1,0 +1,2024 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>K.S BUILD // HARDWARE MARKETPLACE — Sri Lanka PC Store</title>
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            ksGold: '#F5B800',
+            ksGoldHover: '#E0A800',
+            ksPriceOrange: '#F97316',
+            ksBlueLink: '#2563EB',
+            ksBlueHover: '#1D4ED8',
+            ksBadgeIndigo: '#5B5CE6',
+            ksSurface: '#F3F4F6',
+            ksBorder: '#E5E7EB',
+            ksText: '#1F2937',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: #FFFFFF;
+      color: #1F2937;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Product card frame matching Sri Lankan PC storefront active/hover gold border */
+    .pc-card {
+      background-color: #FFFFFF;
+      border: 1px solid transparent;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
+    }
+
+    .pc-card:hover,
+    .pc-card.is-selected {
+      border-color: #F5B800;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
+    }
+
+    /* Show full-width gold Add to cart button cleanly on active/selected card or on hover */
+    .pc-card .card-add-btn {
+      opacity: 0;
+      transform: translateY(4px);
+      transition: opacity 0.18s ease, transform 0.18s ease;
+    }
+
+    .pc-card:hover .card-add-btn,
+    .pc-card.is-selected .card-add-btn,
+    .pc-card:focus-within .card-add-btn {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (hover: none) {
+      .pc-card .card-add-btn {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="bg-white text-ksText min-h-screen flex flex-col">
+
+  <!-- Toast Notification Container (No native alert()) -->
+  <div
+    id="toastContainer"
+    class="fixed bottom-24 left-4 sm:left-auto sm:right-6 z-50 flex flex-col gap-2 max-w-sm w-[calc(100%-2rem)] sm:w-full pointer-events-none"
+    aria-live="polite"
+  ></div>
+
+  <!-- =====================================================================
+       1. TOP HEADER BAR (SHOP BY CATEGORY + SEARCH + HOTLINE + CART + AUTH)
+       ===================================================================== -->
+  <header id="top" class="sticky top-0 z-40 bg-white border-b border-ksBorder shadow-2xs">
+    <div class="max-w-[1440px] mx-auto px-3 sm:px-6 lg:px-8 py-3.5">
+      <div class="flex flex-wrap lg:flex-nowrap items-center justify-between gap-3 lg:gap-5">
+
+        <!-- Left: K.S Build Brand + SHOP BY CATEGORY Trigger -->
+        <div class="flex items-center gap-3 sm:gap-5 shrink-0">
+          <a
+            href="#top"
+            onclick="resetStorefrontView(); return false;"
+            class="flex items-center gap-2.5 group focus:outline-none"
+          >
+            <span class="w-9 h-9 rounded-md bg-ksGold text-slate-950 font-extrabold text-sm flex items-center justify-center shadow-2xs">
+              KS
+            </span>
+            <div class="leading-tight">
+              <span class="block font-extrabold text-sm sm:text-base tracking-tight text-slate-900">
+                K.S BUILD
+              </span>
+              <span class="block text-[10px] font-semibold uppercase tracking-wider text-slate-500">
+                Hardware Store
+              </span>
+            </div>
+          </a>
+
+          <!-- SHOP BY CATEGORY Dropdown Button -->
+          <div class="relative">
+            <button
+              type="button"
+              id="shopByCategoryBtn"
+              onclick="toggleCategoryMenu()"
+              class="flex items-center gap-2 py-2 px-2 rounded hover:bg-slate-50 text-xs sm:text-[13px] font-bold tracking-wide text-slate-900 uppercase transition cursor-pointer"
+            >
+              <span>SHOP BY CATEGORY</span>
+              <svg class="w-4 h-4 text-slate-700" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+
+            <!-- Dropdown Menu -->
+            <div
+              id="shopByCategoryDropdown"
+              class="hidden absolute left-0 mt-1.5 w-64 rounded-lg bg-white border border-ksBorder shadow-xl py-1.5 z-50"
+            >
+              <button
+                type="button"
+                onclick="jumpToSection('ALL')"
+                class="w-full text-left px-4 py-2 text-xs sm:text-sm font-semibold text-slate-800 hover:bg-amber-50 hover:text-amber-900 flex items-center justify-between"
+              >
+                <span>All PC Hardware</span>
+                <span class="text-xs text-slate-400">›</span>
+              </button>
+              <div class="my-1 border-t border-slate-100"></div>
+              <button
+                type="button"
+                onclick="jumpToSection('GRAPHIC CARD')"
+                class="w-full text-left px-4 py-2 text-xs sm:text-sm text-slate-700 hover:bg-amber-50 hover:text-amber-900 flex items-center justify-between"
+              >
+                <span>Graphic Cards (GPUs)</span>
+                <span class="text-xs text-slate-400">›</span>
+              </button>
+              <button
+                type="button"
+                onclick="jumpToSection('STORAGE')"
+                class="w-full text-left px-4 py-2 text-xs sm:text-sm text-slate-700 hover:bg-amber-50 hover:text-amber-900 flex items-center justify-between"
+              >
+                <span>Storage (NVMe, SSD &amp; HDD)</span>
+                <span class="text-xs text-slate-400">›</span>
+              </button>
+              <button
+                type="button"
+                onclick="jumpToSection('PROCESSORS & MOTHERBOARDS')"
+                class="w-full text-left px-4 py-2 text-xs sm:text-sm text-slate-700 hover:bg-amber-50 hover:text-amber-900 flex items-center justify-between"
+              >
+                <span>Processors, Motherboards &amp; RAM</span>
+                <span class="text-xs text-slate-400">›</span>
+              </button>
+              <button
+                type="button"
+                onclick="jumpToSection('POWER SUPPLIES & CASES')"
+                class="w-full text-left px-4 py-2 text-xs sm:text-sm text-slate-700 hover:bg-amber-50 hover:text-amber-900 flex items-center justify-between"
+              >
+                <span>Power Supplies &amp; Cases</span>
+                <span class="text-xs text-slate-400">›</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Center: Search Bar ("All" dropdown + "I'm shopping for..." + Gold Search Button) -->
+        <form
+          onsubmit="handleSearchSubmit(event)"
+          class="order-3 lg:order-2 w-full lg:flex-1 max-w-2xl"
+        >
+          <div class="flex items-stretch h-10 sm:h-11 rounded-md border border-slate-300 bg-white overflow-hidden focus-within:border-ksGold focus-within:ring-2 focus-within:ring-ksGold/30">
+            <select
+              id="headerSearchCategory"
+              aria-label="Select category"
+              onchange="handleSearchFilterChange()"
+              class="bg-white text-slate-700 text-xs sm:text-[13px] font-medium px-2.5 sm:px-3 border-r border-slate-200 focus:outline-none cursor-pointer shrink-0"
+            >
+              <option value="All">All</option>
+              <option value="Graphic Cards">Graphic Cards</option>
+              <option value="Processors">Processors</option>
+              <option value="Motherboards">Motherboards</option>
+              <option value="RAM & Storage">RAM &amp; Storage</option>
+              <option value="Power Supplies">Power Supplies</option>
+              <option value="Cases & Cooling">Cases &amp; Cooling</option>
+              <option value="Monitors & Peripherals">Monitors &amp; Peripherals</option>
+            </select>
+
+            <input
+              id="headerSearchInput"
+              type="text"
+              oninput="handleSearchFilterChange()"
+              placeholder="I'm shopping for..."
+              aria-label="I'm shopping for"
+              class="flex-1 min-w-0 px-3 sm:px-3.5 text-xs sm:text-sm text-slate-900 placeholder-slate-400 bg-white focus:outline-none"
+            />
+
+            <button
+              type="button"
+              id="headerClearSearchBtn"
+              onclick="clearHeaderSearch()"
+              title="Clear search"
+              class="hidden px-2 text-slate-400 hover:text-slate-700 text-xs font-bold"
+            >
+              ✕
+            </button>
+
+            <button
+              type="submit"
+              class="bg-ksGold hover:bg-ksGoldHover text-slate-900 font-semibold text-xs sm:text-sm px-4 sm:px-6 transition cursor-pointer shrink-0"
+            >
+              Search
+            </button>
+          </div>
+        </form>
+
+        <!-- Right: Hotline + Cart Badge + Log in / Register -->
+        <div class="order-2 lg:order-3 flex items-center gap-3 sm:gap-5 shrink-0">
+          <!-- Hotline Block -->
+          <a
+            href="tel:+94112755700"
+            class="hidden md:flex items-center gap-2.5 text-left group"
+          >
+            <svg class="w-6 h-6 text-slate-800 group-hover:text-amber-600 transition shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+            </svg>
+            <div class="leading-tight">
+              <span class="block text-[11px] font-medium text-slate-500">Hotline</span>
+              <span class="block text-xs sm:text-[13px] font-extrabold text-slate-900">(94) 112 755 700</span>
+            </div>
+          </a>
+
+          <!-- Cart Icon with Amber/Orange Item Count Badge -->
+          <button
+            type="button"
+            onclick="toggleCartDrawer(true)"
+            aria-label="Shopping Cart"
+            class="relative p-1.5 rounded-md hover:bg-slate-100 transition cursor-pointer"
+          >
+            <svg class="w-6 h-6 text-slate-900" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+            </svg>
+            <span
+              id="headerCartBadge"
+              class="absolute -top-0.5 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-amber-500 text-white text-[10px] font-bold flex items-center justify-center shadow-2xs"
+            >
+              0
+            </span>
+          </button>
+
+          <!-- Log in / Register Block -->
+          <button
+            type="button"
+            onclick="openAuthModal()"
+            class="flex items-center gap-2 text-left hover:bg-slate-50 py-1 px-1.5 rounded-md transition cursor-pointer"
+          >
+            <svg class="w-6 h-6 text-slate-800 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5.121 17.804A13.937 13.937 0 0112 16c2.5 0 4.847.655 6.879 1.804M15 10a3 3 0 11-6 0 3 3 0 016 0zm6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            <div class="leading-tight hidden sm:block">
+              <span id="authHeaderLabel" class="block text-xs font-bold text-slate-800">Log in</span>
+              <span id="authHeaderSub" class="block text-[11px] font-semibold text-slate-500">Register</span>
+            </div>
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Subtle Utility Strip: Currency (LKR / USD) + Active Search/Filter Status -->
+    <div id="utilitySubbar" class="border-t border-slate-100 bg-slate-50/80">
+      <div class="max-w-[1440px] mx-auto px-3 sm:px-6 lg:px-8 py-1.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+        <div id="searchFilterNotice" class="flex items-center gap-2 text-slate-600">
+          <span>All prices shown in Sri Lankan Rupees (Rs:). 3-installment KOKO available on eligible items.</span>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <span class="text-slate-500 font-medium">Currency:</span>
+          <button
+            type="button"
+            id="btnCurrencyLKR"
+            onclick="setCurrencyMode('LKR')"
+            class="px-2 py-0.5 rounded font-bold bg-ksGold text-slate-950 cursor-pointer"
+          >
+            LKR (Rs)
+          </button>
+          <button
+            type="button"
+            id="btnCurrencyUSD"
+            onclick="setCurrencyMode('USD')"
+            class="px-2 py-0.5 rounded font-semibold text-slate-600 hover:bg-slate-200/70 cursor-pointer"
+          >
+            USD ($)
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       2. MAIN STOREFRONT SECTIONS (GRAPHIC CARD, STORAGE, CPU/MB, PSU/CASE)
+       ===================================================================== -->
+  <main id="storefrontMain" class="flex-1 max-w-[1440px] w-full mx-auto px-3 sm:px-6 lg:px-8 py-6 space-y-10">
+    <!-- Sections rendered dynamically via JavaScript -->
+  </main>
+
+  <!-- Search / Filtered Results Section (Shown when searching or using "View All" filter) -->
+  <section
+    id="filteredResultsSection"
+    class="hidden max-w-[1440px] w-full mx-auto px-3 sm:px-6 lg:px-8 py-6"
+  >
+    <div class="bg-ksSurface px-4 py-2.5 flex items-center justify-between gap-3 mb-5">
+      <h2 id="filteredSectionTitle" class="text-sm sm:text-base font-bold uppercase tracking-wide text-slate-800">
+        SEARCH RESULTS
+      </h2>
+      <button
+        type="button"
+        onclick="resetStorefrontView()"
+        class="text-xs sm:text-sm font-medium text-slate-700 hover:text-slate-950 underline cursor-pointer"
+      >
+        Back to All Sections
+      </button>
+    </div>
+
+    <div
+      id="filteredProductsGrid"
+      class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4"
+    ></div>
+
+    <div
+      id="filteredEmptyState"
+      class="hidden text-center py-14 border border-ksBorder rounded-lg bg-slate-50/50 space-y-3"
+    >
+      <p class="text-sm font-semibold text-slate-800">No PC parts matched your search or category filter.</p>
+      <button
+        type="button"
+        onclick="resetStorefrontView()"
+        class="px-4 py-2 rounded bg-ksGold hover:bg-ksGoldHover text-slate-950 text-xs sm:text-sm font-bold cursor-pointer"
+      >
+        Show All Hardware
+      </button>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       3. FOOTER
+       ===================================================================== -->
+  <footer class="mt-auto border-t border-ksBorder bg-slate-50">
+    <div class="max-w-[1440px] mx-auto px-3 sm:px-6 lg:px-8 py-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 text-xs sm:text-sm">
+      <div>
+        <div class="font-extrabold text-slate-900 uppercase tracking-wide mb-2">
+          K.S BUILD // HARDWARE MARKETPLACE
+        </div>
+        <p class="text-slate-600 leading-relaxed">
+          Sri Lankan PC components, graphic cards, NVMe storage, motherboards, and power supplies with official brand warranties and 3-part KOKO installments.
+        </p>
+      </div>
+
+      <div>
+        <div class="font-bold text-slate-900 uppercase tracking-wide mb-2">Categories</div>
+        <ul class="space-y-1.5 text-slate-600">
+          <li><button type="button" onclick="jumpToSection('GRAPHIC CARD')" class="hover:text-ksBlueLink cursor-pointer">Graphic Card</button></li>
+          <li><button type="button" onclick="jumpToSection('STORAGE')" class="hover:text-ksBlueLink cursor-pointer">Storage (SSD &amp; HDD)</button></li>
+          <li><button type="button" onclick="jumpToSection('PROCESSORS & MOTHERBOARDS')" class="hover:text-ksBlueLink cursor-pointer">Processors &amp; Motherboards</button></li>
+          <li><button type="button" onclick="jumpToSection('POWER SUPPLIES & CASES')" class="hover:text-ksBlueLink cursor-pointer">Power Supplies &amp; Cases</button></li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="font-bold text-slate-900 uppercase tracking-wide mb-2">Hotline &amp; Support</div>
+        <p class="text-slate-700 font-semibold">Hotline: (94) 112 755 700</p>
+        <p class="text-slate-600 mt-1">Island-wide courier delivery across Sri Lanka.</p>
+        <p class="text-slate-600 mt-1">Promo Code: <span class="font-bold text-slate-900 bg-amber-100 px-1.5 py-0.5 rounded">CRAFT10</span> (10% off)</p>
+      </div>
+
+      <div>
+        <div class="font-bold text-slate-900 uppercase tracking-wide mb-2">Installments &amp; Account</div>
+        <p class="text-slate-600 leading-relaxed">
+          Split eligible orders into <span class="font-semibold text-slate-800">3 X</span> interest-free installments with <span class="font-bold text-indigo-700">KOKO</span>.
+        </p>
+        <button
+          type="button"
+          onclick="openAuthModal()"
+          class="mt-2.5 inline-block text-xs font-bold text-ksBlueLink hover:underline cursor-pointer"
+        >
+          Log in / Register Builder Account ›
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       4. FLOATING BOTTOM-RIGHT CHAT/SOCIAL STACK & BACK-TO-TOP BUTTON
+       ===================================================================== -->
+  <div class="fixed bottom-4 right-4 z-30 flex flex-col items-end gap-2.5">
+    <!-- Quick Chat / Messenger / WhatsApp Stack -->
+    <div class="rounded-lg bg-slate-900 text-white shadow-lg overflow-hidden flex flex-col divide-y divide-slate-800 border border-slate-700/60">
+      <button
+        type="button"
+        onclick="showToast('Live PC Support online: Call (94) 112 755 700 or open K.S Build help.', 'info')"
+        title="Live Chat Support"
+        class="w-9 h-9 flex items-center justify-center hover:bg-slate-800 transition cursor-pointer"
+      >
+        <svg class="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M12 2C6.48 2 2 6.14 2 11.25c0 2.91 1.45 5.51 3.72 7.2V22l3.4-1.87c.9.25 1.87.37 2.88.37 5.52 0 10-4.14 10-9.25S17.52 2 12 2zm1.09 12.45l-2.55-2.72-4.98 2.72 5.48-5.82 2.61 2.72 4.92-2.72-5.49 5.82z" />
+        </svg>
+      </button>
+      <button
+        type="button"
+        onclick="showToast('WhatsApp Desk: +94 112 755 700 — Ready for GPU & build inquiries.', 'info')"
+        title="WhatsApp Support"
+        class="w-9 h-9 bg-emerald-500 hover:bg-emerald-400 text-white flex items-center justify-center transition cursor-pointer"
+      >
+        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.06 2.88 1.21 3.08c.15.2 2.09 3.19 5.06 4.47.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z" />
+        </svg>
+      </button>
+      <button
+        type="button"
+        onclick="showToast('K.S Build Community Page — Check out latest custom rigs!', 'info')"
+        title="Community Page"
+        class="w-9 h-9 bg-blue-600 hover:bg-blue-500 text-white flex items-center justify-center transition cursor-pointer font-extrabold text-sm"
+      >
+        f
+      </button>
+    </div>
+
+    <!-- Back to Top Button (matches bottom-right dark circle in screenshot) -->
+    <a
+      href="#top"
+      aria-label="Scroll back to top"
+      class="w-10 h-10 rounded-full bg-slate-900 hover:bg-slate-800 text-white shadow-lg flex items-center justify-center transition"
+    >
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7" />
+      </svg>
+    </a>
+  </div>
+
+  <!-- =====================================================================
+       5. SLIDE-OVER SHOPPING CART DRAWER
+       ===================================================================== -->
+  <div
+    id="cartDrawerBackdrop"
+    onclick="toggleCartDrawer(false)"
+    class="fixed inset-0 z-50 hidden bg-black/50"
+  ></div>
+
+  <aside
+    id="cartDrawer"
+    aria-label="Shopping Cart Drawer"
+    class="fixed top-0 right-0 bottom-0 z-50 w-full max-w-md bg-white border-l border-ksBorder shadow-2xl flex flex-col translate-x-full transition-transform duration-300"
+  >
+    <!-- Drawer Header -->
+    <div class="px-5 py-4 bg-ksSurface border-b border-ksBorder flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <span class="font-bold text-sm sm:text-base uppercase tracking-wide text-slate-900">
+          Shopping Cart
+        </span>
+        <span id="drawerItemCountPill" class="text-xs font-bold px-2 py-0.5 rounded-full bg-ksGold text-slate-950">
+          0
+        </span>
+      </div>
+      <button
+        type="button"
+        onclick="toggleCartDrawer(false)"
+        aria-label="Close cart"
+        class="p-1.5 rounded text-slate-500 hover:text-slate-900 hover:bg-slate-200/60 cursor-pointer"
+      >
+        ✕
+      </button>
+    </div>
+
+    <!-- Cart Line Items -->
+    <div id="cartDrawerItems" class="flex-1 overflow-y-auto p-4 sm:p-5 space-y-3"></div>
+
+    <!-- Promo + Totals + Checkout -->
+    <div class="p-4 sm:p-5 bg-slate-50 border-t border-ksBorder space-y-3.5">
+      <div>
+        <label for="promoInput" class="block text-xs font-semibold text-slate-700 mb-1">
+          Promo Code (Use <span class="font-bold text-slate-900 bg-amber-100 px-1 rounded">CRAFT10</span> for 10% off)
+        </label>
+        <div class="flex gap-2">
+          <input
+            id="promoInput"
+            type="text"
+            placeholder="CRAFT10"
+            class="flex-1 rounded border border-slate-300 bg-white px-3 py-1.5 text-xs sm:text-sm uppercase text-slate-900 focus:outline-none focus:border-ksGold"
+          />
+          <button
+            type="button"
+            onclick="applyPromo()"
+            class="px-3.5 py-1.5 rounded bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-semibold cursor-pointer"
+          >
+            Apply
+          </button>
+        </div>
+        <p id="promoStatusMsg" class="hidden text-xs mt-1 font-medium"></p>
+      </div>
+
+      <div class="space-y-1.5 text-xs sm:text-sm border-t border-slate-200 pt-3">
+        <div class="flex justify-between text-slate-600">
+          <span>Subtotal</span>
+          <span id="drawerSubtotal" class="font-semibold text-slate-900">Rs:0.00</span>
+        </div>
+        <div id="drawerDiscountRow" class="hidden justify-between text-emerald-700 font-medium">
+          <span>Discount (CRAFT10 - 10%)</span>
+          <span id="drawerDiscountVal">-Rs:0.00</span>
+        </div>
+        <div class="flex justify-between text-slate-600">
+          <span>Delivery</span>
+          <span id="drawerShippingVal" class="font-medium text-slate-800">Rs:0.00</span>
+        </div>
+        <div class="flex justify-between text-sm sm:text-base font-extrabold text-slate-900 pt-2 border-t border-slate-200">
+          <span>Total</span>
+          <span id="drawerTotalVal" class="text-ksPriceOrange">Rs:0.00</span>
+        </div>
+        <p id="drawerKokoNote" class="text-[11px] text-slate-500">
+          or 3 X <span id="drawerKokoEach" class="font-semibold text-slate-800">Rs:0.00</span> with <span class="font-bold text-indigo-700">KOKO</span>
+        </p>
+      </div>
+
+      <button
+        type="button"
+        id="drawerCheckoutBtn"
+        onclick="openCheckoutModal()"
+        disabled
+        class="w-full py-2.5 rounded bg-ksGold hover:bg-ksGoldHover disabled:opacity-40 disabled:cursor-not-allowed text-slate-950 font-bold text-sm transition cursor-pointer"
+      >
+        Proceed to Checkout
+      </button>
+    </div>
+  </aside>
+
+  <!-- =====================================================================
+       6. MODALS: QUICK VIEW SPECS, KOKO INSTALLMENTS, AUTH & CHECKOUT
+       ===================================================================== -->
+  <div
+    id="modalBackdrop"
+    onclick="closeModal(event)"
+    class="fixed inset-0 z-50 hidden bg-black/55 items-center justify-center p-3 sm:p-6 overflow-y-auto"
+  >
+    <div
+      class="w-full max-w-2xl rounded-lg bg-white border border-ksBorder shadow-2xl overflow-hidden my-auto"
+      onclick="event.stopPropagation()"
+    >
+      <div class="h-1 w-full bg-ksGold"></div>
+      <div id="modalBodyContent" class="p-5 sm:p-6 max-h-[88vh] overflow-y-auto"></div>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * =========================================================================
+     * K.S BUILD // SRI LANKAN PC STOREFRONT DATA & STATE
+     * =========================================================================
+     */
+    const USD_RATE = 300; // 1 USD = 300 LKR for optional display toggle
+
+    const SECTIONS_CONFIG = [
+      { id: 'GRAPHIC CARD', title: 'GRAPHIC CARD', categories: ['Graphic Cards'] },
+      { id: 'STORAGE', title: 'STORAGE', categories: ['RAM & Storage'] },
+      { id: 'PROCESSORS & MOTHERBOARDS', title: 'PROCESSORS & MOTHERBOARDS', categories: ['Processors', 'Motherboards'] },
+      { id: 'POWER SUPPLIES & CASES', title: 'POWER SUPPLIES & CASES', categories: ['Power Supplies', 'Cases & Cooling', 'Monitors & Peripherals'] },
+    ];
+
+    // Sri Lankan PC hardware items with LKR prices, struck-through original prices,
+    // discount badges (-2%, -3%, etc.), 3x KOKO installment math, and warranty text.
+    const PRODUCTS = [
+      // --- GRAPHIC CARD ---
+      {
+        id: 'gpu-msi-rtx5050-shadow',
+        section: 'GRAPHIC CARD',
+        category: 'Graphic Cards',
+        title: 'MSI GEFORCE RTX 5050 SHADOW 2X OC 8GB GDDR7X GRAPHICS CARD (3 YEARS WARRANTY)',
+        brand: 'MSI',
+        priceLKR: 155000,
+        originalPriceLKR: 160430,
+        discountPct: 3,
+        kokoThreePartLKR: 57866.67,
+        inStock: true,
+        rating: 4.8,
+        specTag: '8GB GDDR7X • Dual Fan OC',
+        warranty: '3 Years Official Warranty',
+        compatibility: 'PCIe x16 slot; recommended 550W+ 80+ Bronze/Gold PSU.',
+        description: 'Compact dual-fan MSI Shadow 2X OC design delivering smooth high-FPS gaming and modern ray-tracing acceleration.',
+        specs: {
+          Brand: 'MSI',
+          Memory: '8GB GDDR7X',
+          Cooling: 'SHADOW 2X Dual Axial Fan',
+          Warranty: '3 Years Warranty',
+          Interface: 'PCI Express x16',
+        },
+      },
+      {
+        id: 'gpu-msi-rtx5050-ventus',
+        section: 'GRAPHIC CARD',
+        category: 'Graphic Cards',
+        title: 'MSI GEFORCE RTX5050 VENTUS 2X OC 8GB GDDR7X GRAPHICS CARD (3 YEARS WARRANTY)',
+        brand: 'MSI',
+        priceLKR: 162000,
+        originalPriceLKR: 167670,
+        discountPct: 3,
+        kokoThreePartLKR: 60480.00,
+        inStock: true,
+        rating: 4.8,
+        specTag: '8GB GDDR7X • VENTUS 2X OC',
+        warranty: '3 Years Official Warranty',
+        compatibility: 'PCIe x16 slot; recommended 550W+ PSU with 8-pin power.',
+        description: 'Reinforced backplate and TORX dual-fan cooling engineered for consistent boost clocks in daily gaming rigs.',
+        specs: {
+          Brand: 'MSI',
+          Memory: '8GB GDDR7X',
+          Cooling: 'VENTUS 2X Dual Fan + Backplate',
+          Warranty: '3 Years Warranty',
+          Interface: 'PCI Express x16',
+        },
+      },
+      {
+        id: 'gpu-msi-rtx5060-shadow',
+        section: 'GRAPHIC CARD',
+        category: 'Graphic Cards',
+        title: 'MSI RTX 5060 SHADOW 2X OC 8GB GDDR7X BRAND NEW GRAPHIC CARD ( 03 YEARS WARRANTY )',
+        brand: 'MSI',
+        priceLKR: 186500,
+        originalPriceLKR: 193030,
+        discountPct: 3,
+        kokoThreePartLKR: 69626.67,
+        inStock: true,
+        rating: 4.9,
+        specTag: '8GB GDDR7X • 1080p/1440p',
+        warranty: '03 Years Warranty',
+        compatibility: 'Fits compact & mid-tower cases; recommended 600W+ PSU.',
+        description: 'Next-gen RTX 5060 Shadow 2X OC with fast GDDR7X memory bandwidth for high-refresh esports and AAA titles.',
+        specs: {
+          Brand: 'MSI',
+          Memory: '8GB GDDR7X',
+          Cooling: 'SHADOW 2X OC Dual Fan',
+          Warranty: '03 Years Warranty',
+          Condition: 'Brand New Sealed',
+        },
+      },
+      {
+        id: 'gpu-pny-rtx3050-verto',
+        section: 'GRAPHIC CARD',
+        category: 'Graphic Cards',
+        title: 'PNY GEFORCE RTX™ 3050 6GB VERTO BRAND NEW DUAL FAN GRAPHIC CARD ( 01 YEAR WARRANTY )',
+        brand: 'PNY',
+        priceLKR: 96000,
+        originalPriceLKR: 98000,
+        discountPct: 2,
+        kokoThreePartLKR: 35840.00,
+        inStock: true,
+        rating: 4.6,
+        specTag: '6GB GDDR6 • Dual Fan',
+        warranty: '01 Year Warranty',
+        compatibility: 'Low power draw; ideal upgrade for entry-level & office-to-gaming PCs.',
+        description: 'Reliable PNY Verto dual-fan graphics card offering ray tracing, DLSS support, and clean multi-display output.',
+        specs: {
+          Brand: 'PNY',
+          Memory: '6GB GDDR6',
+          Cooling: 'Dual Fan Verto Shroud',
+          Warranty: '01 Year Warranty',
+          Condition: 'Brand New',
+        },
+      },
+      {
+        id: 'gpu-msi-rtx3050-ventus',
+        section: 'GRAPHIC CARD',
+        category: 'Graphic Cards',
+        title: 'MSI GEFORCE RTX3050 VENTUS 2X 6GB OC BRAND NEW GRAPHICS CARD ( 03 YEARS WARRANTY )',
+        brand: 'MSI',
+        priceLKR: 122000,
+        originalPriceLKR: 126270,
+        discountPct: 3,
+        kokoThreePartLKR: 45546.67,
+        inStock: true,
+        rating: 4.7,
+        specTag: '6GB GDDR6 • VENTUS 2X OC',
+        warranty: '03 Years Warranty',
+        compatibility: 'Compact dual-fan layout; fits most micro-ATX and mid-tower cabinets.',
+        description: 'Factory-overclocked MSI Ventus 2X 6GB graphics card with 3-year coverage for reliable everyday performance.',
+        specs: {
+          Brand: 'MSI',
+          Memory: '6GB GDDR6',
+          Cooling: 'VENTUS 2X Dual Fan',
+          Warranty: '03 Years Warranty',
+          Condition: 'Brand New',
+        },
+      },
+      {
+        id: 'gpu-asus-rtx4070-super',
+        section: 'GRAPHIC CARD',
+        category: 'Graphic Cards',
+        title: 'ASUS DUAL GEFORCE RTX 4070 SUPER 12GB GDDR6X GRAPHICS CARD ( 03 YEARS WARRANTY )',
+        brand: 'ASUS',
+        priceLKR: 245000,
+        originalPriceLKR: 255200,
+        discountPct: 4,
+        kokoThreePartLKR: 91466.67,
+        inStock: true,
+        rating: 4.9,
+        specTag: '12GB GDDR6X • 1440p Ultra',
+        warranty: '03 Years Warranty',
+        compatibility: 'Recommended 700W+ 80+ Gold PSU; 2.56-slot design.',
+        description: 'Strong 1440p frame rates with Axial-tech fans and dual-ball bearings for extended longevity.',
+        specs: {
+          Brand: 'ASUS',
+          Memory: '12GB GDDR6X',
+          Cooling: 'Dual Axial-Tech Fans',
+          Warranty: '03 Years Warranty',
+          BusWidth: '192-bit',
+        },
+      },
+
+      // --- STORAGE ---
+      {
+        id: 'ssd-samsung-990pro-1tb',
+        section: 'STORAGE',
+        category: 'RAM & Storage',
+        title: 'SAMSUNG 990 PRO 1TB PCIe GEN 4.0 X4 NVMe M.2 SSD ( 05 YEARS WARRANTY )',
+        brand: 'Samsung',
+        priceLKR: 36500,
+        originalPriceLKR: 38020,
+        discountPct: 4,
+        kokoThreePartLKR: 13626.67,
+        inStock: true,
+        rating: 4.9,
+        specTag: '1TB • Up to 7,450 MB/s',
+        warranty: '05 Years Warranty',
+        compatibility: 'M.2 2280 PCIe 4.0 x4 slot (backward compatible with PCIe 3.0).',
+        description: 'Flagship PCIe 4.0 NVMe SSD delivering rapid boot times, fast game loads, and sustained creator throughput.',
+        specs: {
+          Brand: 'Samsung',
+          Capacity: '1TB',
+          Interface: 'PCIe Gen 4.0 x4 NVMe 2.0',
+          ReadSpeed: 'Up to 7,450 MB/s',
+          Warranty: '05 Years Warranty',
+        },
+      },
+      {
+        id: 'ssd-samsung-990pro-2tb',
+        section: 'STORAGE',
+        category: 'RAM & Storage',
+        title: 'SAMSUNG 990 PRO 2TB PCIe GEN 4.0 X4 NVMe M.2 SSD ( 05 YEARS WARRANTY )',
+        brand: 'Samsung',
+        priceLKR: 58500,
+        originalPriceLKR: 60310,
+        discountPct: 3,
+        kokoThreePartLKR: 21840.00,
+        inStock: true,
+        rating: 4.9,
+        specTag: '2TB • Up to 7,450 MB/s',
+        warranty: '05 Years Warranty',
+        compatibility: 'M.2 2280 PCIe 4.0 x4 slot; ideal for OS + large game/video libraries.',
+        description: 'High-capacity 2TB NVMe SSD with DRAM cache and smart thermal control for heavy workstations.',
+        specs: {
+          Brand: 'Samsung',
+          Capacity: '2TB',
+          Interface: 'PCIe Gen 4.0 x4 NVMe 2.0',
+          ReadSpeed: 'Up to 7,450 MB/s',
+          Warranty: '05 Years Warranty',
+        },
+      },
+      {
+        id: 'ssd-corsair-mp600-1tb',
+        section: 'STORAGE',
+        category: 'RAM & Storage',
+        title: 'CORSAIR MP600 CORE XT 1TB PCIe GEN4 X4 NVMe M.2 SSD ( 03 YEARS WARRANTY )',
+        brand: 'Corsair',
+        priceLKR: 26500,
+        originalPriceLKR: 27320,
+        discountPct: 3,
+        kokoThreePartLKR: 9893.33,
+        inStock: true,
+        rating: 4.7,
+        specTag: '1TB • 5,000 MB/s Read',
+        warranty: '03 Years Warranty',
+        compatibility: 'Standard M.2 2280 slot for desktops and compatible laptops.',
+        description: 'Value-focused high-density 3D TLC NAND NVMe storage for fast everyday responsiveness.',
+        specs: {
+          Brand: 'Corsair',
+          Capacity: '1TB',
+          Interface: 'PCIe Gen 4.0 x4 NVMe',
+          ReadSpeed: 'Up to 5,000 MB/s',
+          Warranty: '03 Years Warranty',
+        },
+      },
+      {
+        id: 'hdd-wd-blue-2tb',
+        section: 'STORAGE',
+        category: 'RAM & Storage',
+        title: 'WESTERN DIGITAL WD BLUE 2TB 3.5" SATA 6GB/S 7200RPM DESKTOP HDD ( 02 YEARS WARRANTY )',
+        brand: 'Western Digital',
+        priceLKR: 22800,
+        originalPriceLKR: 23505,
+        discountPct: 3,
+        kokoThreePartLKR: 8512.00,
+        inStock: true,
+        rating: 4.6,
+        specTag: '2TB 3.5" • 7200RPM SATA',
+        warranty: '02 Years Warranty',
+        compatibility: '3.5-inch drive bay + SATA data & power cables.',
+        description: 'Dependable 2TB bulk storage drive for raw footage archives, backups, and media collections.',
+        specs: {
+          Brand: 'Western Digital',
+          Capacity: '2TB',
+          FormFactor: '3.5-inch Internal HDD',
+          Interface: 'SATA 6Gb/s',
+          Warranty: '02 Years Warranty',
+        },
+      },
+      {
+        id: 'ssd-kingston-nv2-500gb',
+        section: 'STORAGE',
+        category: 'RAM & Storage',
+        title: 'KINGSTON NV2 500GB PCIe 4.0 NVMe M.2 2280 INTERNAL SSD ( 03 YEARS WARRANTY )',
+        brand: 'Kingston',
+        priceLKR: 14500,
+        originalPriceLKR: 14950,
+        discountPct: 3,
+        kokoThreePartLKR: 5413.33,
+        inStock: true,
+        rating: 4.6,
+        specTag: '500GB • Gen4 M.2 2280',
+        warranty: '03 Years Warranty',
+        compatibility: 'M.2 2280 slot; great boot drive upgrade for budget builds.',
+        description: 'Single-sided M.2 2280 NVMe SSD that upgrades older SATA systems to snappy NVMe speeds.',
+        specs: {
+          Brand: 'Kingston',
+          Capacity: '500GB',
+          Interface: 'PCIe 4.0 x4 NVMe',
+          FormFactor: 'M.2 2280',
+          Warranty: '03 Years Warranty',
+        },
+      },
+
+      // --- PROCESSORS & MOTHERBOARDS ---
+      {
+        id: 'cpu-amd-ryzen-7600',
+        section: 'PROCESSORS & MOTHERBOARDS',
+        category: 'Processors',
+        title: 'AMD RYZEN 5 7600 6-CORE 12-THREAD AM5 PROCESSOR W/ WRAITH STEALTH ( 03 YEARS WARRANTY )',
+        brand: 'AMD',
+        priceLKR: 68500,
+        originalPriceLKR: 70620,
+        discountPct: 3,
+        kokoThreePartLKR: 25573.33,
+        inStock: true,
+        rating: 4.9,
+        specTag: '6 Cores / 12T • AM5 DDR5',
+        warranty: '03 Years Warranty',
+        compatibility: 'Socket AM5 (B650 / B850 / X670 / X870) + DDR5 memory.',
+        description: 'Popular AM5 gaming and productivity processor with high boost clocks and included cooler.',
+        specs: {
+          Brand: 'AMD',
+          Socket: 'AM5',
+          CoresThreads: '6 Cores / 12 Threads',
+          BoostClock: 'Up to 5.1 GHz',
+          Warranty: '03 Years Warranty',
+        },
+      },
+      {
+        id: 'cpu-intel-i5-14400f',
+        section: 'PROCESSORS & MOTHERBOARDS',
+        category: 'Processors',
+        title: 'INTEL CORE i5-14400F 10-CORE (6P+4E) LGA1700 DESKTOP PROCESSOR ( 03 YEARS WARRANTY )',
+        brand: 'Intel',
+        priceLKR: 54000,
+        originalPriceLKR: 55670,
+        discountPct: 3,
+        kokoThreePartLKR: 20160.00,
+        inStock: true,
+        rating: 4.7,
+        specTag: '10 Cores • LGA1700',
+        warranty: '03 Years Warranty',
+        compatibility: 'LGA1700 motherboard (H610/B660/B760); requires dedicated GPU.',
+        description: 'Balanced 10-core processor delivering strong gaming and multitasking value on LGA1700.',
+        specs: {
+          Brand: 'Intel',
+          Socket: 'LGA1700',
+          CoresThreads: '10 Cores (6P + 4E) / 16 Threads',
+          TurboClock: 'Up to 4.7 GHz',
+          Warranty: '03 Years Warranty',
+        },
+      },
+      {
+        id: 'mb-msi-b650m-gaming',
+        section: 'PROCESSORS & MOTHERBOARDS',
+        category: 'Motherboards',
+        title: 'MSI PRO B650M-A WIFI DDR5 AM5 MICRO-ATX MOTHERBOARD ( 03 YEARS WARRANTY )',
+        brand: 'MSI',
+        priceLKR: 59500,
+        originalPriceLKR: 61340,
+        discountPct: 3,
+        kokoThreePartLKR: 22213.33,
+        inStock: true,
+        rating: 4.8,
+        specTag: 'AM5 mATX • DDR5 + WiFi',
+        warranty: '03 Years Warranty',
+        compatibility: 'Supports AMD Ryzen 7000 / 8000 / 9000 series CPUs & DDR5 DIMMs.',
+        description: 'Feature-packed B650M motherboard with Wi-Fi, 2.5G LAN, M.2 Shield Frozr, and solid VRM cooling.',
+        specs: {
+          Brand: 'MSI',
+          Socket: 'AM5 (B650)',
+          FormFactor: 'Micro-ATX',
+          Memory: '4x DDR5 Slots',
+          Warranty: '03 Years Warranty',
+        },
+      },
+      {
+        id: 'ram-corsair-vengeance-32gb-ddr5',
+        section: 'PROCESSORS & MOTHERBOARDS',
+        category: 'RAM & Storage',
+        title: 'CORSAIR VENGEANCE 32GB (2X16GB) DDR5 6000MHZ CL36 DESKTOP RAM ( 03 YEARS WARRANTY )',
+        brand: 'Corsair',
+        priceLKR: 39500,
+        originalPriceLKR: 40720,
+        discountPct: 3,
+        kokoThreePartLKR: 14746.67,
+        inStock: true,
+        rating: 4.8,
+        specTag: '32GB (2x16GB) • DDR5-6000',
+        warranty: '03 Years Warranty',
+        compatibility: 'DDR5 DIMM slots; supports Intel XMP 3.0 & AMD EXPO.',
+        description: 'High-speed 32GB dual-channel DDR5 kit tuned for responsive gaming and multitasking.',
+        specs: {
+          Brand: 'Corsair',
+          Capacity: '32GB (2 x 16GB)',
+          Speed: 'DDR5-6000 MT/s',
+          Latency: 'CL36',
+          Warranty: '03 Years Warranty',
+        },
+      },
+
+      // --- POWER SUPPLIES & CASES ---
+      {
+        id: 'psu-corsair-cx650-80plus',
+        section: 'POWER SUPPLIES & CASES',
+        category: 'Power Supplies',
+        title: 'CORSAIR CX650 650W 80 PLUS BRONZE ATX POWER SUPPLY ( 03 YEARS WARRANTY )',
+        brand: 'Corsair',
+        priceLKR: 23500,
+        originalPriceLKR: 24225,
+        discountPct: 3,
+        kokoThreePartLKR: 8773.33,
+        inStock: true,
+        rating: 4.7,
+        specTag: '650W • 80+ Bronze',
+        warranty: '03 Years Warranty',
+        compatibility: 'Standard ATX PSU bay; supports midrange GPU builds.',
+        description: 'Consistent 650W continuous power output with low-noise 120mm thermally controlled fan.',
+        specs: {
+          Brand: 'Corsair',
+          Wattage: '650W',
+          Rating: '80 PLUS Bronze',
+          FormFactor: 'ATX',
+          Warranty: '03 Years Warranty',
+        },
+      },
+      {
+        id: 'psu-msi-mag-a750gl',
+        section: 'POWER SUPPLIES & CASES',
+        category: 'Power Supplies',
+        title: 'MSI MAG A750GL PCIE5 750W 80 PLUS GOLD FULLY MODULAR PSU ( 05 YEARS WARRANTY )',
+        brand: 'MSI',
+        priceLKR: 38500,
+        originalPriceLKR: 39690,
+        discountPct: 3,
+        kokoThreePartLKR: 14373.33,
+        inStock: true,
+        rating: 4.9,
+        specTag: '750W • 80+ Gold Modular',
+        warranty: '05 Years Warranty',
+        compatibility: 'ATX 3.0 / PCIe 5.0 ready with 16-pin 12VHPWR cable.',
+        description: 'Compact 140mm length fully modular Gold PSU with flat cables for clean cable management.',
+        specs: {
+          Brand: 'MSI',
+          Wattage: '750W',
+          Rating: '80 PLUS Gold (Fully Modular)',
+          Standard: 'ATX 3.0 / PCIe 5.0',
+          Warranty: '05 Years Warranty',
+        },
+      },
+      {
+        id: 'case-msi-mag-forge-112r',
+        section: 'POWER SUPPLIES & CASES',
+        category: 'Cases & Cooling',
+        title: 'MSI MAG FORGE 112R ARGB TEMPERED GLASS MID-TOWER GAMING CASE ( 01 YEAR WARRANTY )',
+        brand: 'MSI',
+        priceLKR: 24800,
+        originalPriceLKR: 25565,
+        discountPct: 3,
+        kokoThreePartLKR: 9258.67,
+        inStock: true,
+        rating: 4.7,
+        specTag: '4x ARGB Fans • Tempered Glass',
+        warranty: '01 Year Warranty',
+        compatibility: 'Supports ATX, Micro-ATX, Mini-ITX motherboards & GPUs up to 330mm.',
+        description: 'Includes four pre-installed Auto-RGB fans, magnetic dust filter, and swing-open tempered glass panel.',
+        specs: {
+          Brand: 'MSI',
+          MotherboardSupport: 'ATX / mATX / Mini-ITX',
+          IncludedFans: '4x ARGB Fans',
+          SidePanel: 'Tempered Glass',
+          Warranty: '01 Year Warranty',
+        },
+      },
+      {
+        id: 'mon-asus-tuf-vg249q3a',
+        section: 'POWER SUPPLIES & CASES',
+        category: 'Monitors & Peripherals',
+        title: 'ASUS TUF GAMING VG249Q3A 23.8" FHD 180HZ IPS GAMING MONITOR ( 03 YEARS WARRANTY )',
+        brand: 'ASUS',
+        priceLKR: 64500,
+        originalPriceLKR: 66495,
+        discountPct: 3,
+        kokoThreePartLKR: 24080.00,
+        inStock: true,
+        rating: 4.8,
+        specTag: '23.8" IPS • 180Hz 1ms',
+        warranty: '03 Years Warranty',
+        compatibility: 'HDMI 2.0 & DisplayPort 1.2; VESA 100x100mm mountable.',
+        description: 'Fast 180Hz IPS panel with Extreme Low Motion Blur (ELMB) and 99% sRGB color coverage.',
+        specs: {
+          Brand: 'ASUS',
+          Panel: '23.8" Full HD (1920x1080) IPS',
+          RefreshRate: '180Hz',
+          ResponseTime: '1ms MPRT',
+          Warranty: '03 Years Warranty',
+        },
+      },
+    ];
+
+    /**
+     * =========================================================================
+     * APPLICATION STATE
+     * =========================================================================
+     */
+    const state = {
+      currency: 'LKR', // 'LKR' | 'USD'
+      searchQuery: '',
+      selectedCategory: 'All',
+      activeSectionFilter: null, // When clicking "View All >" on a section
+      selectedCardId: 'gpu-msi-rtx5050-ventus', // Highlighted gold-border card like screenshot
+      currentUser: null,
+      cart: [],
+      promoApplied: false,
+    };
+
+    const sectionScrollOffsets = {};
+
+    /**
+     * =========================================================================
+     * FORMATTING HELPERS (LKR "Rs:155,000.00" & 3 X KOKO INSTALLMENTS)
+     * =========================================================================
+     */
+    function formatRs(amountLKR) {
+      if (state.currency === 'USD') {
+        const usd = amountLKR / USD_RATE;
+        return `$${usd.toLocaleString('en-US', {
+          minimumFractionDigits: 2,
+          maximumFractionDigits: 2,
+        })}`;
+      }
+      return `Rs:${Number(amountLKR).toLocaleString('en-US', {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2,
+      })}`;
+    }
+
+    function getThreePartInstallmentLKR(product) {
+      if (product.kokoThreePartLKR) return product.kokoThreePartLKR;
+      // Realistic Sri Lankan KOKO 3-part schedule (~3.73% fee markup over LKR price)
+      return Number(((product.priceLKR * 1.12) / 3).toFixed(2));
+    }
+
+    function setCurrencyMode(mode) {
+      state.currency = mode;
+      const btnLKR = document.getElementById('btnCurrencyLKR');
+      const btnUSD = document.getElementById('btnCurrencyUSD');
+
+      if (mode === 'LKR') {
+        btnLKR.className = 'px-2 py-0.5 rounded font-bold bg-ksGold text-slate-950 cursor-pointer';
+        btnUSD.className = 'px-2 py-0.5 rounded font-semibold text-slate-600 hover:bg-slate-200/70 cursor-pointer';
+      } else {
+        btnUSD.className = 'px-2 py-0.5 rounded font-bold bg-ksGold text-slate-950 cursor-pointer';
+        btnLKR.className = 'px-2 py-0.5 rounded font-semibold text-slate-600 hover:bg-slate-200/70 cursor-pointer';
+      }
+
+      renderAllViews();
+      showToast(`Currency display set to ${mode}`, 'info');
+    }
+
+    /**
+     * =========================================================================
+     * TOAST SYSTEM
+     * =========================================================================
+     */
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toastContainer');
+      const el = document.createElement('div');
+      const accent =
+        type === 'error'
+          ? 'border-l-4 border-l-rose-500 text-slate-900'
+          : type === 'info'
+          ? 'border-l-4 border-l-blue-600 text-slate-900'
+          : 'border-l-4 border-l-ksGold text-slate-900';
+
+      el.className = `pointer-events-auto rounded-md bg-white border border-ksBorder ${accent} px-4 py-2.5 shadow-lg text-xs sm:text-sm font-medium flex items-center justify-between gap-3`;
+      el.innerHTML = `
+        <span>${escapeHtml(message)}</span>
+        <button type="button" onclick="this.parentElement.remove()" class="text-slate-400 hover:text-slate-800 font-bold cursor-pointer">✕</button>
+      `;
+      container.appendChild(el);
+      setTimeout(() => el.remove(), 2800);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    /**
+     * =========================================================================
+     * STUDIO HARDWARE SVG ILLUSTRATION (CLEAN WHITE STUDIO LOOK)
+     * =========================================================================
+     */
+    function renderStudioHardwareGraphic(product) {
+      if (product.category === 'Graphic Cards') {
+        return `
+          <div class="relative w-full h-36 flex items-center justify-center select-none">
+            <!-- Box mockup behind card (matching image_3715d9.jpg style) -->
+            <div class="w-24 h-24 rounded-xs bg-gradient-to-br from-slate-900 via-slate-800 to-zinc-900 border border-slate-300 shadow-xs flex flex-col justify-between p-2 -ml-8 -mt-2">
+              <div class="flex items-center justify-between">
+                <span class="text-[8px] font-extrabold tracking-tight text-lime-400 uppercase">${escapeHtml(product.brand)}</span>
+                <span class="text-[7px] font-bold text-slate-300">GEFORCE</span>
+              </div>
+              <div class="text-[9px] font-extrabold text-white leading-tight">
+                ${escapeHtml(product.specTag.split('•')[0].trim())}
+              </div>
+              <div class="h-1 w-full bg-lime-400/80 rounded-full"></div>
+            </div>
+            <!-- Dual-fan GPU shroud in front -->
+            <div class="relative -ml-7 mt-5 w-36 h-16 rounded-md bg-gradient-to-b from-slate-800 to-slate-950 border border-slate-400 shadow-sm flex items-center justify-around px-2">
+              <div class="w-11 h-11 rounded-full bg-slate-900 border-2 border-slate-600 flex items-center justify-center">
+                <div class="w-6 h-6 rounded-full border border-dashed border-slate-400 flex items-center justify-center">
+                  <div class="w-2 h-2 rounded-full bg-slate-300"></div>
+                </div>
+              </div>
+              <div class="w-11 h-11 rounded-full bg-slate-900 border-2 border-slate-600 flex items-center justify-center">
+                <div class="w-6 h-6 rounded-full border border-dashed border-slate-400 flex items-center justify-center">
+                  <div class="w-2 h-2 rounded-full bg-slate-300"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      if (product.category === 'RAM & Storage') {
+        const isDrive = product.title.includes('SSD') || product.title.includes('HDD');
+        return `
+          <div class="w-full h-36 flex flex-col items-center justify-center gap-2 select-none">
+            <div class="w-32 h-20 rounded-md ${isDrive ? 'bg-slate-900 border-slate-700' : 'bg-slate-800 border-amber-400/70'} border-2 shadow-xs flex flex-col justify-between p-2.5 text-white">
+              <div class="flex items-center justify-between text-[9px] font-bold uppercase tracking-wider text-amber-300">
+                <span>${escapeHtml(product.brand)}</span>
+                <span>${isDrive ? 'STORAGE' : 'DDR5'}</span>
+              </div>
+              <div class="text-[11px] font-extrabold leading-tight text-white">
+                ${escapeHtml(product.specTag)}
+              </div>
+              <div class="text-[8px] text-slate-300 truncate">${escapeHtml(product.warranty)}</div>
+            </div>
+          </div>
+        `;
+      }
+
+      if (product.category === 'Processors' || product.category === 'Motherboards') {
+        return `
+          <div class="w-full h-36 flex items-center justify-center select-none">
+            <div class="w-24 h-24 rounded-md bg-slate-900 border-2 border-slate-600 shadow-xs p-2.5 flex flex-col justify-between text-white">
+              <div class="flex items-center justify-between">
+                <span class="text-[9px] font-extrabold text-ksGold">${escapeHtml(product.brand)}</span>
+                <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+              </div>
+              <div class="mx-auto w-11 h-11 rounded-xs bg-gradient-to-br from-slate-200 to-slate-400 text-slate-950 font-extrabold text-[10px] flex items-center justify-center">
+                ${product.category === 'Processors' ? 'CPU' : 'MB'}
+              </div>
+              <div class="text-[8px] text-center text-slate-300 truncate">${escapeHtml(product.specTag)}</div>
+            </div>
+          </div>
+        `;
+      }
+
+      return `
+        <div class="w-full h-36 flex items-center justify-center select-none">
+          <div class="w-28 h-24 rounded-md bg-slate-900 border border-slate-700 shadow-xs p-2.5 flex flex-col justify-between text-white">
+            <div class="flex items-center justify-between text-[9px] font-bold text-ksGold">
+              <span>${escapeHtml(product.brand)}</span>
+              <span>PC</span>
+            </div>
+            <div class="text-[10px] font-bold leading-snug text-slate-100 text-center">
+              ${escapeHtml(product.specTag)}
+            </div>
+            <div class="h-1.5 w-full rounded bg-slate-700 overflow-hidden">
+              <div class="h-full w-2/3 bg-ksGold"></div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    /**
+     * =========================================================================
+     * PRODUCT CARD TEMPLATE (MATCHING IMAGE_3715D9.JPG LAYOUT)
+     * =========================================================================
+     */
+    function renderProductCard(product) {
+      const isSelected = state.selectedCardId === product.id;
+      const threePartVal = getThreePartInstallmentLKR(product);
+      const originalStr =
+        state.currency === 'LKR'
+          ? `Rs:${Number(product.originalPriceLKR).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`
+          : `$${(product.originalPriceLKR / USD_RATE).toFixed(2)}`;
+
+      return `
+        <article
+          onclick="selectCard('${product.id}')"
+          class="pc-card ${isSelected ? 'is-selected' : ''} rounded-xs p-4 flex flex-col justify-between relative cursor-pointer"
+        >
+          <!-- Top-Right Purple/Indigo Discount Pill (-3%, -2%, etc.) -->
+          <div class="flex justify-end min-h-[22px]">
+            ${
+              product.discountPct
+                ? `<span class="inline-flex items-center justify-center px-2 py-0.5 rounded-xs bg-ksBadgeIndigo text-white text-[11px] font-bold leading-none">-${product.discountPct}%</span>`
+                : ''
+            }
+          </div>
+
+          <!-- Centered Product Studio Visual -->
+          <div class="my-1">
+            ${renderStudioHardwareGraphic(product)}
+          </div>
+
+          <!-- Blue Uppercase Title + Brand + Pricing + KOKO + Gold Add to Cart -->
+          <div class="space-y-2 mt-1">
+            <button
+              type="button"
+              onclick="event.stopPropagation(); openProductSpecModal('${product.id}')"
+              class="block text-left text-[12px] sm:text-[13px] font-semibold uppercase leading-snug text-ksBlueLink hover:text-ksBlueHover hover:underline cursor-pointer"
+            >
+              ${escapeHtml(product.title)}
+            </button>
+
+            <div class="text-xs text-slate-700">
+              <span class="text-slate-500">Brand:</span>
+              <span class="font-bold text-slate-900">${escapeHtml(product.brand)}</span>
+            </div>
+
+            <!-- Current Price + Struck-through Original Price -->
+            <div class="flex flex-wrap items-baseline gap-2 pt-0.5">
+              <span class="text-sm sm:text-[15px] font-extrabold text-ksPriceOrange">
+                ${formatRs(product.priceLKR)}
+              </span>
+              ${
+                product.originalPriceLKR
+                  ? `<span class="text-xs text-slate-400 line-through">${originalStr}</span>`
+                  : ''
+              }
+            </div>
+
+            <!-- 3 X KOKO Installment Line -->
+            <button
+              type="button"
+              onclick="event.stopPropagation(); openKokoModal('${product.id}')"
+              class="flex flex-wrap items-center gap-1 text-[11px] text-slate-600 hover:text-slate-900 text-left cursor-pointer"
+            >
+              <span>or 3 X</span>
+              <span class="font-bold text-slate-800">${formatRs(threePartVal)}</span>
+              <span>with</span>
+              <span class="font-extrabold tracking-tight text-indigo-700">KOKO</span>
+              <span class="inline-flex items-center justify-center w-3.5 h-3.5 rounded-full border border-slate-400 text-[9px] text-slate-500 font-bold">i</span>
+            </button>
+
+            <!-- Full-Width Gold/Amber "Add to cart" Button -->
+            <div class="pt-1.5">
+              <button
+                type="button"
+                onclick="event.stopPropagation(); addItemToCart('${product.id}')"
+                class="card-add-btn w-full py-2.5 px-4 rounded-xs bg-ksGold hover:bg-ksGoldHover text-slate-950 font-semibold text-xs sm:text-sm text-center cursor-pointer"
+              >
+                Add to cart
+              </button>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function selectCard(productId) {
+      state.selectedCardId = productId;
+      renderAllViews();
+    }
+
+    /**
+     * =========================================================================
+     * SECTION CAROUSELS (GRAPHIC CARD, STORAGE, PROCESSORS & MOTHERBOARDS, ETC.)
+     * =========================================================================
+     */
+    function renderMainSections() {
+      const mainEl = document.getElementById('storefrontMain');
+
+      mainEl.innerHTML = SECTIONS_CONFIG.map((sec) => {
+        const items = PRODUCTS.filter((p) => p.section === sec.id);
+        return `
+          <section id="section-${encodeURIComponent(sec.id)}" aria-label="${escapeHtml(sec.title)}" class="space-y-4">
+            <!-- Gray Section Banner Header with "View All >" -->
+            <div class="bg-ksSurface px-4 py-2.5 flex items-center justify-between">
+              <h2 class="text-sm sm:text-base font-bold uppercase tracking-wide text-slate-800">
+                ${escapeHtml(sec.title)}
+              </h2>
+              <button
+                type="button"
+                onclick="viewAllSection('${sec.id}')"
+                class="inline-flex items-center gap-1 text-xs sm:text-sm font-medium text-slate-700 hover:text-slate-950 cursor-pointer"
+              >
+                <span>View All</span>
+                <span aria-hidden="true">›</span>
+              </button>
+            </div>
+
+            <!-- Carousel Row with Left (<) and Right (>) Arrows -->
+            <div class="relative group/row">
+              <button
+                type="button"
+                onclick="scrollSectionRow('${sec.id}', -1)"
+                aria-label="Scroll ${escapeHtml(sec.title)} left"
+                class="hidden md:flex items-center justify-center w-8 h-12 rounded-xs bg-white/90 hover:bg-white border border-slate-200 text-slate-500 hover:text-slate-900 shadow-2xs absolute left-0 top-1/2 -translate-y-1/2 z-10 cursor-pointer"
+              >
+                ‹
+              </button>
+
+              <div
+                id="row-${encodeURIComponent(sec.id)}"
+                class="grid grid-flow-col auto-cols-[calc(100%-0.5rem)] sm:auto-cols-[calc(50%-0.5rem)] md:auto-cols-[calc(33.333%-0.67rem)] lg:auto-cols-[calc(25%-0.75rem)] xl:auto-cols-[calc(20%-0.8rem)] gap-3 sm:gap-4 overflow-x-auto no-scrollbar scroll-smooth px-0.5 py-1"
+              >
+                ${items.map((prod) => renderProductCard(prod)).join('')}
+              </div>
+
+              <button
+                type="button"
+                onclick="scrollSectionRow('${sec.id}', 1)"
+                aria-label="Scroll ${escapeHtml(sec.title)} right"
+                class="hidden md:flex items-center justify-center w-8 h-12 rounded-xs bg-white/90 hover:bg-white border border-slate-200 text-slate-500 hover:text-slate-900 shadow-2xs absolute right-0 top-1/2 -translate-y-1/2 z-10 cursor-pointer"
+              >
+                ›
+              </button>
+            </div>
+          </section>
+        `;
+      }).join('');
+    }
+
+    function scrollSectionRow(sectionId, direction) {
+      const row = document.getElementById(`row-${encodeURIComponent(sectionId)}`);
+      if (!row) return;
+      const step = Math.max(280, Math.round(row.clientWidth * 0.75));
+      row.scrollBy({ left: direction * step, behavior: 'smooth' });
+    }
+
+    /**
+     * =========================================================================
+     * SEARCH, DROPDOWN NAVIGATION & "VIEW ALL" EXPANSION
+     * =========================================================================
+     */
+    function toggleCategoryMenu() {
+      const dd = document.getElementById('shopByCategoryDropdown');
+      dd.classList.toggle('hidden');
+    }
+
+    function jumpToSection(sectionId) {
+      document.getElementById('shopByCategoryDropdown').classList.add('hidden');
+      if (sectionId === 'ALL') {
+        resetStorefrontView();
+        return;
+      }
+      state.activeSectionFilter = null;
+      state.searchQuery = '';
+      document.getElementById('headerSearchInput').value = '';
+      document.getElementById('headerClearSearchBtn').classList.add('hidden');
+      renderAllViews();
+
+      const target = document.getElementById(`section-${encodeURIComponent(sectionId)}`);
+      if (target) target.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function viewAllSection(sectionId) {
+      state.activeSectionFilter = sectionId;
+      renderAllViews();
+      document.getElementById('filteredResultsSection').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function handleSearchFilterChange() {
+      const input = document.getElementById('headerSearchInput');
+      const select = document.getElementById('headerSearchCategory');
+      state.searchQuery = input.value.trim();
+      state.selectedCategory = select.value;
+      document.getElementById('headerClearSearchBtn').classList.toggle('hidden', state.searchQuery.length === 0);
+      renderAllViews();
+    }
+
+    function handleSearchSubmit(event) {
+      event.preventDefault();
+      handleSearchFilterChange();
+      document.getElementById('filteredResultsSection').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function clearHeaderSearch() {
+      document.getElementById('headerSearchInput').value = '';
+      document.getElementById('headerClearSearchBtn').classList.add('hidden');
+      state.searchQuery = '';
+      renderAllViews();
+    }
+
+    function resetStorefrontView() {
+      state.searchQuery = '';
+      state.selectedCategory = 'All';
+      state.activeSectionFilter = null;
+      document.getElementById('headerSearchInput').value = '';
+      document.getElementById('headerSearchCategory').value = 'All';
+      document.getElementById('headerClearSearchBtn').classList.add('hidden');
+      renderAllViews();
+    }
+
+    function renderFilteredView() {
+      const mainEl = document.getElementById('storefrontMain');
+      const filteredSec = document.getElementById('filteredResultsSection');
+      const grid = document.getElementById('filteredProductsGrid');
+      const empty = document.getElementById('filteredEmptyState');
+      const titleEl = document.getElementById('filteredSectionTitle');
+      const noticeEl = document.getElementById('searchFilterNotice');
+
+      const hasSearch = state.searchQuery.length > 0;
+      const hasCategory = state.selectedCategory !== 'All';
+      const hasSectionViewAll = Boolean(state.activeSectionFilter);
+
+      if (!hasSearch && !hasCategory && !hasSectionViewAll) {
+        mainEl.classList.remove('hidden');
+        filteredSec.classList.add('hidden');
+        noticeEl.innerHTML =
+          '<span>All prices shown in Sri Lankan Rupees (Rs:). 3-installment KOKO available on eligible items.</span>';
+        return;
+      }
+
+      mainEl.classList.add('hidden');
+      filteredSec.classList.remove('hidden');
+
+      const q = state.searchQuery.toLowerCase();
+      const matches = PRODUCTS.filter((p) => {
+        const matchSec = !state.activeSectionFilter || p.section === state.activeSectionFilter;
+        const matchCat = state.selectedCategory === 'All' || p.category === state.selectedCategory;
+        const matchQuery =
+          !q ||
+          p.title.toLowerCase().includes(q) ||
+          p.brand.toLowerCase().includes(q) ||
+          p.category.toLowerCase().includes(q) ||
+          p.specTag.toLowerCase().includes(q);
+        return matchSec && matchCat && matchQuery;
+      });
+
+      if (state.activeSectionFilter) {
+        titleEl.textContent = `${state.activeSectionFilter} — ALL ITEMS (${matches.length})`;
+      } else {
+        titleEl.textContent = `SEARCH & CATEGORY RESULTS (${matches.length})`;
+      }
+
+      noticeEl.innerHTML = `
+        <span>Filtering by: <strong>${escapeHtml(state.selectedCategory)}</strong>${q ? ` • Query: "<strong>${escapeHtml(state.searchQuery)}</strong>"` : ''}</span>
+        <button type="button" onclick="resetStorefrontView()" class="text-ksBlueLink font-semibold hover:underline cursor-pointer">Clear</button>
+      `;
+
+      if (matches.length === 0) {
+        grid.innerHTML = '';
+        empty.classList.remove('hidden');
+      } else {
+        empty.classList.add('hidden');
+        grid.innerHTML = matches.map((p) => renderProductCard(p)).join('');
+      }
+    }
+
+    /**
+     * =========================================================================
+     * CART DRAWER, PROMO CODE & CHECKOUT
+     * =========================================================================
+     */
+    function addItemToCart(productId) {
+      const prod = PRODUCTS.find((p) => p.id === productId);
+      if (!prod) return;
+
+      const existing = state.cart.find((c) => c.productId === productId);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        state.cart.push({ productId, qty: 1 });
+      }
+
+      state.selectedCardId = productId;
+      updateCartBadges();
+      renderCartDrawer();
+      renderAllViews();
+      showToast(`Added ${prod.brand} item to cart`);
+    }
+
+    function changeCartQty(productId, delta) {
+      const idx = state.cart.findIndex((c) => c.productId === productId);
+      if (idx === -1) return;
+      const next = state.cart[idx].qty + delta;
+      if (next <= 0) {
+        state.cart.splice(idx, 1);
+      } else {
+        state.cart[idx].qty = next;
+      }
+      updateCartBadges();
+      renderCartDrawer();
+    }
+
+    function removeCartItem(productId) {
+      state.cart = state.cart.filter((c) => c.productId !== productId);
+      updateCartBadges();
+      renderCartDrawer();
+    }
+
+    function updateCartBadges() {
+      const count = state.cart.reduce((acc, item) => acc + item.qty, 0);
+      document.getElementById('headerCartBadge').textContent = count;
+      document.getElementById('drawerItemCountPill').textContent = count;
+    }
+
+    function computeCartTotals() {
+      let subtotalLKR = 0;
+      let count = 0;
+
+      state.cart.forEach((entry) => {
+        const prod = PRODUCTS.find((p) => p.id === entry.productId);
+        if (prod) {
+          subtotalLKR += prod.priceLKR * entry.qty;
+          count += entry.qty;
+        }
+      });
+
+      const discountLKR = state.promoApplied ? Math.round(subtotalLKR * 0.1) : 0;
+      const afterDiscountLKR = Math.max(0, subtotalLKR - discountLKR);
+      const shippingLKR = count === 0 ? 0 : afterDiscountLKR >= 150000 ? 0 : 1500;
+      const totalLKR = afterDiscountLKR + shippingLKR;
+      const kokoEachLKR = totalLKR > 0 ? Number(((totalLKR * 1.12) / 3).toFixed(2)) : 0;
+
+      return { subtotalLKR, discountLKR, shippingLKR, totalLKR, kokoEachLKR, count };
+    }
+
+    function applyPromo() {
+      const input = document.getElementById('promoInput');
+      const msg = document.getElementById('promoStatusMsg');
+      const val = input.value.trim().toUpperCase();
+
+      msg.classList.remove('hidden', 'text-emerald-700', 'text-rose-600');
+
+      if (val === 'CRAFT10') {
+        state.promoApplied = true;
+        msg.textContent = 'CRAFT10 applied: 10% discount enabled.';
+        msg.classList.add('text-emerald-700');
+        showToast('Promo code CRAFT10 applied (10% off)');
+      } else if (val === '') {
+        state.promoApplied = false;
+        msg.textContent = 'Promo code removed.';
+        msg.classList.add('text-slate-500');
+      } else {
+        state.promoApplied = false;
+        msg.textContent = 'Invalid promo code. Try CRAFT10.';
+        msg.classList.add('text-rose-600');
+      }
+      renderCartDrawer();
+    }
+
+    function renderCartDrawer() {
+      const listEl = document.getElementById('cartDrawerItems');
+      const checkoutBtn = document.getElementById('drawerCheckoutBtn');
+
+      if (state.cart.length === 0) {
+        listEl.innerHTML = `
+          <div class="h-full flex flex-col items-center justify-center text-center py-12 px-4 space-y-2">
+            <p class="text-sm font-bold text-slate-800">Your cart is empty</p>
+            <p class="text-xs text-slate-500 max-w-xs">
+              Click "Add to cart" on any Graphic Card, SSD, Processor, Motherboard, or Power Supply.
+            </p>
+          </div>
+        `;
+        checkoutBtn.disabled = true;
+      } else {
+        checkoutBtn.disabled = false;
+        listEl.innerHTML = state.cart
+          .map((entry) => {
+            const prod = PRODUCTS.find((p) => p.id === entry.productId);
+            if (!prod) return '';
+            const lineLKR = prod.priceLKR * entry.qty;
+
+            return `
+              <div class="rounded border border-ksBorder bg-white p-3 space-y-2">
+                <div class="flex items-start justify-between gap-2">
+                  <div>
+                    <span class="text-[10px] font-bold uppercase text-slate-500">${escapeHtml(prod.brand)}</span>
+                    <h4 class="text-xs font-semibold text-ksBlueLink uppercase leading-snug line-clamp-2">
+                      ${escapeHtml(prod.title)}
+                    </h4>
+                  </div>
+                  <button
+                    type="button"
+                    onclick="removeCartItem('${prod.id}')"
+                    class="text-slate-400 hover:text-rose-600 text-xs font-bold px-1 cursor-pointer"
+                    aria-label="Remove item"
+                  >
+                    ✕
+                  </button>
+                </div>
+
+                <div class="flex items-center justify-between pt-1">
+                  <div class="inline-flex items-center border border-slate-300 rounded">
+                    <button
+                      type="button"
+                      onclick="changeCartQty('${prod.id}', -1)"
+                      class="w-7 h-7 flex items-center justify-center text-slate-700 hover:bg-slate-100 font-bold cursor-pointer"
+                    >
+                      −
+                    </button>
+                    <span class="px-2.5 text-xs font-bold text-slate-900">${entry.qty}</span>
+                    <button
+                      type="button"
+                      onclick="changeCartQty('${prod.id}', 1)"
+                      class="w-7 h-7 flex items-center justify-center text-slate-700 hover:bg-slate-100 font-bold cursor-pointer"
+                    >
+                      +
+                    </button>
+                  </div>
+
+                  <span class="text-xs sm:text-sm font-extrabold text-ksPriceOrange">
+                    ${formatRs(lineLKR)}
+                  </span>
+                </div>
+              </div>
+            `;
+          })
+          .join('');
+      }
+
+      const totals = computeCartTotals();
+      document.getElementById('drawerSubtotal').textContent = formatRs(totals.subtotalLKR);
+
+      const discRow = document.getElementById('drawerDiscountRow');
+      if (totals.discountLKR > 0) {
+        discRow.classList.remove('hidden');
+        discRow.classList.add('flex');
+        document.getElementById('drawerDiscountVal').textContent = `-${formatRs(totals.discountLKR)}`;
+      } else {
+        discRow.classList.add('hidden');
+        discRow.classList.remove('flex');
+      }
+
+      document.getElementById('drawerShippingVal').textContent =
+        totals.count === 0
+          ? formatRs(0)
+          : totals.shippingLKR === 0
+          ? 'FREE'
+          : formatRs(totals.shippingLKR);
+
+      document.getElementById('drawerTotalVal').textContent = formatRs(totals.totalLKR);
+      document.getElementById('drawerKokoEach').textContent = formatRs(totals.kokoEachLKR);
+    }
+
+    function toggleCartDrawer(open) {
+      const drawer = document.getElementById('cartDrawer');
+      const backdrop = document.getElementById('cartDrawerBackdrop');
+      if (open) {
+        renderCartDrawer();
+        backdrop.classList.remove('hidden');
+        requestAnimationFrame(() => drawer.classList.remove('translate-x-full'));
+      } else {
+        drawer.classList.add('translate-x-full');
+        setTimeout(() => backdrop.classList.add('hidden'), 260);
+      }
+    }
+
+    /**
+     * =========================================================================
+     * MODALS: QUICK VIEW SPECS, KOKO BREAKDOWN, LOG IN / REGISTER & CHECKOUT
+     * =========================================================================
+     */
+    function openModalShell(html) {
+      const backdrop = document.getElementById('modalBackdrop');
+      document.getElementById('modalBodyContent').innerHTML = html;
+      backdrop.classList.remove('hidden');
+      backdrop.classList.add('flex');
+    }
+
+    function closeModal(event) {
+      if (event && event.target !== event.currentTarget) return;
+      const backdrop = document.getElementById('modalBackdrop');
+      backdrop.classList.add('hidden');
+      backdrop.classList.remove('flex');
+    }
+
+    function openProductSpecModal(productId) {
+      const prod = PRODUCTS.find((p) => p.id === productId);
+      if (!prod) return;
+      const threePart = getThreePartInstallmentLKR(prod);
+      const originalStr =
+        state.currency === 'LKR'
+          ? `Rs:${Number(prod.originalPriceLKR).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`
+          : `$${(prod.originalPriceLKR / USD_RATE).toFixed(2)}`;
+
+      const specRows = Object.entries(prod.specs)
+        .map(
+          ([k, v]) => `
+          <div class="flex justify-between py-1.5 border-b border-slate-100 text-xs sm:text-sm">
+            <span class="text-slate-500">${escapeHtml(k)}</span>
+            <span class="font-semibold text-slate-900">${escapeHtml(v)}</span>
+          </div>
+        `
+        )
+        .join('');
+
+      openModalShell(`
+        <div class="flex items-start justify-between gap-4 pb-3 border-b border-ksBorder">
+          <div>
+            <span class="text-xs font-bold uppercase text-slate-500">${escapeHtml(prod.brand)} • ${escapeHtml(prod.category)}</span>
+            <h3 class="text-sm sm:text-base font-bold uppercase text-ksBlueLink mt-0.5">${escapeHtml(prod.title)}</h3>
+          </div>
+          <button type="button" onclick="closeModal()" class="text-slate-400 hover:text-slate-900 font-bold p-1 cursor-pointer">✕</button>
+        </div>
+
+        <div class="mt-4 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 bg-slate-50 border border-ksBorder rounded p-3">
+            <div class="flex items-baseline gap-2">
+              <span class="text-base sm:text-lg font-extrabold text-ksPriceOrange">${formatRs(prod.priceLKR)}</span>
+              <span class="text-xs text-slate-400 line-through">${originalStr}</span>
+              ${prod.discountPct ? `<span class="px-1.5 py-0.5 rounded-xs bg-ksBadgeIndigo text-white text-[10px] font-bold">-${prod.discountPct}%</span>` : ''}
+            </div>
+            <div class="text-xs text-slate-600">
+              or 3 X <strong class="text-slate-900">${formatRs(threePart)}</strong> with <strong class="text-indigo-700">KOKO</strong>
+            </div>
+          </div>
+
+          <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">${escapeHtml(prod.description)}</p>
+          <p class="text-xs text-slate-600"><strong>Compatibility:</strong> ${escapeHtml(prod.compatibility)}</p>
+
+          <div class="rounded border border-ksBorder px-3.5 py-1 bg-white">
+            ${specRows}
+          </div>
+
+          <div class="flex justify-end gap-2 pt-2">
+            <button type="button" onclick="closeModal()" class="px-4 py-2 rounded border border-slate-300 text-xs sm:text-sm font-semibold text-slate-700 hover:bg-slate-50 cursor-pointer">
+              Close
+            </button>
+            <button type="button" onclick="addItemToCart('${prod.id}'); closeModal();" class="px-5 py-2 rounded bg-ksGold hover:bg-ksGoldHover text-slate-950 text-xs sm:text-sm font-bold cursor-pointer">
+              Add to cart
+            </button>
+          </div>
+        </div>
+      `);
+    }
+
+    function openKokoModal(productId) {
+      const prod = PRODUCTS.find((p) => p.id === productId);
+      if (!prod) return;
+      const partVal = getThreePartInstallmentLKR(prod);
+
+      openModalShell(`
+        <div class="flex items-start justify-between gap-3 pb-3 border-b border-ksBorder">
+          <div>
+            <span class="text-xs font-bold uppercase text-indigo-700">KOKO 3-Part Installment Plan</span>
+            <h3 class="text-sm sm:text-base font-bold text-slate-900 mt-0.5">${escapeHtml(prod.title)}</h3>
+          </div>
+          <button type="button" onclick="closeModal()" class="text-slate-400 hover:text-slate-900 font-bold p-1 cursor-pointer">✕</button>
+        </div>
+
+        <div class="mt-4 space-y-3 text-xs sm:text-sm text-slate-700">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            <div class="p-3 rounded border border-ksBorder bg-slate-50">
+              <div class="text-[11px] font-semibold text-slate-500">Installment 1 (Today)</div>
+              <div class="text-sm font-extrabold text-slate-900 mt-0.5">${formatRs(partVal)}</div>
+            </div>
+            <div class="p-3 rounded border border-ksBorder bg-slate-50">
+              <div class="text-[11px] font-semibold text-slate-500">Installment 2 (Day 30)</div>
+              <div class="text-sm font-extrabold text-slate-900 mt-0.5">${formatRs(partVal)}</div>
+            </div>
+            <div class="p-3 rounded border border-ksBorder bg-slate-50">
+              <div class="text-[11px] font-semibold text-slate-500">Installment 3 (Day 60)</div>
+              <div class="text-sm font-extrabold text-slate-900 mt-0.5">${formatRs(partVal)}</div>
+            </div>
+          </div>
+          <p class="text-xs text-slate-500">
+            Installment schedule illustration for Sri Lankan checkout with KOKO.
+          </p>
+          <div class="flex justify-end gap-2 pt-2">
+            <button type="button" onclick="closeModal()" class="px-4 py-2 rounded border border-slate-300 text-xs font-semibold text-slate-700 cursor-pointer">Done</button>
+            <button type="button" onclick="addItemToCart('${prod.id}'); closeModal();" class="px-4 py-2 rounded bg-ksGold hover:bg-ksGoldHover text-slate-950 text-xs font-bold cursor-pointer">Add to cart</button>
+          </div>
+        </div>
+      `);
+    }
+
+    function openAuthModal() {
+      openModalShell(`
+        <div class="flex items-start justify-between gap-3 pb-3 border-b border-ksBorder">
+          <div>
+            <span class="text-xs font-bold uppercase text-slate-500">K.S Build Account</span>
+            <h3 class="text-base font-bold text-slate-900">Log in / Register</h3>
+          </div>
+          <button type="button" onclick="closeModal()" class="text-slate-400 hover:text-slate-900 font-bold p-1 cursor-pointer">✕</button>
+        </div>
+
+        <form onsubmit="handleAuthSubmit(event)" class="mt-4 space-y-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Full Name or Email</label>
+            <input
+              id="authNameInput"
+              type="text"
+              required
+              value="${state.currentUser ? escapeHtml(state.currentUser) : ''}"
+              placeholder="e.g. Nethmi Perera"
+              class="w-full rounded border border-slate-300 px-3 py-2 text-sm text-slate-900 focus:outline-none focus:border-ksGold"
+            />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Password</label>
+            <input
+              type="password"
+              required
+              placeholder="••••••••"
+              class="w-full rounded border border-slate-300 px-3 py-2 text-sm text-slate-900 focus:outline-none focus:border-ksGold"
+            />
+          </div>
+          <div class="flex justify-end gap-2 pt-2">
+            <button type="button" onclick="closeModal()" class="px-4 py-2 rounded border border-slate-300 text-xs sm:text-sm font-semibold text-slate-700 cursor-pointer">Cancel</button>
+            <button type="submit" class="px-5 py-2 rounded bg-ksGold hover:bg-ksGoldHover text-slate-950 text-xs sm:text-sm font-bold cursor-pointer">
+              Continue
+            </button>
+          </div>
+        </form>
+      `);
+    }
+
+    function handleAuthSubmit(event) {
+      event.preventDefault();
+      const nameVal = document.getElementById('authNameInput').value.trim();
+      state.currentUser = nameVal || 'Builder Account';
+      document.getElementById('authHeaderLabel').textContent = state.currentUser;
+      document.getElementById('authHeaderSub').textContent = 'Verified Member';
+      closeModal();
+      showToast(`Signed in as ${state.currentUser}`);
+    }
+
+    function openCheckoutModal() {
+      if (state.cart.length === 0) return;
+      toggleCartDrawer(false);
+      const totals = computeCartTotals();
+
+      const lines = state.cart
+        .map((c) => {
+          const p = PRODUCTS.find((item) => item.id === c.productId);
+          if (!p) return '';
+          return `
+            <div class="flex justify-between text-xs sm:text-sm py-1.5 border-b border-slate-100">
+              <span class="text-slate-700 pr-2">${c.qty} × ${escapeHtml(p.title)}</span>
+              <span class="font-bold text-slate-900 shrink-0">${formatRs(p.priceLKR * c.qty)}</span>
+            </div>
+          `;
+        })
+        .join('');
+
+      openModalShell(`
+        <div class="flex items-start justify-between gap-3 pb-3 border-b border-ksBorder">
+          <div>
+            <span class="text-xs font-bold uppercase text-slate-500">Order Summary</span>
+            <h3 class="text-base font-bold text-slate-900">K.S Build Checkout</h3>
+          </div>
+          <button type="button" onclick="closeModal()" class="text-slate-400 hover:text-slate-900 font-bold p-1 cursor-pointer">✕</button>
+        </div>
+
+        <form onsubmit="handleCheckoutConfirm(event)" class="mt-4 space-y-3.5">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Customer Name</label>
+              <input type="text" required placeholder="Kavindu Silva" class="w-full rounded border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:border-ksGold" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Phone / Contact</label>
+              <input type="text" required placeholder="+94 77 123 4567" class="w-full rounded border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:border-ksGold" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Delivery Address (Sri Lanka)</label>
+            <input type="text" required placeholder="No. 24, Galle Road, Colombo 03" class="w-full rounded border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:border-ksGold" />
+          </div>
+
+          <div class="rounded border border-ksBorder bg-slate-50 p-3 space-y-1">
+            ${lines}
+            ${
+              totals.discountLKR > 0
+                ? `<div class="flex justify-between text-xs text-emerald-700 pt-1"><span>Promo (CRAFT10)</span><span>-${formatRs(totals.discountLKR)}</span></div>`
+                : ''
+            }
+            <div class="flex justify-between text-xs text-slate-600 pt-1">
+              <span>Delivery</span>
+              <span>${totals.shippingLKR === 0 ? 'FREE' : formatRs(totals.shippingLKR)}</span>
+            </div>
+            <div class="flex justify-between text-sm sm:text-base font-extrabold text-slate-900 pt-2 border-t border-slate-200">
+              <span>Total</span>
+              <span class="text-ksPriceOrange">${formatRs(totals.totalLKR)}</span>
+            </div>
+          </div>
+
+          <div class="flex justify-end gap-2 pt-1">
+            <button type="button" onclick="closeModal()" class="px-4 py-2 rounded border border-slate-300 text-xs sm:text-sm font-semibold text-slate-700 cursor-pointer">Cancel</button>
+            <button type="submit" class="px-5 py-2 rounded bg-ksGold hover:bg-ksGoldHover text-slate-950 text-xs sm:text-sm font-bold cursor-pointer">
+              Place Order
+            </button>
+          </div>
+        </form>
+      `);
+    }
+
+    function handleCheckoutConfirm(event) {
+      event.preventDefault();
+      const totals = computeCartTotals();
+      const orderNo = `KS-${Math.floor(100000 + Math.random() * 900000)}`;
+
+      state.cart = [];
+      state.promoApplied = false;
+      document.getElementById('promoInput').value = '';
+      document.getElementById('promoStatusMsg').classList.add('hidden');
+      updateCartBadges();
+      renderCartDrawer();
+
+      openModalShell(`
+        <div class="text-center py-4 space-y-3">
+          <div class="w-12 h-12 mx-auto rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center text-xl font-extrabold">
+            ✓
+          </div>
+          <div class="text-xs font-bold uppercase text-slate-500">Order Confirmed</div>
+          <h3 class="text-lg font-extrabold text-slate-900">Order #${orderNo}</h3>
+          <p class="text-xs sm:text-sm text-slate-600 max-w-md mx-auto">
+            Thank you for shopping at <strong>K.S BUILD</strong>. Your order total of <strong class="text-ksPriceOrange">${formatRs(totals.totalLKR)}</strong> has been placed.
+          </p>
+          <div class="pt-2">
+            <button type="button" onclick="closeModal()" class="px-5 py-2 rounded bg-ksGold hover:bg-ksGoldHover text-slate-950 text-sm font-bold cursor-pointer">
+              Continue Shopping
+            </button>
+          </div>
+        </div>
+      `);
+
+      showToast(`Order #${orderNo} confirmed!`);
+    }
+
+    /**
+     * =========================================================================
+     * RENDER & INITIALIZATION
+     * =========================================================================
+     */
+    function renderAllViews() {
+      renderMainSections();
+      renderFilteredView();
+    }
+
+    document.addEventListener('click', (e) => {
+      const btn = document.getElementById('shopByCategoryBtn');
+      const dd = document.getElementById('shopByCategoryDropdown');
+      if (btn && dd && !btn.contains(e.target) && !dd.contains(e.target)) {
+        dd.classList.add('hidden');
+      }
+    });
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderAllViews();
+      updateCartBadges();
+      renderCartDrawer();
+    });
+  </script>
+</body>
+</html>

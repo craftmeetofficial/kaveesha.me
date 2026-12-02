@@ -1,0 +1,2080 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kaveesha Shehara — Full Stack Web Developer &amp; Autodidact</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Sinhala:wght@400;600;700&family=Noto+Sans+Tamil:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-void: #070510;
+      --border-subtle: rgba(192, 132, 252, 0.22);
+      --text-primary: #f8fafc;
+    }
+
+    * {
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background-color: var(--bg-void);
+      color: var(--text-primary);
+      font-family: 'Inter', 'Noto Sans Sinhala', 'Noto Sans Tamil', 'Noto Sans Devanagari', sans-serif;
+      overflow-x: hidden;
+      position: relative;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Fullscreen Hardware-Accelerated Background Video */
+    .bg-media-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 50% 44%, rgba(168, 85, 247, 0.34) 0%, rgba(126, 34, 206, 0.16) 28%, rgba(7, 5, 16, 0.94) 72%),
+        linear-gradient(180deg, #090616 0%, #06040e 100%);
+    }
+
+    .bg-video-el {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.85;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .bg-video-el.video-hidden {
+      opacity: 0;
+    }
+
+    .bg-still-backdrop {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.88;
+      z-index: 0;
+      pointer-events: none;
+      transition: opacity 0.35s ease;
+    }
+
+    .bg-still-backdrop.media-hidden {
+      opacity: 0;
+    }
+
+    .bg-atmospheric-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      background: radial-gradient(circle at 50% 42%, transparent 22%, rgba(7, 5, 16, 0.52) 72%, rgba(5, 3, 12, 0.86) 100%);
+    }
+
+
+    /* Contact Section Background Video */
+    .contact-bg-video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.72;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .contact-bg-scrim {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background: rgba(7, 5, 16, 0.56);
+    }
+
+    .site-content {
+      position: relative;
+      z-index: 10;
+    }
+
+    .glass-panel {
+      background: rgba(16, 12, 32, 0.84);
+      border: 1px solid var(--border-subtle);
+      border-radius: 1.25rem;
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.45);
+    }
+
+    .about-card-bg {
+      background-image: linear-gradient(rgba(7, 5, 16, 0.58), rgba(7, 5, 16, 0.58)), url("https://t3.ftcdn.net/jpg/15/42/32/32/240_F_1542323292_vpxI2BypeFHgSZUvuSRlJLACFn0yzp6d.jpg");
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+
+    .projects-card-bg {
+      background-image: linear-gradient(rgba(7, 5, 16, 0.58), rgba(7, 5, 16, 0.58)), url("https://t3.ftcdn.net/jpg/15/42/32/32/240_F_1542323292_vpxI2BypeFHgSZUvuSRlJLACFn0yzp6d.jpg");
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+
+    .btn-primary-grad {
+      background: linear-gradient(135deg, #22d3ee 0%, #a855f7 52%, #ec4899 100%);
+      color: #ffffff;
+      font-weight: 600;
+      border-radius: 9999px;
+      transition: transform 0.2s ease, box-shadow 0.25s ease, filter 0.2s ease;
+      box-shadow: 0 8px 24px rgba(168, 85, 247, 0.35);
+    }
+
+    .btn-primary-grad:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.08);
+      box-shadow: 0 12px 30px rgba(236, 72, 153, 0.42);
+    }
+
+    .btn-secondary-glass {
+      background: rgba(15, 23, 42, 0.78);
+      border: 1px solid rgba(226, 232, 240, 0.22);
+      color: #f8fafc;
+      font-weight: 600;
+      border-radius: 9999px;
+      transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .btn-secondary-glass:hover {
+      transform: translateY(-2px);
+      border-color: rgba(192, 132, 252, 0.65);
+      background: rgba(30, 20, 58, 0.86);
+    }
+
+    /* Centered Hero Circular Portrait */
+    .hero-portal-frame {
+      position: relative;
+      width: clamp(168px, 22vw, 216px);
+      aspect-ratio: 1 / 1;
+      border-radius: 50%;
+      margin: 0 auto;
+      overflow: hidden;
+      background: radial-gradient(circle, rgba(168, 85, 247, 0.35), rgba(15, 10, 30, 0.9));
+      box-shadow:
+        0 0 36px rgba(168, 85, 247, 0.55),
+        0 0 70px rgba(236, 72, 153, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-portal-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 50% 18%;
+      border-radius: 50%;
+      display: block;
+    }
+
+    /* Non-circular fitted photo frame in About section */
+    .about-photo-frame {
+      width: 100%;
+      max-width: 340px;
+      aspect-ratio: 4 / 5;
+      border-radius: 0.95rem;
+      overflow: hidden;
+      border: 1px solid rgba(192, 132, 252, 0.3);
+      background: rgba(15, 11, 29, 0.85);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .about-photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 50% 20%;
+      display: block;
+      border-radius: 0.95rem;
+    }
+
+    @keyframes letterDrop {
+      0% {
+        opacity: 0;
+        transform: translateY(-20px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .falling-char {
+      display: inline-block;
+      animation: letterDrop 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .motion-item {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .motion-item.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .floating-rail {
+      position: fixed;
+      right: 1rem;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 40;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .rail-btn {
+      width: 2.75rem;
+      height: 2.75rem;
+      border-radius: 9999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(17, 13, 34, 0.88);
+      border: 1px solid rgba(192, 132, 252, 0.32);
+      color: #f8fafc;
+      cursor: pointer;
+      transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .rail-btn:hover {
+      transform: scale(1.06);
+      border-color: rgba(34, 211, 238, 0.75);
+      background: rgba(31, 22, 58, 0.94);
+    }
+
+    .rail-btn.is-active {
+      border-color: rgba(168, 85, 247, 0.85);
+      box-shadow: 0 0 16px rgba(168, 85, 247, 0.4);
+    }
+
+    .gateway-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      background: rgba(5, 3, 12, 0.86);
+    }
+
+    .gateway-backdrop.hidden {
+      display: none;
+    }
+
+    /* Dedicated Who Am I Page View */
+    .who-page-view {
+      position: relative;
+      z-index: 20;
+      min-height: 100vh;
+      padding-bottom: 4.5rem;
+    }
+
+    .who-page-view.hidden {
+      display: none;
+    }
+
+    .who-bg-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 50% 35%, rgba(56, 189, 248, 0.24) 0%, rgba(168, 85, 247, 0.16) 40%, rgba(5, 4, 14, 0.94) 85%),
+        linear-gradient(180deg, #070b14 0%, #05040c 100%);
+    }
+
+    .who-bg-video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.94;
+      pointer-events: none;
+    }
+
+    .who-bg-video.video-hidden {
+      opacity: 0;
+    }
+
+    .who-bg-vignette {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background: radial-gradient(circle at 50% 45%, rgba(5, 8, 18, 0.22) 0%, rgba(5, 7, 16, 0.62) 75%, rgba(3, 5, 12, 0.85) 100%);
+    }
+
+    .who-glass-card {
+      background: rgba(11, 16, 30, 0.72);
+      border: 1px solid rgba(125, 211, 252, 0.24);
+      border-radius: 1.35rem;
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.42);
+    }
+
+    .prose-balanced {
+      max-width: 65ch;
+      line-height: 1.78;
+      letter-spacing: 0.005em;
+    }
+
+    @keyframes whoTextReveal {
+      0% {
+        opacity: 0;
+        transform: translateY(22px);
+        filter: blur(4px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+        filter: blur(0);
+      }
+    }
+
+    @keyframes whoWordRise {
+      0% {
+        opacity: 0;
+        transform: translateY(14px) scale(0.96);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes whoGradientFlow {
+      0%, 100% {
+        background-position: 0% 50%;
+      }
+      50% {
+        background-position: 100% 50%;
+      }
+    }
+
+    .who-anim-block {
+      opacity: 0;
+      transform: translateY(22px);
+    }
+
+    .who-anim-block.is-revealed {
+      animation: whoTextReveal 0.72s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .who-word-span {
+      display: inline-block;
+      opacity: 0;
+      animation: whoWordRise 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .who-motto-glow {
+      background-size: 200% 200%;
+      animation: whoGradientFlow 5s ease infinite;
+    }
+
+    .who-skill-pill {
+      transition: transform 0.22s ease, border-color 0.22s ease, background-color 0.22s ease;
+    }
+
+    .who-skill-pill:hover {
+      transform: translateX(4px);
+      border-color: rgba(34, 211, 238, 0.65);
+      background: rgba(15, 23, 42, 0.88);
+    }
+
+    @media (max-width: 640px) {
+      .floating-rail {
+        right: 0.65rem;
+        gap: 0.5rem;
+      }
+      .rail-btn {
+        width: 2.4rem;
+        height: 2.4rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Hidden Audio & Off-screen YouTube Fallback Host -->
+  <audio id="bgAudioPlayer" loop preload="auto" playsinline>
+    <source src="https://res.cloudinary.com/umbagabo/video/upload/v1796178179/Jarico_-_Island_-_Tee.mp3" type="audio/mpeg" />
+  </audio>
+  <div id="ytBgMusicHost" style="position:fixed;width:1px;height:1px;left:-9999px;top:-9999px;pointer-events:none;opacity:0;" aria-hidden="true"></div>
+
+  <!-- Background Video Layer -->
+  <div class="bg-media-layer" aria-hidden="true">
+    <img
+      id="bgStillWallpaper"
+      class="bg-still-backdrop media-hidden"
+      src="https://backiee.com/static/wallpapers/live_wallpapers/thumbnail_images/10355.jpg"
+      alt=""
+    />
+    <video
+      id="bgSunsetVideo"
+      class="bg-video-el"
+      src="https://res.cloudinary.com/umbagabo/video/upload/v1796216587/purple-sunset2.1920x1080.mp4"
+      autoplay
+      muted
+      loop
+      playsinline
+      preload="auto"
+    ></video>
+  </div>
+  <div class="bg-atmospheric-overlay" aria-hidden="true"></div>
+
+  <!-- Language Selection Gateway -->
+  <div id="langGateway" class="gateway-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="gatewayTitle">
+    <div class="glass-panel w-full max-w-md p-6 sm:p-7 text-center">
+      <p class="text-xs uppercase tracking-widest text-purple-300 font-semibold mb-2">MR KAVEEYA BRO</p>
+      <h2 id="gatewayTitle" class="text-2xl font-bold text-white mb-2">Choose Your Language</h2>
+      <p class="text-sm text-slate-300 mb-5">Select a language to explore Kaveesha Shehara's portfolio.</p>
+      <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 mb-5">
+        <button type="button" data-lang-choice="en" class="btn-secondary-glass py-2.5 px-3 text-sm">English</button>
+        <button type="button" data-lang-choice="si" class="btn-secondary-glass py-2.5 px-3 text-sm">සිංහල</button>
+        <button type="button" data-lang-choice="ta" class="btn-secondary-glass py-2.5 px-3 text-sm">தமிழ்</button>
+        <button type="button" data-lang-choice="es" class="btn-secondary-glass py-2.5 px-3 text-sm">Español</button>
+        <button type="button" data-lang-choice="fr" class="btn-secondary-glass py-2.5 px-3 text-sm">Français</button>
+        <button type="button" data-lang-choice="hi" class="btn-secondary-glass py-2.5 px-3 text-sm">हिन्दी</button>
+      </div>
+      <button type="button" id="gatewayEnterBtn" class="btn-primary-grad w-full py-2.5 px-5 text-sm">Enter Portfolio</button>
+    </div>
+  </div>
+
+  <!-- Right Floating Controls -->
+  <aside class="floating-rail" aria-label="Quick controls">
+    <button id="musicToggleBtn" type="button" class="rail-btn is-active" title="Toggle Background Music" aria-label="Toggle Background Music" aria-pressed="true">
+      <span id="musicBtnIcon" class="text-sm font-bold">♪</span>
+    </button>
+    <button id="langQuickBtn" type="button" class="rail-btn" title="Change Language" aria-label="Change Language">
+      <span class="text-xs font-bold">🌐</span>
+    </button>
+    <button id="videoToggleBtn" type="button" class="rail-btn is-active" title="Toggle Background Video" aria-label="Toggle Background Video" aria-pressed="true">
+      <span id="videoBtnIcon" class="text-xs font-bold">▶</span>
+    </button>
+    <a href="#hero" class="rail-btn" title="Back to Top" aria-label="Back to Top">
+      <span class="text-xs font-bold">↑</span>
+    </a>
+  </aside>
+
+  <!-- Main Portfolio Content -->
+  <div id="mainPortfolioView" class="site-content">
+    <header class="w-full max-w-6xl mx-auto px-4 sm:px-6 pt-5 pb-3 flex items-center justify-between gap-3">
+      <a href="#hero" class="flex items-center gap-2.5 group">
+        <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-cyan-400 via-purple-500 to-pink-500 flex items-center justify-center text-xs font-extrabold text-white shadow-md">KS</span>
+        <span class="font-bold tracking-wide text-sm sm:text-base text-white group-hover:text-purple-200 transition">MR KAVEEYA BRO</span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-200">
+        <a href="#about" data-i18n="navAbout" class="hover:text-cyan-300 transition">About Me</a>
+        <a href="#projects" data-i18n="navProjects" class="hover:text-cyan-300 transition">Projects</a>
+        <a href="#contact" data-i18n="navContact" class="hover:text-cyan-300 transition">Contact</a>
+        <button type="button" id="openSamplesNavBtn" data-i18n="navSamples" class="hover:text-cyan-300 transition cursor-pointer">Sample Websites</button>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <button type="button" id="openWhoAmIPageBtn" data-i18n="ctaWhoAmI" class="btn-primary-grad px-4 py-1.5 text-xs sm:text-sm cursor-pointer">Who Am I?</button>
+        <button id="headerLangBadge" type="button" class="btn-secondary-glass px-3.5 py-1.5 text-xs uppercase tracking-wider">
+          EN
+        </button>
+      </div>
+    </header>
+
+    <!-- Mobile Quick Navigation Bar -->
+    <div class="md:hidden max-w-6xl mx-auto px-4 pb-2 flex items-center justify-center gap-4 text-xs font-medium text-slate-200">
+      <a href="#about" data-i18n="navAbout" class="hover:text-cyan-300 transition">About Me</a>
+      <span class="text-slate-600">•</span>
+      <a href="#projects" data-i18n="navProjects" class="hover:text-cyan-300 transition">Projects</a>
+      <span class="text-slate-600">•</span>
+      <a href="#contact" data-i18n="navContact" class="hover:text-cyan-300 transition">Contact</a>
+      <span class="text-slate-600">•</span>
+      <button type="button" id="openSamplesMobileBtn" data-i18n="navSamples" class="text-cyan-300 hover:text-cyan-200 font-semibold transition cursor-pointer">Sample Websites</button>
+    </div>
+
+    <!-- HERO SECTION -->
+    <section id="hero" class="max-w-4xl mx-auto px-4 sm:px-6 pt-8 pb-16 sm:pt-12 sm:pb-20 text-center">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-900/80 border border-purple-400/30 text-xs text-purple-200 mb-5">
+        <span class="w-2 h-2 rounded-full bg-cyan-400"></span>
+        <span data-i18n="heroBadge">Full Stack Web Developer &amp; Autodidact</span>
+      </div>
+
+      <h1 id="heroNameHeading" class="text-4xl sm:text-6xl font-extrabold tracking-tight text-white mb-6 drop-shadow">
+        Hi, It's Kaveesha Shehara
+      </h1>
+
+      <!-- Centered Circular Portrait -->
+      <div class="my-6 sm:my-7 flex justify-center">
+        <div class="hero-portal-frame">
+          <img
+            id="homeHeroPortraitImg"
+            src="https://raw.githubusercontent.com/craftmeetofficial/photo/main/Neon%20Rift%20Portrait%20with%20Headphones.png"
+            alt="Kaveesha Shehara portrait"
+          />
+          <span id="homeHeroMonogram" class="hidden text-3xl font-extrabold text-purple-200">KS</span>
+        </div>
+      </div>
+
+      <div class="max-w-2xl mx-auto mt-6 space-y-5">
+        <p data-i18n="heroSubtitle" class="text-base sm:text-lg text-slate-200 leading-relaxed max-w-xl mx-auto">
+          Self-taught full stack web developer crafting modern web platforms, interactive digital experiences, and practical software solutions with curiosity and precision.
+        </p>
+
+        <p data-i18n="heroHighlight" class="text-sm font-medium text-cyan-300">
+          Building CraftMeet, MAXRUCHIRA.LK, and Sri Lanka Unipath.
+        </p>
+
+        <div class="flex flex-wrap items-center justify-center gap-3.5 pt-2">
+          <a href="#projects" data-i18n="ctaProjects" class="btn-primary-grad px-6 py-3 text-sm">Explore Projects</a>
+          <a href="#contact" data-i18n="ctaContact" class="btn-secondary-glass px-6 py-3 text-sm">Get in Touch</a>
+        </div>
+
+        <div class="grid grid-cols-3 gap-3 sm:gap-5 pt-6 text-center">
+          <div class="glass-panel p-3.5 sm:p-4">
+            <div class="text-sm sm:text-base font-bold text-cyan-300" data-i18n="stat1Title">Full Stack</div>
+            <div class="text-xs text-slate-300 mt-0.5" data-i18n="stat1Sub">Frontend &amp; Backend</div>
+          </div>
+          <div class="glass-panel p-3.5 sm:p-4">
+            <div class="text-sm sm:text-base font-bold text-purple-300" data-i18n="stat2Title">Autodidact</div>
+            <div class="text-xs text-slate-300 mt-0.5" data-i18n="stat2Sub">Self-Taught Builder</div>
+          </div>
+          <div class="glass-panel p-3.5 sm:p-4">
+            <div class="text-sm sm:text-base font-bold text-pink-300" data-i18n="stat3Title">6 Languages</div>
+            <div class="text-xs text-slate-300 mt-0.5" data-i18n="stat3Sub">Live Localization</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT / WHO AM I SECTION -->
+    <section id="about" class="max-w-5xl mx-auto px-4 sm:px-6 py-10 motion-item">
+      <div class="glass-panel about-card-bg p-6 sm:p-10 grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+        <div class="md:col-span-5 flex justify-center">
+          <div class="about-photo-frame">
+            <img
+              id="aboutKaveeshaPortraitImg"
+              src="https://raw.githubusercontent.com/craftmeetofficial/photo/main/29380.jpeg"
+              alt="Kaveesha Shehara"
+            />
+            <span id="aboutHeroMonogram" class="hidden text-4xl font-extrabold text-purple-200">KS</span>
+          </div>
+        </div>
+
+        <div class="md:col-span-7 space-y-4">
+          <p class="text-xs uppercase tracking-widest text-purple-300 font-semibold" data-i18n="aboutTag">ABOUT ME</p>
+          <h2 class="text-2xl sm:text-4xl font-bold text-white" data-i18n="aboutTitle">About Kaveesha Shehara</h2>
+          <p class="text-slate-200 prose-balanced text-sm sm:text-base" data-i18n="aboutBody1">
+            I am a self-taught full stack developer from Sri Lanka focused on turning real-world ideas into clean, fast, and responsive web applications.
+          </p>
+          <p class="text-slate-300 prose-balanced text-sm sm:text-base" data-i18n="aboutBody2">
+            From community platforms to educational guides and digital storefronts, I enjoy designing intuitive interfaces paired with reliable backend logic.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS SECTION -->
+    <section id="projects" class="max-w-5xl mx-auto px-4 sm:px-6 py-10 motion-item">
+      <div class="glass-panel projects-card-bg p-6 sm:p-8 space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2">
+          <div>
+            <p data-i18n="projectsTag" class="text-xs uppercase tracking-widest text-pink-300 font-semibold mb-1">SELECTED WORK</p>
+            <h2 data-i18n="projectsTitle" class="text-2xl sm:text-3xl font-bold text-white">Featured Projects</h2>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <div class="p-5 rounded-xl bg-slate-900/65 border border-cyan-400/30 flex flex-col justify-between space-y-3">
+            <div class="space-y-2">
+              <span class="inline-block text-[11px] uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-cyan-500/15 text-cyan-300 border border-cyan-400/25">Community</span>
+              <h3 class="text-lg font-bold text-cyan-300">CraftMeet</h3>
+              <p data-i18n="proj1Desc" class="text-xs sm:text-sm text-slate-200 leading-relaxed">
+                A collaborative hub connecting creators, makers, and builders with interactive project spaces.
+              </p>
+            </div>
+          </div>
+          <div class="p-5 rounded-xl bg-slate-900/65 border border-purple-400/30 flex flex-col justify-between space-y-3">
+            <div class="space-y-2">
+              <span class="inline-block text-[11px] uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-purple-500/15 text-purple-300 border border-purple-400/25">Web Platform</span>
+              <h3 class="text-lg font-bold text-purple-300">MAXRUCHIRA.LK</h3>
+              <p data-i18n="proj2Desc" class="text-xs sm:text-sm text-slate-200 leading-relaxed">
+                A modern web presence built for smooth navigation, responsive performance, and clear brand presentation.
+              </p>
+            </div>
+          </div>
+          <div class="p-5 rounded-xl bg-slate-900/65 border border-pink-400/30 flex flex-col justify-between space-y-3">
+            <div class="space-y-2">
+              <span class="inline-block text-[11px] uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-pink-500/15 text-pink-300 border border-pink-400/25">Education</span>
+              <h3 class="text-lg font-bold text-pink-300">Sri Lanka Unipath</h3>
+              <p data-i18n="proj3Desc" class="text-xs sm:text-sm text-slate-200 leading-relaxed">
+                A helpful guidance resource structured to make university pathways easier for students to explore.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section id="contact" class="max-w-5xl mx-auto px-4 sm:px-6 pt-10 pb-16 motion-item">
+      <div class="glass-panel relative overflow-hidden p-6 sm:p-10 text-center">
+        <video
+          id="contactBgVideo"
+          class="contact-bg-video"
+          src="https://backiee.com/static/wallpapers/live_wallpapers/original/10504.mp4"
+          autoplay
+          muted
+          loop
+          playsinline
+          preload="auto"
+          aria-hidden="true"
+        ></video>
+        <div class="contact-bg-scrim" aria-hidden="true"></div>
+        <div class="relative z-10">
+        <p class="text-xs uppercase tracking-widest text-cyan-300 font-semibold mb-2" data-i18n="contactTag">CONNECT</p>
+        <h2 class="text-2xl sm:text-4xl font-bold text-white mb-3" data-i18n="contactTitle">Let's Build Something Great</h2>
+        <p class="text-sm sm:text-base text-slate-300 max-w-xl mx-auto mb-6 leading-relaxed" data-i18n="contactDesc">
+          Have a project idea, collaboration, or question? Reach out anytime and let's create something meaningful.
+        </p>
+        <div class="flex flex-wrap items-center justify-center gap-3">
+          <a href="mailto:contact@mrkaveeyabro.lk" class="btn-primary-grad px-6 py-3 text-sm" data-i18n="contactBtn">Send an Email</a>
+          <a href="#hero" class="btn-secondary-glass px-6 py-3 text-sm" data-i18n="backTopBtn">Back to Top</a>
+        </div>
+        <div class="mt-4 flex justify-center">
+          <button type="button" id="openSamplesContactBtn" class="btn-secondary-glass px-6 py-2.5 text-sm inline-flex items-center gap-2 border-cyan-400/40 hover:border-cyan-300 text-cyan-200 cursor-pointer">
+            <span data-i18n="navSamples">Sample Websites</span>
+            <span aria-hidden="true">→</span>
+          </button>
+        </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="max-w-6xl mx-auto px-4 sm:px-6 pb-10 text-center text-xs text-slate-400">
+      © <span id="footerYear">2026</span> MR KAVEEYA BRO — Kaveesha Shehara.
+    </footer>
+  </div>
+
+  <!-- DEDICATED SEPARATE WHO AM I PAGE VIEW -->
+  <div id="whoAmIPageView" class="who-page-view hidden" aria-hidden="true">
+    <div class="who-bg-layer" aria-hidden="true">
+      <video
+        id="whoBgVideo"
+        class="who-bg-video"
+        src="https://backiee.com/static/wallpapers/live_wallpapers/original/10623.mp4"
+        muted
+        loop
+        playsinline
+        preload="auto"
+      ></video>
+    </div>
+    <div class="who-bg-vignette" aria-hidden="true"></div>
+
+    <div class="relative z-10">
+      <!-- Top Bar for Who Am I Page -->
+      <header class="w-full max-w-4xl mx-auto px-4 sm:px-6 pt-5 pb-4 flex items-center justify-between gap-3">
+        <button type="button" id="backFromWhoAmIBtn" class="btn-secondary-glass px-4 py-2 text-xs sm:text-sm inline-flex items-center gap-2 cursor-pointer">
+          <span>←</span>
+          <span data-i18n="whoBackHome">Back to Home</span>
+        </button>
+
+        <div class="flex items-center gap-2.5">
+          <span class="hidden sm:inline text-xs font-bold tracking-wider text-cyan-200 uppercase">MR KAVEEYA BRO</span>
+          <button id="whoPageLangBadge" type="button" class="btn-secondary-glass px-3.5 py-1.5 text-xs uppercase tracking-wider cursor-pointer">
+            EN
+          </button>
+        </div>
+      </header>
+
+      <!-- Who Am I Content Container -->
+      <main class="max-w-4xl mx-auto px-4 sm:px-6 pt-3 space-y-6">
+        <!-- Hero Intro Card -->
+        <section class="who-glass-card p-6 sm:p-10 who-anim-block" data-who-delay="0">
+          <div class="text-center border-b border-white/10 pb-6 mb-6">
+            <span data-i18n="whoPageTag" class="inline-block text-xs uppercase tracking-widest text-cyan-300 font-semibold px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-400/25 mb-3">WHO AM I?</span>
+            <h1 id="whoPageTitleHeading" class="text-3xl sm:text-5xl font-extrabold text-white tracking-tight mb-3">
+              Kaveesha Shehara
+            </h1>
+            <p data-i18n="whoRoleLine" class="text-xs sm:text-base font-semibold text-purple-200 tracking-wide">
+              Full Stack Web Developer | Autodidact | Technology Enthusiast
+            </p>
+          </div>
+
+          <div class="space-y-4 mx-auto prose-balanced text-slate-100 text-sm sm:text-base">
+            <p data-i18n="whoIntroP1">
+              I am Kaveesha Shehara, a passionate Full Stack Web Developer and autodidact who believes that creativity, curiosity, and continuous learning are the keys to building great things.
+            </p>
+            <p data-i18n="whoIntroP2" class="text-slate-200">
+              My journey into web development began with a curiosity about how websites and digital experiences work. Over time, that curiosity developed into a passion for designing, developing, and improving web applications.
+            </p>
+            <p data-i18n="whoIntroP3" class="text-slate-200">
+              I enjoy turning ideas into interactive digital experiences using modern web technologies. I explore different programming languages, development tools, and technologies to expand my knowledge and improve my skills.
+            </p>
+          </div>
+        </section>
+
+        <!-- My Development Journey & My Projects (2-Column Balanced Grid on Desktop) -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- My Development Journey -->
+          <section class="who-glass-card p-6 sm:p-8 flex flex-col justify-between space-y-4 who-anim-block" data-who-delay="100">
+            <div class="space-y-3.5">
+              <div class="flex items-center gap-2.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-cyan-400"></span>
+                <h2 data-i18n="whoJourneyTitle" class="text-xl sm:text-2xl font-bold text-cyan-300">My Development Journey</h2>
+              </div>
+              <p data-i18n="whoJourneyP1" class="text-slate-100 text-sm sm:text-base leading-relaxed">
+                I believe that learning is a continuous process. As an autodidact, I enjoy teaching myself new concepts, solving technical problems, experimenting with code, and learning through real-world projects.
+              </p>
+              <p data-i18n="whoJourneyP2" class="text-slate-200 text-sm sm:text-base leading-relaxed">
+                Rather than limiting myself to a single programming language, I am interested in understanding different technologies and using the right tools to bring my ideas to life.
+              </p>
+            </div>
+          </section>
+
+          <!-- My Projects -->
+          <section class="who-glass-card p-6 sm:p-8 flex flex-col justify-between space-y-4 who-anim-block" data-who-delay="160">
+            <div class="space-y-3.5">
+              <div class="flex items-center gap-2.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-pink-400"></span>
+                <h2 data-i18n="whoProjectsTitle" class="text-xl sm:text-2xl font-bold text-pink-300">My Projects</h2>
+              </div>
+              <p data-i18n="whoProjectsP1" class="text-slate-100 text-sm sm:text-base leading-relaxed">
+                I enjoy building practical projects that combine functionality, creativity, and modern design. CraftMeet is one of my main projects, developed to bring gaming communities together through interactive community features.
+              </p>
+              <p data-i18n="whoProjectsP2" class="text-slate-200 text-sm sm:text-base leading-relaxed">
+                I also work on other website projects, including MAXRUCHIRA.LK and Sri Lanka UniPath.
+              </p>
+              <p data-i18n="whoProjectsP3" class="text-slate-200 text-sm sm:text-base leading-relaxed">
+                Each project gives me an opportunity to learn something new, improve my development skills, and transform ideas into real digital products.
+              </p>
+            </div>
+          </section>
+        </div>
+
+        <!-- What I Do -->
+        <section class="who-glass-card p-6 sm:p-8 space-y-5 who-anim-block" data-who-delay="220">
+          <div class="flex items-center gap-2.5">
+            <span class="w-2.5 h-2.5 rounded-full bg-purple-400"></span>
+            <h2 data-i18n="whoWhatIDoTitle" class="text-xl sm:text-2xl font-bold text-purple-300">What I Do</h2>
+          </div>
+          <ul class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm sm:text-base text-slate-100">
+            <li class="who-skill-pill p-3.5 rounded-xl bg-slate-900/60 border border-cyan-400/20 flex items-center gap-3">
+              <span class="w-2 h-2 rounded-full bg-cyan-400 shrink-0"></span>
+              <span data-i18n="whoSkill1">Front-End Web Development</span>
+            </li>
+            <li class="who-skill-pill p-3.5 rounded-xl bg-slate-900/60 border border-purple-400/20 flex items-center gap-3">
+              <span class="w-2 h-2 rounded-full bg-purple-400 shrink-0"></span>
+              <span data-i18n="whoSkill2">Back-End Web Development</span>
+            </li>
+            <li class="who-skill-pill p-3.5 rounded-xl bg-slate-900/60 border border-pink-400/20 flex items-center gap-3">
+              <span class="w-2 h-2 rounded-full bg-pink-400 shrink-0"></span>
+              <span data-i18n="whoSkill3">Website Design and Development</span>
+            </li>
+            <li class="who-skill-pill p-3.5 rounded-xl bg-slate-900/60 border border-cyan-400/20 flex items-center gap-3">
+              <span class="w-2 h-2 rounded-full bg-cyan-400 shrink-0"></span>
+              <span data-i18n="whoSkill4">HTML, CSS, and JavaScript</span>
+            </li>
+            <li class="who-skill-pill p-3.5 rounded-xl bg-slate-900/60 border border-purple-400/20 flex items-center gap-3">
+              <span class="w-2 h-2 rounded-full bg-purple-400 shrink-0"></span>
+              <span data-i18n="whoSkill5">Firebase Authentication and Realtime Database</span>
+            </li>
+            <li class="who-skill-pill p-3.5 rounded-xl bg-slate-900/60 border border-pink-400/20 flex items-center gap-3">
+              <span class="w-2 h-2 rounded-full bg-pink-400 shrink-0"></span>
+              <span data-i18n="whoSkill6">Responsive and Interactive Web Experiences</span>
+            </li>
+            <li class="who-skill-pill p-3.5 rounded-xl bg-slate-900/60 border border-cyan-400/20 flex items-center gap-3">
+              <span class="w-2 h-2 rounded-full bg-cyan-400 shrink-0"></span>
+              <span data-i18n="whoSkill7">Working with APIs and Web Technologies</span>
+            </li>
+            <li class="who-skill-pill p-3.5 rounded-xl bg-slate-900/60 border border-purple-400/20 flex items-center gap-3">
+              <span class="w-2 h-2 rounded-full bg-purple-400 shrink-0"></span>
+              <span data-i18n="whoSkill8">Problem Solving and Continuous Learning</span>
+            </li>
+          </ul>
+        </section>
+
+        <!-- My Vision -->
+        <section class="who-glass-card p-6 sm:p-9 space-y-4 who-anim-block" data-who-delay="300">
+          <div class="flex items-center gap-2.5">
+            <span class="w-2.5 h-2.5 rounded-full bg-cyan-400"></span>
+            <h2 data-i18n="whoVisionTitle" class="text-xl sm:text-2xl font-bold text-cyan-300">My Vision</h2>
+          </div>
+
+          <div class="space-y-3.5 prose-balanced">
+            <p data-i18n="whoVisionP1" class="text-slate-100 text-sm sm:text-base">
+              My goal is to continue growing as a developer, create meaningful digital experiences, and build technology that people can genuinely use and enjoy.
+            </p>
+            <p data-i18n="whoVisionP2" class="text-slate-200 text-sm sm:text-base">
+              I aspire to become a skilled software developer and contribute to innovative projects while continuing to explore the ever-evolving world of technology.
+            </p>
+          </div>
+
+          <div class="p-4 sm:p-5 rounded-xl bg-slate-900/70 border border-purple-400/25">
+            <p data-i18n="whoVisionMotto" class="who-motto-glow text-base sm:text-lg font-bold text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 via-purple-300 to-pink-300">
+              I am not just learning to code. I am learning to build, create, and make ideas real.
+            </p>
+          </div>
+
+          <div class="pt-3 flex flex-wrap items-center justify-between gap-3 border-t border-white/10">
+            <button type="button" id="bottomBackHomeBtn" class="btn-primary-grad px-6 py-2.5 text-sm cursor-pointer" data-i18n="whoBackHome">
+              Back to Home
+            </button>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+
+  <!-- DEDICATED SEPARATE SAMPLE WEBSITES PAGE VIEW -->
+  <div id="sampleWebsitesPageView" class="who-page-view hidden" aria-hidden="true">
+    <div class="relative z-10">
+      <!-- Top Bar for Sample Websites Page -->
+      <header class="w-full max-w-6xl mx-auto px-4 sm:px-6 pt-5 pb-4 flex items-center justify-between gap-3">
+        <button type="button" id="backFromSamplesBtn" class="btn-secondary-glass px-4 py-2 text-xs sm:text-sm inline-flex items-center gap-2 cursor-pointer">
+          <span>←</span>
+          <span data-i18n="whoBackHome">Back to Home</span>
+        </button>
+
+        <div class="flex items-center gap-2.5">
+          <span class="hidden sm:inline text-xs font-bold tracking-wider text-purple-200 uppercase">MR KAVEEYA BRO</span>
+          <button id="samplesPageLangBadge" type="button" class="btn-secondary-glass px-3.5 py-1.5 text-xs uppercase tracking-wider cursor-pointer">
+            EN
+          </button>
+        </div>
+      </header>
+
+      <!-- Sample Websites Showcase Content -->
+      <main class="max-w-6xl mx-auto px-4 sm:px-6 pt-4 pb-12 space-y-8">
+        <section class="glass-panel p-6 sm:p-10 text-center space-y-3">
+          <span data-i18n="samplesPageTag" class="inline-block text-xs uppercase tracking-widest text-cyan-300 font-semibold px-3.5 py-1 rounded-full bg-cyan-500/10 border border-cyan-400/25">
+            WEB DESIGN PORTFOLIO
+          </span>
+          <h1 data-i18n="samplesPageTitle" class="text-3xl sm:text-5xl font-extrabold text-white tracking-tight">
+            Sample Websites
+          </h1>
+          <p data-i18n="samplesPageSubtitle" class="text-sm sm:text-base text-slate-200 max-w-2xl mx-auto leading-relaxed">
+            Explore complete, interactive websites crafted across e-commerce, creative portfolios, business studios, and artisan retail. Click any card to open the full live website in a separate page.
+          </p>
+        </section>
+
+        <!-- Sample Websites Cards Grid -->
+        <section class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- Sample Card 1: Nethmi Senanayake Portfolio -->
+          <a
+            href="samples/nethmi-senanayake-portfolio.html"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="glass-panel p-6 sm:p-7 flex flex-col justify-between space-y-5 border border-pink-400/30 hover:border-pink-400/75 transition duration-300 hover:-translate-y-1 group block"
+          >
+            <div class="space-y-4">
+              <div class="rounded-xl overflow-hidden border border-white/10 bg-slate-950/70 aspect-[16/9] relative">
+                <img
+                  src="https://thumbs.dreamstime.com/b/portrait-positive-skilled-afro-american-girl-web-designer-engineer-sit-chair-enjoy-her-night-company-data-work-hold-glasses-177345130.jpg"
+                  alt="Nethmi Visual Designer"
+                  class="w-full h-full object-cover block"
+                />
+              </div>
+
+              <div class="space-y-2">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="inline-block text-[11px] uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-pink-500/15 text-pink-300 border border-pink-400/25">Creative &amp; Editorial</span>
+                  <span class="text-xs text-slate-400">HTML • Tailwind • JS</span>
+                </div>
+                <h2 class="text-xl font-bold text-white group-hover:text-pink-300 transition">Nethmi. — Visual Designer Portfolio</h2>
+                <p data-i18n="sample1Desc" class="text-xs sm:text-sm text-slate-200 leading-relaxed">
+                  Soft editorial portfolio crafted for a visual designer and creative storyteller with interactive gallery filters, project previews, and romantic ivory-blush styling.
+                </p>
+              </div>
+            </div>
+
+            <div class="pt-3 border-t border-white/10 flex items-center justify-between">
+              <span class="text-xs font-semibold text-pink-300" data-i18n="openLiveSite">Open Live Website</span>
+              <span class="btn-primary-grad px-4 py-1.5 text-xs inline-flex items-center gap-1.5">
+                <span data-i18n="livePreviewBtn">Live Preview</span>
+                <span>↗</span>
+              </span>
+            </div>
+          </a>
+
+          <!-- Sample Card 2: K.S BUILD Hardware Marketplace -->
+          <a
+            href="samples/ks-build-hardware-marketplace.html"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="glass-panel p-6 sm:p-7 flex flex-col justify-between space-y-5 border border-amber-400/30 hover:border-amber-400/75 transition duration-300 hover:-translate-y-1 group block"
+          >
+            <div class="space-y-4">
+              <div class="rounded-xl overflow-hidden border border-white/10 bg-slate-950/70 aspect-[16/9] relative">
+                <img
+                  src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcST7i9Ef3FOPk7AQRb9i98_VzH6U0zyl6GGhHnKUnuFmg&s=10"
+                  alt="K.S BUILD"
+                  class="w-full h-full object-cover block"
+                />
+              </div>
+
+              <div class="space-y-2">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="inline-block text-[11px] uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-400/25">E-Commerce &amp; Tech</span>
+                  <span class="text-xs text-slate-400">HTML • Tailwind • JS</span>
+                </div>
+                <h2 class="text-xl font-bold text-white group-hover:text-amber-300 transition">K.S BUILD — Hardware Marketplace</h2>
+                <p data-i18n="sample2Desc" class="text-xs sm:text-sm text-slate-200 leading-relaxed">
+                  Full-featured Sri Lankan PC hardware storefront with LKR/USD currency toggle, KOKO 3-installment breakdown, category search, and interactive shopping cart.
+                </p>
+              </div>
+            </div>
+
+            <div class="pt-3 border-t border-white/10 flex items-center justify-between">
+              <span class="text-xs font-semibold text-amber-300" data-i18n="openLiveSite">Open Live Website</span>
+              <span class="btn-primary-grad px-4 py-1.5 text-xs inline-flex items-center gap-1.5">
+                <span data-i18n="livePreviewBtn">Live Preview</span>
+                <span>↗</span>
+              </span>
+            </div>
+          </a>
+
+          <!-- Sample Card 3: Veridian & Co. Business Studio -->
+          <a
+            href="samples/veridian-co-business-studio.html"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="glass-panel p-6 sm:p-7 flex flex-col justify-between space-y-5 border border-cyan-400/30 hover:border-cyan-400/75 transition duration-300 hover:-translate-y-1 group block"
+          >
+            <div class="space-y-4">
+              <div class="rounded-xl overflow-hidden border border-white/10 bg-slate-950/70 aspect-[16/9] relative">
+                <img
+                  src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS5OQ5_UcCyRp7jhAKw3L1qDrlWyph36MxW7TibbZjXMDgslio5YTLuXrI&s=10"
+                  alt="Veridian &amp; Co"
+                  class="w-full h-full object-cover block"
+                />
+              </div>
+
+              <div class="space-y-2">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="inline-block text-[11px] uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-cyan-500/15 text-cyan-300 border border-cyan-400/25">Corporate &amp; Agency</span>
+                  <span class="text-xs text-slate-400">HTML • Tailwind • JS</span>
+                </div>
+                <h2 class="text-xl font-bold text-white group-hover:text-cyan-300 transition">Veridian &amp; Co. — Business Studio</h2>
+                <p data-i18n="sample3Desc" class="text-xs sm:text-sm text-slate-200 leading-relaxed">
+                  Classic-modern 5-page business studio experience featuring dedicated Home, Services, Portfolio, About, and Contact views with live case-study inspection.
+                </p>
+              </div>
+            </div>
+
+            <div class="pt-3 border-t border-white/10 flex items-center justify-between">
+              <span class="text-xs font-semibold text-cyan-300" data-i18n="openLiveSite">Open Live Website</span>
+              <span class="btn-primary-grad px-4 py-1.5 text-xs inline-flex items-center gap-1.5">
+                <span data-i18n="livePreviewBtn">Live Preview</span>
+                <span>↗</span>
+              </span>
+            </div>
+          </a>
+
+          <!-- Sample Card 4: Velvet & Crumb Artisan Pâtisserie -->
+          <a
+            href="samples/velvet-crumb-patisserie.html"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="glass-panel p-6 sm:p-7 flex flex-col justify-between space-y-5 border border-purple-400/30 hover:border-purple-400/75 transition duration-300 hover:-translate-y-1 group block"
+          >
+            <div class="space-y-4">
+              <div class="rounded-xl overflow-hidden border border-white/10 bg-slate-950/70 aspect-[16/9] relative">
+                <img
+                  src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTleGSQANH9DSIt5niXNfJ3NtiN36211whT6XceXAkFUgoRXYWQIdFDnkM&s=10"
+                  alt="Velvet &amp; Crumb"
+                  class="w-full h-full object-cover block"
+                />
+              </div>
+
+              <div class="space-y-2">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="inline-block text-[11px] uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-purple-500/15 text-purple-300 border border-purple-400/25">Bakery &amp; Luxury Retail</span>
+                  <span class="text-xs text-slate-400">HTML • Tailwind • JS</span>
+                </div>
+                <h2 class="text-xl font-bold text-white group-hover:text-purple-300 transition">Velvet &amp; Crumb — Artisan Pâtisserie</h2>
+                <p data-i18n="sample4Desc" class="text-xs sm:text-sm text-slate-200 leading-relaxed">
+                  Elegant artisan cake atelier storefront with interactive cake size/flavor customizer, live LKR pricing, custom tier booking form, and slide-out pastry bag.
+                </p>
+              </div>
+            </div>
+
+            <div class="pt-3 border-t border-white/10 flex items-center justify-between">
+              <span class="text-xs font-semibold text-purple-300" data-i18n="openLiveSite">Open Live Website</span>
+              <span class="btn-primary-grad px-4 py-1.5 text-xs inline-flex items-center gap-1.5">
+                <span data-i18n="livePreviewBtn">Live Preview</span>
+                <span>↗</span>
+              </span>
+            </div>
+          </a>
+        </section>
+
+        <!-- Bottom Back to Home Action -->
+        <div class="pt-2 flex justify-center">
+          <button type="button" id="bottomBackFromSamplesBtn" class="btn-primary-grad px-7 py-3 text-sm cursor-pointer" data-i18n="whoBackHome">
+            Back to Home
+          </button>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const SUPPORTED_LANGS = ['en', 'si', 'ta', 'es', 'fr', 'hi'];
+      const STORAGE_LANG_KEY = 'ks_portfolio_lang_v1';
+      const STORAGE_LANG_CHOSEN_KEY = 'ks_portfolio_lang_chosen_v1';
+
+      const TRANSLATIONS = {
+        en: {
+          navAbout: 'About Me',
+          navProjects: 'Projects',
+          navContact: 'Contact',
+          heroBadge: 'Full Stack Web Developer & Autodidact',
+          heroGreeting: "Hi, It's Kaveesha Shehara",
+          heroSubtitle: 'Self-taught full stack web developer crafting modern web platforms, interactive digital experiences, and practical software solutions with curiosity and precision.',
+          heroHighlight: 'Building CraftMeet, MAXRUCHIRA.LK, and Sri Lanka Unipath.',
+          ctaWhoAmI: 'Who Am I?',
+          ctaProjects: 'Explore Projects',
+          ctaContact: 'Get in Touch',
+          stat1Title: 'Full Stack',
+          stat1Sub: 'Frontend & Backend',
+          stat2Title: 'Autodidact',
+          stat2Sub: 'Self-Taught Builder',
+          stat3Title: '6 Languages',
+          stat3Sub: 'Live Localization',
+          aboutTag: 'ABOUT ME',
+          aboutTitle: 'About Kaveesha Shehara',
+          aboutBody1: 'I am a self-taught full stack developer from Sri Lanka focused on turning real-world ideas into clean, fast, and responsive web applications.',
+          aboutBody2: 'From community platforms to educational guides and digital storefronts, I enjoy designing intuitive interfaces paired with reliable backend logic.',
+          projectsTag: 'SELECTED WORK',
+          projectsTitle: 'Featured Projects',
+          proj1Desc: 'A collaborative hub connecting creators, makers, and builders with interactive project spaces.',
+          proj2Desc: 'A modern web presence built for smooth navigation, responsive performance, and clear brand presentation.',
+          proj3Desc: 'A helpful guidance resource structured to make university pathways easier for students to explore.',
+          contactTag: 'CONNECT',
+          contactTitle: "Let's Build Something Great",
+          contactDesc: "Have a project idea, collaboration, or question? Reach out anytime and let's create something meaningful.",
+          contactBtn: 'Send an Email',
+          backTopBtn: 'Back to Top',
+          whoBackHome: 'Back to Home',
+          whoPageTag: 'WHO AM I?',
+          whoRoleLine: 'Full Stack Web Developer | Autodidact | Technology Enthusiast',
+          whoIntroP1: 'I am Kaveesha Shehara, a passionate Full Stack Web Developer and autodidact who believes that creativity, curiosity, and continuous learning are the keys to building great things.',
+          whoIntroP2: 'My journey into web development began with a curiosity about how websites and digital experiences work. Over time, that curiosity developed into a passion for designing, developing, and improving web applications.',
+          whoIntroP3: 'I enjoy turning ideas into interactive digital experiences using modern web technologies. I explore different programming languages, development tools, and technologies to expand my knowledge and improve my skills.',
+          whoJourneyTitle: 'My Development Journey',
+          whoJourneyP1: 'I believe that learning is a continuous process. As an autodidact, I enjoy teaching myself new concepts, solving technical problems, experimenting with code, and learning through real-world projects.',
+          whoJourneyP2: 'Rather than limiting myself to a single programming language, I am interested in understanding different technologies and using the right tools to bring my ideas to life.',
+          whoWhatIDoTitle: 'What I Do',
+          whoSkill1: 'Front-End Web Development',
+          whoSkill2: 'Back-End Web Development',
+          whoSkill3: 'Website Design and Development',
+          whoSkill4: 'HTML, CSS, and JavaScript',
+          whoSkill5: 'Firebase Authentication and Realtime Database',
+          whoSkill6: 'Responsive and Interactive Web Experiences',
+          whoSkill7: 'Working with APIs and Web Technologies',
+          whoSkill8: 'Problem Solving and Continuous Learning',
+          whoProjectsTitle: 'My Projects',
+          whoProjectsP1: 'I enjoy building practical projects that combine functionality, creativity, and modern design. CraftMeet is one of my main projects, developed to bring gaming communities together through interactive community features.',
+          whoProjectsP2: 'I also work on other website projects, including MAXRUCHIRA.LK and Sri Lanka UniPath.',
+          whoProjectsP3: 'Each project gives me an opportunity to learn something new, improve my development skills, and transform ideas into real digital products.',
+          whoVisionTitle: 'My Vision',
+          whoVisionP1: 'My goal is to continue growing as a developer, create meaningful digital experiences, and build technology that people can genuinely use and enjoy.',
+          whoVisionP2: 'I aspire to become a skilled software developer and contribute to innovative projects while continuing to explore the ever-evolving world of technology.',
+          whoVisionMotto: 'I am not just learning to code. I am learning to build, create, and make ideas real.',
+          navSamples: 'Sample Websites',
+          samplesPageTag: 'WEB DESIGN PORTFOLIO',
+          samplesPageTitle: 'Sample Websites',
+          samplesPageSubtitle: 'Explore complete, interactive websites crafted across e-commerce, creative portfolios, business studios, and artisan retail. Click any card to open the full live website in a separate page.',
+          sample1Desc: 'Soft editorial portfolio crafted for a visual designer and creative storyteller with interactive gallery filters, project previews, and romantic ivory-blush styling.',
+          sample2Desc: 'Full-featured Sri Lankan PC hardware storefront with LKR/USD currency toggle, KOKO 3-installment breakdown, category search, and interactive shopping cart.',
+          sample3Desc: 'Classic-modern 5-page business studio experience featuring dedicated Home, Services, Portfolio, About, and Contact views with live case-study inspection.',
+          sample4Desc: 'Elegant artisan cake atelier storefront with interactive cake size/flavor customizer, live LKR pricing, custom tier booking form, and slide-out pastry bag.',
+          openLiveSite: 'Open Live Website',
+          livePreviewBtn: 'Live Preview'
+        },
+        si: {
+          navAbout: 'මා ගැන',
+          navProjects: 'ව්‍යාපෘති',
+          navContact: 'සම්බන්ධ වන්න',
+          heroBadge: 'Full Stack Web Developer & Autodidact',
+          heroGreeting: "Hi, It's Kaveesha Shehara",
+          heroSubtitle: 'නවීන වෙබ් වේදිකා, ආකර්ෂණීය ඩිජිටල් අත්දැකීම් සහ ප්‍රායෝගික මෘදුකාංග විසඳුම් නිර්මාණය කරන ස්වයං-ඉගෙනුම් Full Stack වෙබ් සංවර්ධකයෙක්.',
+          heroHighlight: 'CraftMeet, MAXRUCHIRA.LK සහ Sri Lanka Unipath සමඟින්.',
+          ctaWhoAmI: 'මම කවුද?',
+          ctaProjects: 'ව්‍යාපෘති බලන්න',
+          ctaContact: 'සම්බන්ධ වන්න',
+          stat1Title: 'Full Stack',
+          stat1Sub: 'Frontend & Backend',
+          stat2Title: 'Autodidact',
+          stat2Sub: 'Self-Taught Builder',
+          stat3Title: 'භාෂා 6ක්',
+          stat3Sub: 'සජීවී පරිවර්තන',
+          aboutTag: 'මා ගැන',
+          aboutTitle: 'කවීෂ ශෙහාර ගැන',
+          aboutBody1: 'සැබෑ අවශ්‍යතා වෙනුවෙන් වේගවත් සහ ප්‍රතිචාරාත්මක වෙබ් යෙදුම් නිර්මාණය කරන ශ්‍රී ලාංකික Full Stack වෙබ් සංවර්ධකයෙකි.',
+          aboutBody2: 'ප්‍රජා වේදිකා, අධ්‍යාපන මඟපෙන්වීම් සහ ඩිජිටල් වේදිකා හරහා පැහැදිලි නිර්මාණ සහ ශක්තිමත් තාක්ෂණය එක් කරමි.',
+          projectsTag: 'තෝරාගත් නිර්මාණ',
+          projectsTitle: 'ප්‍රධාන ව්‍යාපෘති',
+          proj1Desc: 'නිර්මාණකරුවන් සහ සංවර්ධකයින් එක් කරන සහයෝගී වෙබ් වේදිකාව.',
+          proj2Desc: 'සුමට ගමන් පහසුව සහ වේගවත් ක්‍රියාකාරිත්වය සහිත නවීන වෙබ් අත්දැකීම.',
+          proj3Desc: 'සිසුන්ට විශ්වවිද්‍යාල මාර්ග පහසුවෙන් තේරුම් ගැනීමට සැකසූ මඟපෙන්වීමේ වේදිකාව.',
+          contactTag: 'සම්බන්ධතා',
+          contactTitle: 'අපි අලුත් දෙයක් නිර්මාණය කරමු',
+          contactDesc: 'ව්‍යාපෘති අදහසක්, සහයෝගයක් හෝ ප්‍රශ්නයක් තිබේ නම් ඕනෑම වේලාවක සම්බන්ධ වන්න.',
+          contactBtn: 'ඊමේල් යවන්න',
+          backTopBtn: 'ඉහළට යන්න',
+          whoBackHome: 'මුල් පිටුවට',
+          whoPageTag: 'මම කවුද?',
+          whoRoleLine: 'Full Stack Web Developer | Autodidact | Technology Enthusiast',
+          whoIntroP1: 'මම කවීෂ ශෙහාර, නිර්මාණශීලීත්වය, කුතුහලය සහ අඛණ්ඩ ඉගෙනීම විශිෂ්ට දේ නිර්මාණය කිරීමේ යතුර බව විශ්වාස කරන Full Stack Web Developer සහ autodidact කෙනෙක්.',
+          whoIntroP2: 'වෙබ් අඩවි සහ ඩිජිටල් අත්දැකීම් ක්‍රියා කරන ආකාරය පිළිබඳ කුතුහලයෙන් මගේ වෙබ් සංවර්ධන ගමන ආරම්භ විය. කාලයත් සමඟ එය වෙබ් යෙදුම් නිර්මාණය කිරීමේ සහ වැඩිදියුණු කිරීමේ දැඩි ආශාවක් බවට පත් විය.',
+          whoIntroP3: 'නවීන වෙබ් තාක්ෂණයන් භාවිතයෙන් අදහස් අන්තර්ක්‍රියාකාරී ඩිජිටල් අත්දැකීම් බවට පත් කිරීමට මම කැමතියි. මගේ දැනුම සහ කුසලතා වැඩිදියුණු කර ගැනීමට විවිධ ක්‍රමලේඛන භාෂා සහ මෙවලම් ගවේෂණය කරමි.',
+          whoJourneyTitle: 'මගේ සංවර්ධන ගමන',
+          whoJourneyP1: 'ඉගෙනීම අඛණ්ඩ ක්‍රියාවලියක් බව මම විශ්වාස කරමි. ස්වයං-ඉගෙනුම්කරුවෙකු ලෙස නව සංකල්ප ඉගෙන ගැනීමට, තාක්ෂණික ගැටළු විසඳීමට සහ සැබෑ ව්‍යාපෘති හරහා ඉගෙන ගැනීමට මම කැමතියි.',
+          whoJourneyP2: 'එක් ක්‍රමලේඛන භාෂාවකට පමණක් සීමා නොවී, විවිධ තාක්ෂණයන් අවබෝධ කර ගනිමින් මගේ අදහස් යථාර්ථයක් කිරීමට සුදුසුම මෙවලම් භාවිතා කිරීමට මම උනන්දු වෙමි.',
+          whoWhatIDoTitle: 'මම කරන දේ',
+          whoSkill1: 'Front-End වෙබ් සංවර්ධනය',
+          whoSkill2: 'Back-End වෙබ් සංවර්ධනය',
+          whoSkill3: 'වෙබ් අඩවි නිර්මාණය සහ සංවර්ධනය',
+          whoSkill4: 'HTML, CSS, සහ JavaScript',
+          whoSkill5: 'Firebase Authentication සහ Realtime Database',
+          whoSkill6: 'ප්‍රතිචාරාත්මක සහ අන්තර්ක්‍රියාකාරී වෙබ් අත්දැකීම්',
+          whoSkill7: 'APIs සහ වෙබ් තාක්ෂණයන් සමඟ වැඩ කිරීම',
+          whoSkill8: 'ගැටළු විසඳීම සහ අඛණ්ඩ ඉගෙනීම',
+          whoProjectsTitle: 'මගේ ව්‍යාපෘති',
+          whoProjectsP1: 'ක්‍රියාකාරීත්වය, නිර්මාණශීලීත්වය සහ නවීන නිර්මාණය ඒකාබද්ධ කරන ප්‍රායෝගික ව්‍යාපෘති ගොඩනැගීමට මම කැමතියි. CraftMeet යනු ක්‍රීඩා ප්‍රජාවන් එක් කිරීමට නිර්මාණය කළ මගේ ප්‍රධාන ව්‍යාපෘතියකි.',
+          whoProjectsP2: 'MAXRUCHIRA.LK සහ Sri Lanka UniPath ඇතුළු අනෙකුත් වෙබ් අඩවි ව්‍යාපෘතිවලද මම වැඩ කරමි.',
+          whoProjectsP3: 'සෑම ව්‍යාපෘතියක්ම මට අලුත් දෙයක් ඉගෙන ගැනීමට, මගේ කුසලතා වැඩිදියුණු කිරීමට සහ අදහස් සැබෑ ඩිජිටල් නිෂ්පාදන බවට පත් කිරීමට අවස්ථාවක් ලබා දෙයි.',
+          whoVisionTitle: 'මගේ දැක්ම',
+          whoVisionP1: 'මගේ ඉලක්කය වන්නේ සංවර්ධකයෙකු ලෙස අඛණ්ඩව වර්ධනය වීම, අර්ථවත් ඩිජිටල් අත්දැකීම් නිර්මාණය කිරීම සහ මිනිසුන්ට සැබවින්ම භාවිතා කර සතුටු විය හැකි තාක්ෂණය ගොඩනැගීමයි.',
+          whoVisionP2: 'දක්ෂ මෘදුකාංග සංවර්ධකයෙකු වීමට සහ නිරන්තරයෙන් වෙනස් වන තාක්ෂණික ලෝකය ගවේෂණය කරමින් නව්‍ය ව්‍යාපෘති සඳහා දායක වීමට මම බලාපොරොත්තු වෙමි.',
+          whoVisionMotto: 'මම කේතනය කිරීමට පමණක් ඉගෙන ගන්නේ නැත. මම ගොඩනැගීමට, නිර්මාණය කිරීමට සහ අදහස් සැබෑ කිරීමට ඉගෙන ගනිමි.',
+          navSamples: 'Sample Websites',
+          samplesPageTag: 'වෙබ් නිර්මාණ එකතුව',
+          samplesPageTitle: 'Sample Websites',
+          samplesPageSubtitle: 'E-commerce, නිර්මාණශීලී portfolios, ව්‍යාපාරික වෙබ් අඩවි සහ අනෙකුත් අංශ සඳහා මා නිර්මාණය කළ සම්පූර්ණ වෙබ් අඩවි ගවේෂණය කරන්න. ඕනෑම card එකක් click කර වෙනම පිටුවකින් සජීවීව බලන්න.',
+          sample1Desc: 'Visual designer සහ creative storyteller කෙනෙකු වෙනුවෙන් gallery filters සහ project previews සමඟ නිර්මාණය කළ ආකර්ෂණීය portfolio වෙබ් අඩවිය.',
+          sample2Desc: 'LKR/USD මුදල් ඒකක මාරු කිරීම, KOKO වාරික ගණනය, search සහ shopping cart පහසුකම් සහිත ශ්‍රී ලාංකික PC hardware වෙබ් අඩවිය.',
+          sample3Desc: 'Home, Services, Portfolio, About සහ Contact පිටු 5කින් සමන්විත නවීන ව්‍යාපාරික studio වෙබ් අඩවිය.',
+          sample4Desc: 'Cake ප්‍රමාණය සහ රසය තෝරාගැනීමේ පහසුකම, සජීවී LKR මිල ගණන් සහ online ඇණවුම් පද්ධතිය සහිත artisan cake වෙබ් අඩවිය.',
+          openLiveSite: 'සජීවී වෙබ් අඩවිය විවෘත කරන්න',
+          livePreviewBtn: 'සජීවීව බලන්න'
+        },
+        ta: {
+          navAbout: 'என்னைப் பற்றி',
+          navProjects: 'திட்டங்கள்',
+          navContact: 'தொடர்பு',
+          heroBadge: 'Full Stack Web Developer & Autodidact',
+          heroGreeting: "Hi, It's Kaveesha Shehara",
+          heroSubtitle: 'நவீன வலைத் தளங்கள், ஊடாடும் டிஜிட்டல் அனுபவங்கள் மற்றும் நடைமுறை மென்பொருள் தீர்வுகளை உருவாக்கும் சுயமாகக் கற்ற Full Stack உருவாக்குநர்.',
+          heroHighlight: 'CraftMeet, MAXRUCHIRA.LK மற்றும் Sri Lanka Unipath உருவாக்கம்.',
+          ctaWhoAmI: 'நான் யார்?',
+          ctaProjects: 'திட்டங்களைக் காண்க',
+          ctaContact: 'தொடர்பு கொள்ள',
+          stat1Title: 'Full Stack',
+          stat1Sub: 'Frontend & Backend',
+          stat2Title: 'Autodidact',
+          stat2Sub: 'Self-Taught Builder',
+          stat3Title: '6 மொழிகள்',
+          stat3Sub: 'நேரடி மொழிபெயர்ப்பு',
+          aboutTag: 'என்னைப் பற்றி',
+          aboutTitle: 'கவீஷ ஷெஹார பற்றி',
+          aboutBody1: 'நிஜ உலகத் தேவைகளுக்காக வேகமான மற்றும் பதிலளிக்கக்கூடிய வலைத் தளங்களை உருவாக்கும் இலங்கையைச் சேர்ந்த Full Stack உருவாக்குநர்.',
+          aboutBody2: 'கல்வி வழிகாட்டிகள் முதல் டிஜிட்டல் தளங்கள் வரை தெளிவான வடிவமைப்புடன் கூடிய தீர்வுகளை வழங்குகிறேன்.',
+          projectsTag: 'சிறப்புப் பணிகள்',
+          projectsTitle: 'முக்கிய திட்டங்கள்',
+          proj1Desc: 'உருவாக்குநர்களையும் கட்டமைப்பாளர்களையும் இணைக்கும் கூட்டுத் தளம்.',
+          proj2Desc: 'மென்மையான வழிசெலுத்தல் மற்றும் வேகமான செயல்திறன் கொண்ட நவீன தளம்.',
+          proj3Desc: 'மாணவர்கள் பல்கலைக்கழக வழிகளை எளிதாக ஆராய உதவும் வழிகாட்டி தளம்.',
+          contactTag: 'இணைவோம்',
+          contactTitle: 'சிறப்பான ஒன்றை உருவாக்குவோம்',
+          contactDesc: 'திட்ட யோசனை அல்லது கேள்வி இருந்தால் எப்போது வேண்டுமானாலும் தொடர்பு கொள்ளவும்.',
+          contactBtn: 'மின்னஞ்சல் அனுப்பு',
+          backTopBtn: 'மேலே செல்ல',
+          whoBackHome: 'முகப்புக்குத் திரும்புக',
+          whoPageTag: 'நான் யார்?',
+          whoRoleLine: 'Full Stack Web Developer | Autodidact | Technology Enthusiast',
+          whoIntroP1: 'நான் கவீஷ ஷெஹார, படைப்பாற்றல், ஆர்வம் மற்றும் தொடர்ச்சியான கற்றல் ஆகியவை சிறந்த விஷயங்களை உருவாக்குவதற்கான திறவுகோல்கள் என்று நம்பும் Full Stack Web Developer மற்றும் autodidact ஆவேன்.',
+          whoIntroP2: 'வலைத்தளங்கள் மற்றும் டிஜிட்டல் அனுபவங்கள் எவ்வாறு செயல்படுகின்றன என்ற ஆர்வத்துடன் எனது வலை மேம்பாட்டுப் பயணம் தொடங்கியது. காலப்போக்கில் அது வலை பயன்பாடுகளை வடிவமைத்து மேம்படுத்தும் ஆர்வமாக வளர்ந்தது.',
+          whoIntroP3: 'நவீன வலை தொழில்நுட்பங்களைப் பயன்படுத்தி யோசனைகளை ஊடாடும் டிஜிட்டல் அனுபவங்களாக மாற்றுவதை நான் விரும்புகிறேன். எனது அறிவையும் திறன்களையும் விரிவுபடுத்த பல்வேறு நிரலாக்க மொழிகள் மற்றும் கருவிகளை ஆராய்கிறேன்.',
+          whoJourneyTitle: 'எனது மேம்பாட்டுப் பயணம்',
+          whoJourneyP1: 'கற்றல் ஒரு தொடர்ச்சியான செயல்முறை என்று நான் நம்புகிறேன். சுயமாகக் கற்பவராக, புதிய கருத்துக்களைக் கற்றுக்கொள்வது, தொழில்நுட்ப சிக்கல்களைத் தீர்ப்பது மற்றும் நிஜ உலகத் திட்டங்கள் மூலம் கற்றுக்கொள்வதை நான் விரும்புகிறேன்.',
+          whoJourneyP2: 'ஒரே நிரலாக்க மொழிக்கு மட்டும் என்னை மட்டுப்படுத்திக் கொள்ளாமல், வெவ்வேறு தொழில்நுட்பங்களைப் புரிந்துகொண்டு எனது யோசனைகளை உயிர்ப்பிக்க சரியான கருவிகளைப் பயன்படுத்துவதில் நான் ஆர்வமாக உள்ளேன்.',
+          whoWhatIDoTitle: 'நான் செய்வது',
+          whoSkill1: 'Front-End வலை மேம்பாடு',
+          whoSkill2: 'Back-End வலை மேம்பாடு',
+          whoSkill3: 'வலைத்தள வடிவமைப்பு மற்றும் மேம்பாடு',
+          whoSkill4: 'HTML, CSS, மற்றும் JavaScript',
+          whoSkill5: 'Firebase Authentication மற்றும் Realtime Database',
+          whoSkill6: 'பதிலளிக்கக்கூடிய மற்றும் ஊடாடும் வலை அனுபவங்கள்',
+          whoSkill7: 'APIs மற்றும் வலை தொழில்நுட்பங்களுடன் பணியாற்றுதல்',
+          whoSkill8: 'சிக்கல் தீர்த்தல் மற்றும் தொடர்ச்சியான கற்றல்',
+          whoProjectsTitle: 'எனது திட்டங்கள்',
+          whoProjectsP1: 'செயல்பாடு, படைப்பாற்றல் மற்றும் நவீன வடிவமைப்பை இணைக்கும் நடைமுறைத் திட்டங்களை உருவாக்குவதை நான் விரும்புகிறேன். CraftMeet என்பது கேமிங் சமூகங்களை ஒன்றிணைக்க உருவாக்கப்பட்ட எனது முக்கியத் திட்டங்களில் ஒன்றாகும்.',
+          whoProjectsP2: 'MAXRUCHIRA.LK மற்றும் Sri Lanka UniPath உள்ளிட்ட பிற வலைத்தளத் திட்டங்களிலும் நான் பணியாற்றுகிறேன்.',
+          whoProjectsP3: 'ஒவ்வொரு திட்டமும் எனக்கு புதிதாக ஒன்றைக் கற்றுக்கொள்ளவும், எனது திறன்களை மேம்படுத்தவும், யோசனைகளை உண்மையான டிஜிட்டல் தயாரிப்புகளாக மாற்றவும் வாய்ப்பளிக்கிறது.',
+          whoVisionTitle: 'எனது நோக்கம்',
+          whoVisionP1: 'ஒரு உருவாக்குநராக தொடர்ந்து வளர்வது, அர்த்தமுள்ள டிஜிட்டல் அனுபவங்களை உருவாக்குவது மற்றும் மக்கள் உண்மையிலேயே பயன்படுத்தி மகிழக்கூடிய தொழில்நுட்பத்தை உருவாக்குவதே எனது இலக்கு.',
+          whoVisionP2: 'திறமையான மென்பொருள் உருவாக்குநராக மாறி, தொடர்ந்து வளர்ந்து வரும் தொழில்நுட்ப உலகத்தை ஆராய்ந்து புதுமையான திட்டங்களுக்கு பங்களிக்க விரும்புகிறேன்.',
+          whoVisionMotto: 'நான் குறியீட்டை மட்டும் கற்றுக்கொள்ளவில்லை. உருவாக்கவும், படைக்கவும், யோசனைகளை நிஜமாக்கவும் கற்றுக்கொள்கிறேன்.',
+          navSamples: 'Sample Websites',
+          samplesPageTag: 'வலை வடிவமைப்பு தொகுப்பு',
+          samplesPageTitle: 'Sample Websites',
+          samplesPageSubtitle: 'மின்வணிகம், போர்ட்ஃபோலியோக்கள் மற்றும் வணிகத் தளங்களுக்காக உருவாக்கப்பட்ட முழுமையான இணையதளங்களைப் பாருங்கள். தனிப் பக்கத்தில் திறக்க எந்த கார்டையும் கிளிக் செய்யவும்.',
+          sample1Desc: 'காட்சி வடிவமைப்பாளருக்காக கேலரி வடிப்பான்கள் மற்றும் திட்ட முன்னோட்டங்களுடன் உருவாக்கப்பட்ட நேர்த்தியான போர்ட்ஃபோலியோ தளம்.',
+          sample2Desc: 'LKR/USD நாணய மாற்றம், KOKO தவணை வசதி மற்றும் ஷாப்பிங் கார்ட் கொண்ட இலங்கை PC வன்பொருள் அங்காடி இணையதளம்.',
+          sample3Desc: 'Home, Services, Portfolio, About மற்றும் Contact ஆகிய 5 பக்கங்களைக் கொண்ட நவீன வணிக ஸ்டுடியோ இணையதளம்.',
+          sample4Desc: 'கேக் அளவு மற்றும் சுவை தேர்வு, நேரடி LKR விலை மற்றும் ஆர்டர் வசதி கொண்ட பேக்கரி இணையதளம்.',
+          openLiveSite: 'நேரடி தளத்தைத் திறக்கவும்',
+          livePreviewBtn: 'முன்னோட்டம்'
+        },
+        es: {
+          navAbout: 'Sobre Mí',
+          navProjects: 'Proyectos',
+          navContact: 'Contacto',
+          heroBadge: 'Desarrollador Full Stack y Autodidacta',
+          heroGreeting: "Hi, It's Kaveesha Shehara",
+          heroSubtitle: 'Desarrollador web full stack autodidacta que crea plataformas modernas, experiencias interactivas y soluciones prácticas con precisión.',
+          heroHighlight: 'Creando CraftMeet, MAXRUCHIRA.LK y Sri Lanka Unipath.',
+          ctaWhoAmI: '¿Quién Soy?',
+          ctaProjects: 'Ver Proyectos',
+          ctaContact: 'Contactar',
+          stat1Title: 'Full Stack',
+          stat1Sub: 'Frontend y Backend',
+          stat2Title: 'Autodidacta',
+          stat2Sub: 'Creador Independiente',
+          stat3Title: '6 Idiomas',
+          stat3Sub: 'Traducción en Vivo',
+          aboutTag: 'SOBRE MÍ',
+          aboutTitle: 'Sobre Kaveesha Shehara',
+          aboutBody1: 'Soy un desarrollador full stack autodidacta de Sri Lanka enfocado en crear aplicaciones web limpias, rápidas y responsivas.',
+          aboutBody2: 'Desde plataformas comunitarias hasta guías educativas, combino interfaces claras con lógica sólida.',
+          projectsTag: 'TRABAJO DESTACADO',
+          projectsTitle: 'Proyectos Destacados',
+          proj1Desc: 'Un espacio colaborativo que conecta creadores y constructores en proyectos interactivos.',
+          proj2Desc: 'Presencia web moderna diseñada para una navegación fluida y gran rendimiento.',
+          proj3Desc: 'Guía práctica para ayudar a los estudiantes a explorar caminos universitarios.',
+          contactTag: 'CONECTAR',
+          contactTitle: 'Construyamos Algo Genial',
+          contactDesc: '¿Tienes una idea de proyecto o consulta? Escríbeme cuando quieras.',
+          contactBtn: 'Enviar Correo',
+          backTopBtn: 'Volver Arriba',
+          whoBackHome: 'Volver al Inicio',
+          whoPageTag: '¿QUIÉN SOY?',
+          whoRoleLine: 'Desarrollador Web Full Stack | Autodidacta | Entusiasta de la Tecnología',
+          whoIntroP1: 'Soy Kaveesha Shehara, un apasionado Desarrollador Web Full Stack y autodidacta que cree que la creatividad, la curiosidad y el aprendizaje continuo son las claves para construir grandes cosas.',
+          whoIntroP2: 'Mi camino en el desarrollo web comenzó con la curiosidad por saber cómo funcionan los sitios web y las experiencias digitales. Con el tiempo, esa curiosidad se convirtió en pasión por diseñar y mejorar aplicaciones web.',
+          whoIntroP3: 'Disfruto convertir ideas en experiencias digitales interactivas utilizando tecnologías web modernas. Exploro diferentes lenguajes de programación y herramientas para ampliar mis conocimientos y habilidades.',
+          whoJourneyTitle: 'Mi Trayectoria de Desarrollo',
+          whoJourneyP1: 'Creo que el aprendizaje es un proceso continuo. Como autodidacta, disfruto aprender nuevos conceptos por mi cuenta, resolver problemas técnicos, experimentar con código y aprender mediante proyectos reales.',
+          whoJourneyP2: 'En lugar de limitarme a un solo lenguaje de programación, me interesa comprender diferentes tecnologías y usar las herramientas adecuadas para dar vida a mis ideas.',
+          whoWhatIDoTitle: 'Lo Que Hago',
+          whoSkill1: 'Desarrollo Web Front-End',
+          whoSkill2: 'Desarrollo Web Back-End',
+          whoSkill3: 'Diseño y Desarrollo de Sitios Web',
+          whoSkill4: 'HTML, CSS y JavaScript',
+          whoSkill5: 'Firebase Authentication y Realtime Database',
+          whoSkill6: 'Experiencias Web Responsivas e Interactivas',
+          whoSkill7: 'Trabajo con APIs y Tecnologías Web',
+          whoSkill8: 'Resolución de Problemas y Aprendizaje Continuo',
+          whoProjectsTitle: 'Mis Proyectos',
+          whoProjectsP1: 'Disfruto construir proyectos prácticos que combinan funcionalidad, creatividad y diseño moderno. CraftMeet es uno de mis proyectos principales, desarrollado para unir comunidades de videojuegos.',
+          whoProjectsP2: 'También trabajo en otros proyectos web, incluidos MAXRUCHIRA.LK y Sri Lanka UniPath.',
+          whoProjectsP3: 'Cada proyecto me brinda la oportunidad de aprender algo nuevo, mejorar mis habilidades y transformar ideas en productos digitales reales.',
+          whoVisionTitle: 'Mi Visión',
+          whoVisionP1: 'Mi objetivo es seguir creciendo como desarrollador, crear experiencias digitales significativas y construir tecnología que las personas puedan usar y disfrutar.',
+          whoVisionP2: 'Aspiro a convertirme en un desarrollador de software capacitado y contribuir a proyectos innovadores mientras sigo explorando el mundo tecnológico.',
+          whoVisionMotto: 'No solo estoy aprendiendo a programar. Estoy aprendiendo a construir, crear y hacer realidad las ideas.',
+          navSamples: 'Sample Websites',
+          samplesPageTag: 'PORTAFOLIO WEB',
+          samplesPageTitle: 'Sample Websites',
+          samplesPageSubtitle: 'Explora sitios web completos e interactivos creados para comercio electrónico, portafolios creativos y estudios empresariales. Haz clic en cualquier tarjeta para abrir el sitio en una página aparte.',
+          sample1Desc: 'Portafolio editorial creado para una diseñadora visual con filtros de galería y vistas previas interactivas.',
+          sample2Desc: 'Tienda de hardware de PC en Sri Lanka con cambio de moneda LKR/USD, cuotas KOKO y carrito interactivo.',
+          sample3Desc: 'Estudio empresarial moderno de 5 páginas con vistas dedicadas de Inicio, Servicios, Portafolio, Nosotros y Contacto.',
+          sample4Desc: 'Pastelería artesanal con personalizador interactivo de pasteles, precios en LKR y bolsa de compras.',
+          openLiveSite: 'Abrir Sitio en Vivo',
+          livePreviewBtn: 'Vista Previa'
+        },
+        fr: {
+          navAbout: 'À Propos',
+          navProjects: 'Projets',
+          navContact: 'Contact',
+          heroBadge: 'Développeur Full Stack & Autodidacte',
+          heroGreeting: "Hi, It's Kaveesha Shehara",
+          heroSubtitle: 'Développeur web full stack autodidacte créant des plateformes modernes, des expériences interactives et des solutions logicielles concrètes.',
+          heroHighlight: 'Créateur de CraftMeet, MAXRUCHIRA.LK et Sri Lanka Unipath.',
+          ctaWhoAmI: 'Qui Suis-Je ?',
+          ctaProjects: 'Voir les Projets',
+          ctaContact: 'Me Contacter',
+          stat1Title: 'Full Stack',
+          stat1Sub: 'Frontend & Backend',
+          stat2Title: 'Autodidacte',
+          stat2Sub: 'Créateur Indépendant',
+          stat3Title: '6 Langues',
+          stat3Sub: 'Traduction en Direct',
+          aboutTag: 'À PROPOS',
+          aboutTitle: 'À Propos de Kaveesha Shehara',
+          aboutBody1: 'Développeur full stack autodidacte originaire du Sri Lanka, dédié aux applications web rapides, claires et adaptatives.',
+          aboutBody2: "Des plateformes communautaires aux guides éducatifs, j'allie design soigné et logique fiable.",
+          projectsTag: 'SÉLECTION',
+          projectsTitle: 'Projets Phares',
+          proj1Desc: 'Un espace collaboratif réunissant créateurs et développeurs autour de projets interactifs.',
+          proj2Desc: 'Une présence web moderne pensée pour la fluidité et la réactivité.',
+          proj3Desc: "Une ressource claire aidant les étudiants à explorer leurs parcours universitaires.",
+          contactTag: 'CONTACT',
+          contactTitle: 'Créons Quelque Chose de Grand',
+          contactDesc: 'Vous avez un projet ou une question ? Contactez-moi à tout moment.',
+          contactBtn: 'Envoyer un E-mail',
+          backTopBtn: 'Haut de Page',
+          whoBackHome: "Retour à l'Accueil",
+          whoPageTag: 'QUI SUIS-JE ?',
+          whoRoleLine: 'Développeur Web Full Stack | Autodidacte | Passionné de Technologie',
+          whoIntroP1: 'Je suis Kaveesha Shehara, un développeur web full stack passionné et autodidacte qui croit que la créativité, la curiosité et l’apprentissage continu sont les clés pour bâtir de grandes choses.',
+          whoIntroP2: 'Mon parcours dans le développement web a commencé par une curiosité sur le fonctionnement des sites et des expériences numériques, devenue une véritable passion.',
+          whoIntroP3: "J'aime transformer des idées en expériences numériques interactives à l'aide des technologies web modernes tout en explorant de nouveaux langages et outils.",
+          whoJourneyTitle: 'Mon Parcours de Développement',
+          whoJourneyP1: "Je crois que l'apprentissage est un processus continu. En tant qu'autodidacte, j'aime apprendre par moi-même, résoudre des problèmes techniques et progresser grâce à des projets concrets.",
+          whoJourneyP2: 'Plutôt que de me limiter à un seul langage, je cherche à comprendre différentes technologies et à utiliser les bons outils pour donner vie à mes idées.',
+          whoWhatIDoTitle: 'Ce Que Je Fais',
+          whoSkill1: 'Développement Web Front-End',
+          whoSkill2: 'Développement Web Back-End',
+          whoSkill3: 'Conception et Développement de Sites Web',
+          whoSkill4: 'HTML, CSS et JavaScript',
+          whoSkill5: 'Firebase Authentication et Realtime Database',
+          whoSkill6: 'Expériences Web Réactives et Interactives',
+          whoSkill7: 'Travail avec les API et Technologies Web',
+          whoSkill8: 'Résolution de Problèmes et Apprentissage Continu',
+          whoProjectsTitle: 'Mes Projets',
+          whoProjectsP1: "J'aime créer des projets pratiques alliant fonctionnalité, créativité et design moderne. CraftMeet est l'un de mes projets principaux dédié aux communautés de joueurs.",
+          whoProjectsP2: "Je travaille également sur d'autres projets web, notamment MAXRUCHIRA.LK et Sri Lanka UniPath.",
+          whoProjectsP3: "Chaque projet est une occasion d'apprendre, de perfectionner mes compétences et de transformer des idées en vrais produits numériques.",
+          whoVisionTitle: 'Ma Vision',
+          whoVisionP1: 'Mon objectif est de continuer à évoluer en tant que développeur, de créer des expériences numériques utiles et de concevoir des technologies appréciées par les utilisateurs.',
+          whoVisionP2: "J'aspire à devenir un développeur logiciel accompli et à contribuer à des projets innovants tout en explorant l'évolution constante de la technologie.",
+          whoVisionMotto: "Je n'apprends pas seulement à coder. J'apprends à bâtir, créer et concrétiser des idées.",
+          navSamples: 'Sample Websites',
+          samplesPageTag: 'PORTFOLIO WEB',
+          samplesPageTitle: 'Sample Websites',
+          samplesPageSubtitle: 'Découvrez des sites web complets et interactifs conçus pour le e-commerce, les portfolios créatifs et les studios professionnels. Cliquez sur une carte pour ouvrir le site.',
+          sample1Desc: 'Portfolio éditorial conçu pour une designer visuelle avec filtres de galerie et aperçus interactifs.',
+          sample2Desc: 'Boutique matériel PC au Sri Lanka avec conversion LKR/USD, paiement KOKO en 3 fois et panier interactif.',
+          sample3Desc: 'Studio professionnel moderne de 5 pages avec vues Accueil, Services, Portfolio, À propos et Contact.',
+          sample4Desc: 'Pâtisserie artisanale avec configurateur de gâteaux, tarifs en LKR et panier de commande.',
+          openLiveSite: 'Ouvrir le Site',
+          livePreviewBtn: 'Aperçu en Direct'
+        },
+        hi: {
+          navAbout: 'मेरे बारे में',
+          navProjects: 'प्रोजेक्ट्स',
+          navContact: 'संपर्क',
+          heroBadge: 'Full Stack Web Developer & Autodidact',
+          heroGreeting: "Hi, It's Kaveesha Shehara",
+          heroSubtitle: 'आधुनिक वेब प्लेटफ़ॉर्म, इंटरैक्टिव डिजिटल अनुभव और व्यावहारिक सॉफ़्टवेयर समाधान बनाने वाला सेल्फ-टॉट Full Stack डेवलपर।',
+          heroHighlight: 'CraftMeet, MAXRUCHIRA.LK और Sri Lanka Unipath का निर्माण।',
+          ctaWhoAmI: 'मैं कौन हूँ?',
+          ctaProjects: 'प्रोजेक्ट्स देखें',
+          ctaContact: 'संपर्क करें',
+          stat1Title: 'Full Stack',
+          stat1Sub: 'Frontend & Backend',
+          stat2Title: 'Autodidact',
+          stat2Sub: 'Self-Taught Builder',
+          stat3Title: '6 भाषाएं',
+          stat3Sub: 'लाइव अनुवाद',
+          aboutTag: 'मेरे बारे में',
+          aboutTitle: 'कवीशा शेहारा के बारे में',
+          aboutBody1: 'श्रीलंका से एक सेल्फ-टॉट Full Stack डेवलपर जो तेज़ और रिस्पॉन्सिव वेब ऐप्स बनाता है।',
+          aboutBody2: 'कम्युनिटी प्लेटफ़ॉर्म से लेकर शैक्षिक गाइड तक, मैं साफ़ डिज़ाइन और मजबूत बैकएंड पर ध्यान देता हूँ।',
+          projectsTag: 'चुनिंदा कार्य',
+          projectsTitle: 'प्रमुख प्रोजेक्ट्स',
+          proj1Desc: 'क्रिएटर्स और बिल्डर्स को जोड़ने वाला एक सहयोगी वेब प्लेटफ़ॉर्म।',
+          proj2Desc: 'सहज नेविगेशन और तेज़ प्रदर्शन के लिए बनाया गया आधुनिक वेब अनुभव।',
+          proj3Desc: 'छात्रों को विश्वविद्यालय के विकल्प समझने में मदद करने वाला मार्गदर्शक प्लेटफ़ॉर्म।',
+          contactTag: 'संपर्क करें',
+          contactTitle: 'आइए कुछ बेहतरीन बनाएं',
+          contactDesc: 'कोई प्रोजेक्ट आइडिया या सवाल हो तो कभी भी संपर्क करें।',
+          contactBtn: 'ईमेल भेजें',
+          backTopBtn: 'ऊपर जाएं',
+          whoBackHome: 'होम पर वापस जाएं',
+          whoPageTag: 'मैं कौन हूँ?',
+          whoRoleLine: 'Full Stack Web Developer | Autodidact | Technology Enthusiast',
+          whoIntroP1: 'मैं कवीशा शेहारा हूँ, एक उत्साही Full Stack Web Developer और autodidact जो मानता है कि रचनात्मकता, जिज्ञासा और निरंतर सीखना महान चीजें बनाने की कुंजी हैं।',
+          whoIntroP2: 'वेब डेवलपमेंट में मेरी यात्रा इस जिज्ञासा से शुरू हुई कि वेबसाइट और डिजिटल अनुभव कैसे काम करते हैं। समय के साथ यह जिज्ञासा वेब एप्लिकेशन डिज़ाइन और विकसित करने के जुनून में बदल गई।',
+          whoIntroP3: 'मुझे आधुनिक वेब तकनीकों का उपयोग करके विचारों को इंटरैक्टिव डिजिटल अनुभवों में बदलना पसंद है। मैं अपने ज्ञान और कौशल को बढ़ाने के लिए विभिन्न प्रोग्रामिंग भाषाओं और टूल्स को एक्सप्लोर करता हूँ।',
+          whoJourneyTitle: 'मेरी डेवलपमेंट यात्रा',
+          whoJourneyP1: 'मेरा मानना है कि सीखना एक निरंतर प्रक्रिया है। एक autodidact के रूप में मुझे नए कॉन्सेप्ट सीखना, तकनीकी समस्याओं को हल करना और वास्तविक प्रोजेक्ट्स के माध्यम से सीखना पसंद है।',
+          whoJourneyP2: 'खुद को किसी एक प्रोग्रामिंग भाषा तक सीमित रखने के बजाय, मैं विभिन्न तकनीकों को समझने और अपने विचारों को साकार करने के लिए सही टूल्स का उपयोग करने में रुचि रखता हूँ।',
+          whoWhatIDoTitle: 'मैं क्या करता हूँ',
+          whoSkill1: 'Front-End वेब डेवलपमेंट',
+          whoSkill2: 'Back-End वेब डेवलपमेंट',
+          whoSkill3: 'वेबसाइट डिज़ाइन और डेवलपमेंट',
+          whoSkill4: 'HTML, CSS, और JavaScript',
+          whoSkill5: 'Firebase Authentication और Realtime Database',
+          whoSkill6: 'रिस्पॉन्सिव और इंटरैक्टिव वेब अनुभव',
+          whoSkill7: 'APIs और वेब तकनीकों के साथ काम करना',
+          whoSkill8: 'समस्या समाधान और निरंतर सीखना',
+          whoProjectsTitle: 'मेरे प्रोजेक्ट्स',
+          whoProjectsP1: 'मुझे ऐसे व्यावहारिक प्रोजेक्ट्स बनाना पसंद है जो कार्यक्षमता, रचनात्मकता और आधुनिक डिज़ाइन को जोड़ते हैं। CraftMeet मेरे मुख्य प्रोजेक्ट्स में से एक है, जिसे गेमिंग कम्युनिटी को एक साथ लाने के लिए विकसित किया गया है।',
+          whoProjectsP2: 'मैं MAXRUCHIRA.LK और Sri Lanka UniPath सहित अन्य वेबसाइट प्रोजेक्ट्स पर भी काम करता हूँ।',
+          whoProjectsP3: 'प्रत्येक प्रोजेक्ट मुझे कुछ नया सीखने, अपने कौशल को बेहतर बनाने और विचारों को वास्तविक डिजिटल उत्पादों में बदलने का अवसर देता है।',
+          whoVisionTitle: 'मेरा विज़न',
+          whoVisionP1: 'मेरा लक्ष्य एक डेवलपर के रूप में लगातार आगे बढ़ना, सार्थक डिजिटल अनुभव बनाना और ऐसी तकनीक का निर्माण करना है जिसका लोग वास्तव में उपयोग और आनंद ले सकें।',
+          whoVisionP2: 'मैं एक कुशल सॉफ़्टवेयर डेवलपर बनने और तकनीक की लगातार विकसित होती दुनिया को एक्सप्लोर करते हुए इनोवेटिव प्रोजेक्ट्स में योगदान देने की आकांक्षा रखता हूँ।',
+          whoVisionMotto: 'मैं सिर्फ़ कोडिंग नहीं सीख रहा हूँ। मैं निर्माण करना, रचना करना और विचारों को वास्तविक बनाना सीख रहा हूँ।',
+          navSamples: 'Sample Websites',
+          samplesPageTag: 'वेब डिज़ाइन पोर्टफोलियो',
+          samplesPageTitle: 'Sample Websites',
+          samplesPageSubtitle: 'ई-कॉमर्स, क्रिएटिव पोर्टफोलियो और बिज़नेस स्टूडियो के लिए बनाई गई इंटरैक्टिव वेबसाइट्स देखें। लाइव वेबसाइट को अलग पेज में खोलने के लिए किसी भी कार्ड पर क्लिक करें।',
+          sample1Desc: 'गैलरी फ़िल्टर और इंटरैक्टिव प्रोजेक्ट प्रीव्यू के साथ विज़ुअल डिज़ाइनर के लिए बनाया गया एडिटोरियल पोर्टफोलियो।',
+          sample2Desc: 'LKR/USD करेंसी टॉगल, KOKO किस्तों और शॉपिंग कार्ट के साथ श्रीलंका पीसी हार्डवेयर स्टोर वेबसाइट।',
+          sample3Desc: 'Home, Services, Portfolio, About और Contact पेजों वाला आधुनिक 5-पेज बिज़नेस स्टूडियो अनुभव।',
+          sample4Desc: 'इंटरैक्टिव केक कस्टमाइज़र, लाइव LKR प्राइसिंग और ऑर्डर बैग के साथ आर्टिज़न केक वेबसाइट।',
+          openLiveSite: 'लाइव वेबसाइट खोलें',
+          livePreviewBtn: 'लाइव प्रीव्यू'
+        }
+      };
+
+      const bgSunsetVideo = document.getElementById('bgSunsetVideo');
+      const bgStillWallpaper = document.getElementById('bgStillWallpaper');
+      const bgAudioPlayer = document.getElementById('bgAudioPlayer');
+      const musicToggleBtn = document.getElementById('musicToggleBtn');
+      const musicBtnIcon = document.getElementById('musicBtnIcon');
+      const videoToggleBtn = document.getElementById('videoToggleBtn');
+      const videoBtnIcon = document.getElementById('videoBtnIcon');
+      const langGateway = document.getElementById('langGateway');
+      const langQuickBtn = document.getElementById('langQuickBtn');
+      const headerLangBadge = document.getElementById('headerLangBadge');
+      const gatewayEnterBtn = document.getElementById('gatewayEnterBtn');
+      const heroNameHeading = document.getElementById('heroNameHeading');
+      const homeHeroPortraitImg = document.getElementById('homeHeroPortraitImg');
+      const aboutKaveeshaPortraitImg = document.getElementById('aboutKaveeshaPortraitImg');
+
+      const mainPortfolioView = document.getElementById('mainPortfolioView');
+      const whoAmIPageView = document.getElementById('whoAmIPageView');
+      const sampleWebsitesPageView = document.getElementById('sampleWebsitesPageView');
+      const whoBgVideo = document.getElementById('whoBgVideo');
+      const openWhoAmIPageBtn = document.getElementById('openWhoAmIPageBtn');
+      const backFromWhoAmIBtn = document.getElementById('backFromWhoAmIBtn');
+      const bottomBackHomeBtn = document.getElementById('bottomBackHomeBtn');
+      const whoPageLangBadge = document.getElementById('whoPageLangBadge');
+      const samplesPageLangBadge = document.getElementById('samplesPageLangBadge');
+      const openSamplesNavBtn = document.getElementById('openSamplesNavBtn');
+      const openSamplesMobileBtn = document.getElementById('openSamplesMobileBtn');
+      const openSamplesContactBtn = document.getElementById('openSamplesContactBtn');
+      const backFromSamplesBtn = document.getElementById('backFromSamplesBtn');
+      const bottomBackFromSamplesBtn = document.getElementById('bottomBackFromSamplesBtn');
+
+      let currentLang = localStorage.getItem(STORAGE_LANG_KEY) || 'en';
+      if (!SUPPORTED_LANGS.includes(currentLang)) currentLang = 'en';
+      let hasChosenLang = localStorage.getItem(STORAGE_LANG_CHOSEN_KEY) === 'true';
+
+      let isMusicEnabled = true;
+      let isVideoEnabled = true;
+      let isWhoAmIPageOpen = false;
+      let isSampleWebsitesPageOpen = false;
+
+      /* Portrait loading with clean fallback */
+      function bindImageWithFallback(imgEl, monogramEl, urls) {
+        if (!imgEl) return;
+        let idx = 0;
+        imgEl.onerror = function () {
+          idx += 1;
+          if (idx < urls.length) {
+            imgEl.src = urls[idx];
+          } else {
+            imgEl.style.display = 'none';
+            if (monogramEl) monogramEl.classList.remove('hidden');
+          }
+        };
+      }
+
+      function initPortraits() {
+        bindImageWithFallback(
+          homeHeroPortraitImg,
+          document.getElementById('homeHeroMonogram'),
+          [
+            'https://raw.githubusercontent.com/craftmeetofficial/photo/main/Neon%20Rift%20Portrait%20with%20Headphones.png',
+            'https://github.com/craftmeetofficial/photo/blob/main/Neon%20Rift%20Portrait%20with%20Headphones.png?raw=true'
+          ]
+        );
+        bindImageWithFallback(
+          aboutKaveeshaPortraitImg,
+          document.getElementById('aboutHeroMonogram'),
+          [
+            'https://raw.githubusercontent.com/craftmeetofficial/photo/main/29380.jpeg',
+            'https://github.com/craftmeetofficial/photo/blob/main/29380.jpeg?raw=true'
+          ]
+        );
+      }
+
+      /* Gentle Background Music Engine */
+      const AUDIO_GENTLE_VOLUME = 0.11;
+      const YT_GENTLE_VOLUME = 11;
+      const YT_VIDEO_ID = 'Aq3ROpi3GnE';
+
+      const musicEngine = (function () {
+        let wantPlaying = true;
+        let ytPlayer = null;
+        let ytReady = false;
+        let usingYtFallback = false;
+
+        function loadYouTubeFallback() {
+          if (window.__ytMusicScriptLoaded) return;
+          window.__ytMusicScriptLoaded = true;
+          const tag = document.createElement('script');
+          tag.src = 'https://www.youtube.com/iframe_api';
+          tag.async = true;
+          document.head.appendChild(tag);
+        }
+
+        window.onYouTubeIframeAPIReady = function () {
+          if (!window.YT || !window.YT.Player) return;
+          ytPlayer = new window.YT.Player('ytBgMusicHost', {
+            videoId: YT_VIDEO_ID,
+            playerVars: {
+              autoplay: 0,
+              controls: 0,
+              disablekb: 1,
+              fs: 0,
+              loop: 1,
+              playlist: YT_VIDEO_ID,
+              modestbranding: 1,
+              playsinline: 1,
+              rel: 0
+            },
+            events: {
+              onReady: function (e) {
+                ytReady = true;
+                e.target.setVolume(YT_GENTLE_VOLUME);
+                if (wantPlaying && usingYtFallback) {
+                  e.target.unMute();
+                  e.target.playVideo();
+                }
+              },
+              onError: function () {
+                usingYtFallback = false;
+              }
+            }
+          });
+        };
+
+        function tryPlayMp3() {
+          if (!bgAudioPlayer) return Promise.reject(new Error('No audio element'));
+          bgAudioPlayer.volume = AUDIO_GENTLE_VOLUME;
+          bgAudioPlayer.muted = false;
+          try {
+            const p = bgAudioPlayer.play();
+            return p && typeof p.then === 'function' ? p : Promise.resolve();
+          } catch (err) {
+            return Promise.reject(err);
+          }
+        }
+
+        function start() {
+          wantPlaying = true;
+          tryPlayMp3().catch(() => {
+            usingYtFallback = true;
+            loadYouTubeFallback();
+            if (ytPlayer && ytReady) {
+              try {
+                ytPlayer.unMute();
+                ytPlayer.setVolume(YT_GENTLE_VOLUME);
+                ytPlayer.playVideo();
+              } catch (_) {}
+            }
+          });
+        }
+
+        function stop() {
+          wantPlaying = false;
+          if (bgAudioPlayer) {
+            try { bgAudioPlayer.pause(); } catch (_) {}
+          }
+          if (ytPlayer && typeof ytPlayer.pauseVideo === 'function') {
+            try { ytPlayer.pauseVideo(); } catch (_) {}
+          }
+        }
+
+        function unlockOnGesture() {
+          if (!wantPlaying) return;
+          if (usingYtFallback && ytPlayer && typeof ytPlayer.playVideo === 'function') {
+            try {
+              ytPlayer.unMute();
+              ytPlayer.setVolume(YT_GENTLE_VOLUME);
+              ytPlayer.playVideo();
+            } catch (_) {}
+            return;
+          }
+          tryPlayMp3().catch(() => {
+            usingYtFallback = true;
+            loadYouTubeFallback();
+          });
+        }
+
+        return { start, stop, unlockOnGesture };
+      })();
+
+      function updateMusicControlUI() {
+        if (!musicToggleBtn || !musicBtnIcon) return;
+        musicToggleBtn.classList.toggle('is-active', isMusicEnabled);
+        musicToggleBtn.setAttribute('aria-pressed', String(isMusicEnabled));
+        musicBtnIcon.textContent = isMusicEnabled ? '♪' : '🔇';
+      }
+
+      /* Smooth Background Video Playback */
+      const BG_VIDEO_SOURCES = [
+        'https://res.cloudinary.com/umbagabo/video/upload/v1796216587/purple-sunset2.1920x1080.mp4',
+        'https://backiee.com/static/wallpapers/live_wallpapers/original/10305.mp4',
+        'https://backiee.com/static/wallpapers/live_wallpapers/original/10243.mp4',
+        'https://backiee.com/static/wallpapers/live_wallpapers/original/10471.mp4',
+        'https://assets.mixkit.co/videos/preview/mixkit-stars-in-space-background-1610-large.mp4'
+      ];
+      let videoSourceIdx = 0;
+      let isVideoStreamMode = true;
+
+      function ensureVideoPlaying() {
+        if (!isVideoEnabled) return;
+        if (!isVideoStreamMode) {
+          if (bgStillWallpaper) bgStillWallpaper.classList.remove('media-hidden');
+          if (bgSunsetVideo) bgSunsetVideo.classList.add('video-hidden');
+          return;
+        }
+        if (!bgSunsetVideo) return;
+        bgSunsetVideo.muted = true;
+        bgSunsetVideo.defaultMuted = true;
+        bgSunsetVideo.playsInline = true;
+        bgSunsetVideo.loop = true;
+        try {
+          const p = bgSunsetVideo.play();
+          if (p && typeof p.then === 'function') {
+            p.then(() => {
+              bgSunsetVideo.classList.remove('video-hidden');
+            }).catch(() => {});
+          }
+        } catch (_) {}
+      }
+
+      function switchVideoSource() {
+        if (!bgSunsetVideo || !isVideoEnabled) return;
+        const nextIdx = videoSourceIdx + 1;
+        if (nextIdx < BG_VIDEO_SOURCES.length) {
+          videoSourceIdx = nextIdx;
+          isVideoStreamMode = true;
+          if (bgStillWallpaper) bgStillWallpaper.classList.add('media-hidden');
+          bgSunsetVideo.src = BG_VIDEO_SOURCES[videoSourceIdx];
+          ensureVideoPlaying();
+        } else {
+          bgSunsetVideo.classList.add('video-hidden');
+        }
+      }
+
+      function updateVideoControlUI() {
+        if (!videoToggleBtn || !videoBtnIcon) return;
+        videoToggleBtn.classList.toggle('is-active', isVideoEnabled);
+        videoToggleBtn.setAttribute('aria-pressed', String(isVideoEnabled));
+        videoBtnIcon.textContent = isVideoEnabled ? '▶' : '❚❚';
+
+        if (bgStillWallpaper) {
+          if (!isVideoEnabled || isVideoStreamMode || isWhoAmIPageOpen) {
+            bgStillWallpaper.classList.add('media-hidden');
+          } else {
+            bgStillWallpaper.classList.remove('media-hidden');
+          }
+        }
+
+        if (bgSunsetVideo) {
+          if (!isVideoEnabled || !isVideoStreamMode || isWhoAmIPageOpen) {
+            bgSunsetVideo.classList.add('video-hidden');
+            try { bgSunsetVideo.pause(); } catch (_) {}
+          } else {
+            bgSunsetVideo.classList.remove('video-hidden');
+            ensureVideoPlaying();
+          }
+        }
+
+        if (whoBgVideo) {
+          if (!isVideoEnabled || !isWhoAmIPageOpen) {
+            whoBgVideo.classList.add('video-hidden');
+            try { whoBgVideo.pause(); } catch (_) {}
+          } else {
+            whoBgVideo.classList.remove('video-hidden');
+            ensureWhoVideoPlaying();
+          }
+        }
+      }
+
+      const WHO_VIDEO_SOURCES = [
+        'https://backiee.com/static/wallpapers/live_wallpapers/original/10623.mp4',
+        'https://backiee.com/static/wallpapers/live_wallpapers/original/10577.mp4',
+        'https://res.cloudinary.com/umbagabo/video/upload/v1796216587/purple-sunset2.1920x1080.mp4'
+      ];
+      let whoVideoSourceIdx = 0;
+
+      function ensureWhoVideoPlaying() {
+        if (!whoBgVideo || !isVideoEnabled || !isWhoAmIPageOpen) return;
+        whoBgVideo.muted = true;
+        whoBgVideo.defaultMuted = true;
+        whoBgVideo.playsInline = true;
+        whoBgVideo.loop = true;
+        try {
+          const p = whoBgVideo.play();
+          if (p && typeof p.then === 'function') {
+            p.then(() => {
+              whoBgVideo.classList.remove('video-hidden');
+            }).catch(() => {});
+          }
+        } catch (_) {}
+      }
+
+      function initWhoBackgroundVideo() {
+        if (!whoBgVideo) return;
+        whoBgVideo.addEventListener('error', () => {
+          const nextIdx = whoVideoSourceIdx + 1;
+          if (nextIdx < WHO_VIDEO_SOURCES.length) {
+            whoVideoSourceIdx = nextIdx;
+            whoBgVideo.src = WHO_VIDEO_SOURCES[whoVideoSourceIdx];
+            ensureWhoVideoPlaying();
+          }
+        }, true);
+        whoBgVideo.addEventListener('canplay', () => {
+          if (isVideoEnabled && isWhoAmIPageOpen) {
+            ensureWhoVideoPlaying();
+          }
+        });
+      }
+
+      function triggerWhoPageTextAnimations() {
+        if (!whoAmIPageView) return;
+        const titleEl = document.getElementById('whoPageTitleHeading');
+        if (titleEl) {
+          const rawTitle = titleEl.textContent.trim() || 'Kaveesha Shehara';
+          titleEl.innerHTML = '';
+          rawTitle.split(/\s+/).forEach((word, idx) => {
+            const span = document.createElement('span');
+            span.className = 'who-word-span';
+            span.style.animationDelay = `${idx * 120}ms`;
+            span.textContent = word;
+            titleEl.appendChild(span);
+            if (idx < rawTitle.split(/\s+/).length - 1) {
+              titleEl.appendChild(document.createTextNode(' '));
+            }
+          });
+        }
+
+        const blocks = whoAmIPageView.querySelectorAll('.who-anim-block');
+        blocks.forEach((block) => {
+          block.classList.remove('is-revealed');
+          void block.offsetWidth;
+          const delay = Number(block.getAttribute('data-who-delay') || 0);
+          setTimeout(() => {
+            if (isWhoAmIPageOpen) {
+              block.classList.add('is-revealed');
+            }
+          }, delay);
+        });
+      }
+
+      function openWhoAmIPage(updateHash = true) {
+        isWhoAmIPageOpen = true;
+        isSampleWebsitesPageOpen = false;
+        if (updateHash && window.location.hash !== '#who-am-i') {
+          try {
+            window.location.hash = 'who-am-i';
+          } catch (_) {}
+        }
+        if (mainPortfolioView) mainPortfolioView.classList.add('hidden');
+        if (sampleWebsitesPageView) {
+          sampleWebsitesPageView.classList.add('hidden');
+          sampleWebsitesPageView.setAttribute('aria-hidden', 'true');
+        }
+        if (whoAmIPageView) {
+          whoAmIPageView.classList.remove('hidden');
+          whoAmIPageView.setAttribute('aria-hidden', 'false');
+        }
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        updateVideoControlUI();
+        triggerWhoPageTextAnimations();
+      }
+
+      function closeWhoAmIPage(updateHash = true) {
+        isWhoAmIPageOpen = false;
+        if (updateHash && window.location.hash === '#who-am-i') {
+          try {
+            window.location.hash = 'home';
+          } catch (_) {}
+        }
+        if (whoAmIPageView) {
+          whoAmIPageView.classList.add('hidden');
+          whoAmIPageView.setAttribute('aria-hidden', 'true');
+        }
+        if (mainPortfolioView) mainPortfolioView.classList.remove('hidden');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        updateVideoControlUI();
+      }
+
+      function openSampleWebsitesPage(updateHash = true) {
+        isSampleWebsitesPageOpen = true;
+        isWhoAmIPageOpen = false;
+        if (updateHash && window.location.hash !== '#sample-websites') {
+          try {
+            window.location.hash = 'sample-websites';
+          } catch (_) {}
+        }
+        if (mainPortfolioView) mainPortfolioView.classList.add('hidden');
+        if (whoAmIPageView) {
+          whoAmIPageView.classList.add('hidden');
+          whoAmIPageView.setAttribute('aria-hidden', 'true');
+        }
+        if (sampleWebsitesPageView) {
+          sampleWebsitesPageView.classList.remove('hidden');
+          sampleWebsitesPageView.setAttribute('aria-hidden', 'false');
+        }
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        updateVideoControlUI();
+      }
+
+      function closeSampleWebsitesPage(updateHash = true) {
+        isSampleWebsitesPageOpen = false;
+        if (updateHash && window.location.hash === '#sample-websites') {
+          try {
+            window.location.hash = 'home';
+          } catch (_) {}
+        }
+        if (sampleWebsitesPageView) {
+          sampleWebsitesPageView.classList.add('hidden');
+          sampleWebsitesPageView.setAttribute('aria-hidden', 'true');
+        }
+        if (mainPortfolioView) mainPortfolioView.classList.remove('hidden');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        updateVideoControlUI();
+      }
+
+      function initBackgroundVideo() {
+        if (bgStillWallpaper) {
+          bgStillWallpaper.onerror = function () {
+            if (isVideoEnabled) switchVideoSource();
+          };
+        }
+
+        if (bgSunsetVideo) {
+          bgSunsetVideo.addEventListener('error', () => {
+            if (isVideoEnabled) switchVideoSource();
+          }, true);
+          bgSunsetVideo.addEventListener('canplay', () => {
+            if (isVideoEnabled && !isWhoAmIPageOpen) {
+              ensureVideoPlaying();
+            }
+          });
+        }
+
+        document.addEventListener('visibilitychange', () => {
+          if (document.hidden || !isVideoEnabled) return;
+          if (isWhoAmIPageOpen) {
+            if (whoBgVideo && whoBgVideo.paused) ensureWhoVideoPlaying();
+          } else if (bgSunsetVideo && bgSunsetVideo.paused) {
+            ensureVideoPlaying();
+          }
+        });
+      }
+
+      /* Falling-letter Hero Heading */
+      function runFallingLetterAnimation(text) {
+        if (!heroNameHeading) return;
+        const safeText = String(text || "Hi, It's Kaveesha Shehara");
+        heroNameHeading.innerHTML = '';
+        Array.from(safeText).forEach((ch, idx) => {
+          const span = document.createElement('span');
+          span.className = 'falling-char';
+          span.style.animationDelay = `${Math.min(idx * 22, 480)}ms`;
+          span.textContent = ch === ' ' ? ' ' : ch;
+          heroNameHeading.appendChild(span);
+        });
+      }
+
+      /* Localization */
+      function applyLanguage(lang, opts = {}) {
+        const targetLang = SUPPORTED_LANGS.includes(lang) ? lang : 'en';
+        currentLang = targetLang;
+        localStorage.setItem(STORAGE_LANG_KEY, targetLang);
+        document.documentElement.lang = targetLang;
+        if (headerLangBadge) headerLangBadge.textContent = targetLang.toUpperCase();
+        if (whoPageLangBadge) whoPageLangBadge.textContent = targetLang.toUpperCase();
+        if (samplesPageLangBadge) samplesPageLangBadge.textContent = targetLang.toUpperCase();
+
+        const dict = TRANSLATIONS[targetLang] || TRANSLATIONS.en;
+        document.querySelectorAll('[data-i18n]').forEach((el) => {
+          const key = el.getAttribute('data-i18n');
+          if (key && Object.prototype.hasOwnProperty.call(dict, key)) {
+            el.textContent = dict[key];
+          }
+        });
+
+        runFallingLetterAnimation(dict.heroGreeting);
+        if (opts.closeGateway && langGateway) {
+          langGateway.classList.add('hidden');
+        }
+      }
+
+      /* Scroll Reveal */
+      function initTextMotionObserver() {
+        const items = document.querySelectorAll('.motion-item');
+        if (!('IntersectionObserver' in window)) {
+          items.forEach((el) => el.classList.add('is-visible'));
+          return;
+        }
+        const obs = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                obs.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.12 }
+        );
+        items.forEach((el) => obs.observe(el));
+      }
+
+      if (musicToggleBtn) {
+        musicToggleBtn.addEventListener('click', () => {
+          isMusicEnabled = !isMusicEnabled;
+          updateMusicControlUI();
+          const contactBgVideo = document.getElementById('contactBgVideo');
+        if (contactBgVideo) {
+          contactBgVideo.muted = true;
+          contactBgVideo.defaultMuted = true;
+          contactBgVideo.playsInline = true;
+          contactBgVideo.loop = true;
+          contactBgVideo.play().catch(() => {});
+        }
+
+        if (isMusicEnabled) musicEngine.start();
+          else musicEngine.stop();
+        });
+      }
+
+      if (videoToggleBtn) {
+        videoToggleBtn.addEventListener('click', () => {
+          isVideoEnabled = !isVideoEnabled;
+          updateVideoControlUI();
+        });
+      }
+
+      function openLanguageGateway() {
+        if (langGateway) langGateway.classList.remove('hidden');
+      }
+
+      if (langQuickBtn) langQuickBtn.addEventListener('click', openLanguageGateway);
+      if (headerLangBadge) headerLangBadge.addEventListener('click', openLanguageGateway);
+      if (whoPageLangBadge) whoPageLangBadge.addEventListener('click', openLanguageGateway);
+      if (samplesPageLangBadge) samplesPageLangBadge.addEventListener('click', openLanguageGateway);
+
+      if (openWhoAmIPageBtn) openWhoAmIPageBtn.addEventListener('click', () => openWhoAmIPage(true));
+      if (backFromWhoAmIBtn) backFromWhoAmIBtn.addEventListener('click', () => closeWhoAmIPage(true));
+      if (bottomBackHomeBtn) bottomBackHomeBtn.addEventListener('click', () => closeWhoAmIPage(true));
+
+      if (openSamplesNavBtn) openSamplesNavBtn.addEventListener('click', () => openSampleWebsitesPage(true));
+      if (openSamplesMobileBtn) openSamplesMobileBtn.addEventListener('click', () => openSampleWebsitesPage(true));
+      if (openSamplesContactBtn) openSamplesContactBtn.addEventListener('click', () => openSampleWebsitesPage(true));
+      if (backFromSamplesBtn) backFromSamplesBtn.addEventListener('click', () => closeSampleWebsitesPage(true));
+      if (bottomBackFromSamplesBtn) bottomBackFromSamplesBtn.addEventListener('click', () => closeSampleWebsitesPage(true));
+
+      window.addEventListener('hashchange', () => {
+        if (window.location.hash === '#who-am-i') {
+          if (!isWhoAmIPageOpen) openWhoAmIPage(false);
+        } else if (window.location.hash === '#sample-websites') {
+          if (!isSampleWebsitesPageOpen) openSampleWebsitesPage(false);
+        } else {
+          if (isWhoAmIPageOpen) closeWhoAmIPage(false);
+          if (isSampleWebsitesPageOpen) closeSampleWebsitesPage(false);
+        }
+      });
+
+      document.querySelectorAll('[data-lang-choice]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const chosen = btn.getAttribute('data-lang-choice') || 'en';
+          localStorage.setItem(STORAGE_LANG_CHOSEN_KEY, 'true');
+          hasChosenLang = true;
+          applyLanguage(chosen, { closeGateway: true });
+          if (isMusicEnabled) musicEngine.start();
+        });
+      });
+
+      if (gatewayEnterBtn) {
+        gatewayEnterBtn.addEventListener('click', () => {
+          localStorage.setItem(STORAGE_LANG_CHOSEN_KEY, 'true');
+          hasChosenLang = true;
+          applyLanguage(currentLang, { closeGateway: true });
+          if (isMusicEnabled) musicEngine.start();
+        });
+      }
+
+      window.addEventListener('DOMContentLoaded', () => {
+        const footerYear = document.getElementById('footerYear');
+        if (footerYear) footerYear.textContent = String(new Date().getFullYear());
+
+        initPortraits();
+        initBackgroundVideo();
+        initWhoBackgroundVideo();
+        initTextMotionObserver();
+        applyLanguage(currentLang, { closeGateway: false });
+        updateMusicControlUI();
+        updateVideoControlUI();
+
+        if (!hasChosenLang && langGateway) {
+          langGateway.classList.remove('hidden');
+        }
+
+        if (window.location.hash === '#who-am-i') {
+          openWhoAmIPage(false);
+        } else if (window.location.hash === '#sample-websites') {
+          openSampleWebsitesPage(false);
+        } else if (isVideoEnabled) {
+          ensureVideoPlaying();
+        }
+
+        if (isMusicEnabled) musicEngine.start();
+
+        const unlockOnce = () => {
+          if (isMusicEnabled) musicEngine.unlockOnGesture();
+          if (isVideoEnabled) {
+            if (isWhoAmIPageOpen && whoBgVideo && whoBgVideo.paused) {
+              ensureWhoVideoPlaying();
+            } else if (!isWhoAmIPageOpen && bgSunsetVideo && bgSunsetVideo.paused) {
+              ensureVideoPlaying();
+            }
+          }
+        };
+        ['pointerdown', 'keydown', 'touchstart'].forEach((evt) => {
+          window.addEventListener(evt, unlockOnce, { passive: true });
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

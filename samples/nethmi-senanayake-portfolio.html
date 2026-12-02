@@ -1,0 +1,1424 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nethmi. — Visual Designer &amp; Creative Storyteller</title>
+
+  <!-- Google Fonts: Cormorant Garamond for romantic editorial display headings & Inter for clean UI -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+    /**
+     * Configure Tailwind custom theme tokens matching Nethmi's soft editorial palette:
+     * - Ivory Cream (#FDFBF7)
+     * - Soft Blush Rose (#F6E3E0)
+     * - Warm Terracotta / Mauve Rose (#C87D7B)
+     * - Espresso Charcoal (#2B2324)
+     * - Champagne Gold (#D9B382)
+     */
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ivory: '#FDFBF7',
+            ivorySoft: '#F8F3EC',
+            blush: '#F6E3E0',
+            blushDeep: '#EAD0CC',
+            rose: '#C87D7B',
+            roseDark: '#A9615F',
+            espresso: '#2B2324',
+            espressoMuted: '#68595A',
+            champagne: '#D9B382',
+            champagneLight: '#EED9BC'
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Inter"', 'system-ui', '-apple-system', 'sans-serif']
+          },
+          boxShadow: {
+            soft: '0 14px 36px -12px rgba(43, 35, 36, 0.08)',
+            card: '0 18px 42px -16px rgba(200, 125, 123, 0.16)',
+            modal: '0 28px 70px -18px rgba(43, 35, 36, 0.24)'
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Base editorial styling & smooth scrolling */
+    body {
+      background-color: #FDFBF7;
+      color: #2B2324;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Subtle organic paper grain overlay for tactile warmth */
+    .paper-texture {
+      background-image: radial-gradient(rgba(200, 125, 123, 0.05) 1px, transparent 0);
+      background-size: 26px 26px;
+    }
+
+    /* Floating organic petals & botanical shapes in background */
+    @keyframes floatSlowA {
+      0%, 100% {
+        transform: translate3d(0, 0, 0) rotate(0deg);
+      }
+      33% {
+        transform: translate3d(18px, -24px, 0) rotate(7deg);
+      }
+      66% {
+        transform: translate3d(-12px, -12px, 0) rotate(-5deg);
+      }
+    }
+
+    @keyframes floatSlowB {
+      0%, 100% {
+        transform: translate3d(0, 0, 0) rotate(12deg);
+      }
+      50% {
+        transform: translate3d(-22px, 20px, 0) rotate(22deg);
+      }
+    }
+
+    @keyframes driftPetal {
+      0% {
+        transform: translate3d(0, -10%, 0) rotate(0deg);
+        opacity: 0;
+      }
+      15% {
+        opacity: 0.65;
+      }
+      85% {
+        opacity: 0.65;
+      }
+      100% {
+        transform: translate3d(45px, 105vh, 0) rotate(210deg);
+        opacity: 0;
+      }
+    }
+
+    .animate-float-a {
+      animation: floatSlowA 14s ease-in-out infinite;
+    }
+
+    .animate-float-b {
+      animation: floatSlowB 18s ease-in-out infinite;
+    }
+
+    .petal-drift {
+      position: fixed;
+      top: -40px;
+      pointer-events: none;
+      z-index: 1;
+      animation: driftPetal linear infinite;
+    }
+
+    /* Page transition reveal when switching between the 3 pages */
+    @keyframes pageFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .page-enter {
+      animation: pageFadeIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Scroll reveal states managed via IntersectionObserver */
+    .reveal-on-scroll {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal-on-scroll.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Micro-interaction: delicate underline slide on navigation links */
+    .nav-link-item {
+      position: relative;
+    }
+
+    .nav-link-item::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -4px;
+      width: 100%;
+      height: 1.5px;
+      background-color: #C87D7B;
+      transform: scaleX(0);
+      transform-origin: right center;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .nav-link-item:hover::after,
+    .nav-link-item.active::after {
+      transform: scaleX(1);
+      transform-origin: left center;
+    }
+
+    /* Gallery card image zoom on hover */
+    .gallery-card-img {
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .gallery-card:hover .gallery-card-img {
+      transform: scale(1.05);
+    }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FDFBF7;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #E2C6C2;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #C87D7B;
+    }
+  </style>
+</head>
+
+<body class="paper-texture min-h-screen flex flex-col selection:bg-blush selection:text-espresso">
+
+  <!-- Soft Ambient Organic Shapes & Floating Petals (Decorative Background Layer) -->
+  <div aria-hidden="true" class="fixed inset-0 overflow-hidden pointer-events-none z-0">
+    <!-- Top-right warm blush orb -->
+    <div class="animate-float-a absolute -top-24 -right-24 w-80 h-80 sm:w-96 sm:h-96 rounded-full bg-blush/70 blur-2xl"></div>
+    <!-- Mid-left champagne gold organic blob -->
+    <div class="animate-float-b absolute top-1/3 -left-28 w-72 h-72 sm:w-88 sm:h-88 rounded-full bg-champagneLight/45 blur-3xl"></div>
+    <!-- Bottom-right rose mist -->
+    <div class="animate-float-a absolute bottom-10 right-1/4 w-64 h-64 rounded-full bg-blushDeep/40 blur-2xl"></div>
+
+    <!-- Delicate floating SVG petals -->
+    <svg class="petal-drift left-[12%] w-5 h-5 text-rose/45" style="animation-duration: 19s; animation-delay: 0s;" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M12 2C8.5 6.5 6 10.5 6 14.5C6 18.2 8.8 21 12 21C15.2 21 18 18.2 18 14.5C18 10.5 15.5 6.5 12 2Z" />
+    </svg>
+    <svg class="petal-drift left-[42%] w-4 h-4 text-champagne/70" style="animation-duration: 24s; animation-delay: -7s;" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M12 3C9 7 7 10.5 7 14C7 17.2 9.2 19.5 12 19.5C14.8 19.5 17 17.2 17 14C17 10.5 15 7 12 3Z" />
+    </svg>
+    <svg class="petal-drift left-[74%] w-6 h-6 text-blushDeep/80" style="animation-duration: 21s; animation-delay: -13s;" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M12 2C8.5 6.5 6 10.5 6 14.5C6 18.2 8.8 21 12 21C15.2 21 18 18.2 18 14.5C18 10.5 15.5 6.5 12 2Z" />
+    </svg>
+    <svg class="petal-drift left-[88%] w-4 h-4 text-rose/35" style="animation-duration: 26s; animation-delay: -4s;" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M12 3C9 7 7 10.5 7 14C7 17.2 9.2 19.5 12 19.5C14.8 19.5 17 17.2 17 14C17 10.5 15 7 12 3Z" />
+    </svg>
+  </div>
+
+  <!-- Top Navigation Bar (Clean 3-Page Navigation + Say Hello Trigger) -->
+  <header class="sticky top-0 z-40 backdrop-blur-md bg-ivory/85 border-b border-blushDeep/70 transition-all duration-300">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 h-20 flex items-center justify-between">
+      <!-- Display Brand Logo: Nethmi. -->
+      <button
+        type="button"
+        onclick="navigateTo('home')"
+        class="group flex items-baseline gap-0.5 text-left focus:outline-none rounded-lg p-1"
+        aria-label="Nethmi Home"
+      >
+        <span class="font-serif text-3xl sm:text-4xl font-semibold tracking-tight text-espresso group-hover:text-roseDark transition-colors duration-300">
+          Nethmi
+        </span>
+        <span class="font-serif text-3xl sm:text-4xl italic font-semibold text-rose transition-transform duration-300 group-hover:translate-x-0.5">
+          .
+        </span>
+      </button>
+
+      <!-- Desktop 3-Page Navigation -->
+      <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-9">
+        <button
+          type="button"
+          data-nav="home"
+          onclick="navigateTo('home')"
+          class="nav-link-item active text-sm font-medium tracking-wide text-espresso hover:text-roseDark transition-colors py-1"
+        >
+          Home
+        </button>
+        <button
+          type="button"
+          data-nav="about"
+          onclick="navigateTo('about')"
+          class="nav-link-item text-sm font-medium tracking-wide text-espressoMuted hover:text-roseDark transition-colors py-1"
+        >
+          About &amp; Story
+        </button>
+        <button
+          type="button"
+          data-nav="gallery"
+          onclick="navigateTo('gallery')"
+          class="nav-link-item text-sm font-medium tracking-wide text-espressoMuted hover:text-roseDark transition-colors py-1"
+        >
+          Gallery / Work
+        </button>
+      </nav>
+
+      <!-- Desktop Contact Modal Trigger -->
+      <div class="hidden md:flex items-center">
+        <button
+          type="button"
+          onclick="openContactModal()"
+          class="px-5 py-2.5 rounded-full text-sm font-medium bg-blush text-espresso border border-rose/30 hover:bg-rose hover:text-ivory hover:border-rose shadow-sm hover:shadow-md transition-all duration-300 active:scale-[0.98]"
+        >
+          Say Hello
+        </button>
+      </div>
+
+      <!-- Mobile Hamburger Menu Button -->
+      <button
+        id="mobile-menu-btn"
+        type="button"
+        onclick="toggleMobileMenu()"
+        aria-expanded="false"
+        aria-controls="mobile-nav-drawer"
+        aria-label="Toggle Menu"
+        class="md:hidden p-2.5 rounded-full text-espresso hover:bg-blush/70 transition-colors"
+      >
+        <svg id="menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h12" />
+        </svg>
+        <svg id="menu-icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-nav-drawer" class="hidden md:hidden bg-ivory/98 border-b border-blushDeep px-6 pb-6 pt-2 space-y-2">
+      <button
+        type="button"
+        data-mobile-nav="home"
+        onclick="navigateTo('home'); toggleMobileMenu(false);"
+        class="w-full text-left px-4 py-3 rounded-2xl text-base font-medium bg-blush/70 text-espresso transition-colors"
+      >
+        Home
+      </button>
+      <button
+        type="button"
+        data-mobile-nav="about"
+        onclick="navigateTo('about'); toggleMobileMenu(false);"
+        class="w-full text-left px-4 py-3 rounded-2xl text-base font-medium text-espressoMuted hover:bg-blush/40 hover:text-espresso transition-colors"
+      >
+        About &amp; Story
+      </button>
+      <button
+        type="button"
+        data-mobile-nav="gallery"
+        onclick="navigateTo('gallery'); toggleMobileMenu(false);"
+        class="w-full text-left px-4 py-3 rounded-2xl text-base font-medium text-espressoMuted hover:bg-blush/40 hover:text-espresso transition-colors"
+      >
+        Gallery / Work
+      </button>
+      <div class="pt-2">
+        <button
+          type="button"
+          onclick="toggleMobileMenu(false); openContactModal();"
+          class="w-full py-3 px-5 rounded-full text-sm font-medium bg-rose text-ivory hover:bg-roseDark shadow-soft transition-all"
+        >
+          Say Hello &amp; Inquire
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="relative z-10 flex-grow">
+
+    <!-- ===================================================================== -->
+    <!-- PAGE 1: HOME                                                          -->
+    <!-- ===================================================================== -->
+    <section id="page-home" class="page-section page-enter">
+      <!-- Hero Section -->
+      <div class="max-w-6xl mx-auto px-5 sm:px-8 pt-10 pb-16 sm:pt-16 sm:pb-24">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+
+          <!-- Hero Left Copy -->
+          <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+            <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-blush/80 border border-champagne/60 text-espressoMuted text-xs sm:text-sm tracking-wide shadow-2xs">
+              <span class="w-2 h-2 rounded-full bg-rose"></span>
+              <span>Based in Kandy, Sri Lanka</span>
+              <span class="text-champagne">•</span>
+              <span class="font-serif italic text-base text-espresso">Visual Designer &amp; Brand Stylist</span>
+            </div>
+
+            <h1 class="font-serif text-4xl sm:text-6xl lg:text-[4.15rem] leading-[1.08] font-medium text-espresso tracking-tight">
+              Gentle stories shaped into
+              <span class="italic font-normal text-roseDark">timeless</span> visual worlds.
+            </h1>
+
+            <p class="text-base sm:text-lg text-espressoMuted leading-relaxed max-w-2xl mx-auto lg:mx-0 font-normal">
+              I’m <strong class="font-medium text-espresso">Nethmi Senanayake</strong>—a visual designer and creative storyteller crafting calm brand identities, tactile stationery, editorial layouts, and poetic moodboards inspired by misty hill mornings and unhurried craft.
+            </p>
+
+            <!-- Primary & Secondary Actions -->
+            <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-2">
+              <button
+                type="button"
+                onclick="navigateTo('gallery')"
+                class="group inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-rose text-ivory text-sm sm:text-base font-medium shadow-card hover:bg-roseDark hover:-translate-y-0.5 transition-all duration-300"
+              >
+                <span>Explore Selected Work</span>
+                <svg class="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                </svg>
+              </button>
+
+              <button
+                type="button"
+                onclick="navigateTo('about')"
+                class="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-ivorySoft text-espresso border border-champagne/80 text-sm sm:text-base font-medium hover:bg-blush/60 transition-all duration-300"
+              >
+                <span>Read My Story</span>
+              </button>
+            </div>
+
+            <!-- Subtle Signature Detail -->
+            <div class="pt-4 flex flex-wrap items-center justify-center lg:justify-start gap-x-8 gap-y-2 text-xs sm:text-sm text-espressoMuted">
+              <div class="flex items-center gap-2">
+                <span class="text-champagne text-base">✦</span>
+                <span>Brand Identity &amp; Stationery</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="text-champagne text-base">✦</span>
+                <span>Editorial &amp; Print Curation</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="text-champagne text-base">✦</span>
+                <span>Moodboards &amp; Art Direction</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Hero Right Editorial Visual Composition -->
+          <div class="lg:col-span-5 relative">
+            <div class="relative mx-auto max-w-sm sm:max-w-md">
+              <!-- Soft Champagne Gold Arch Frame -->
+              <div class="absolute -inset-3 rounded-t-[160px] rounded-b-[40px] border border-champagne/75 bg-blush/40 -z-10"></div>
+
+              <!-- Main Editorial Image -->
+              <div class="overflow-hidden rounded-t-[150px] rounded-b-[34px] bg-blush shadow-card aspect-[4/5] relative">
+                <img
+                  src="https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=900&q=80"
+                  alt="Soft floral stationery, linen notes, and warm sunlit editorial desk styling"
+                  onerror="this.onerror=null; this.src='https://placehold.co/800x1000/F6E3E0/2B2324?text=Nethmi.+Editorial';"
+                  class="w-full h-full object-cover transition-transform duration-700 hover:scale-105"
+                />
+                <div class="absolute inset-0 bg-gradient-to-t from-espresso/30 via-transparent to-transparent"></div>
+              </div>
+
+              <!-- Floating Note Card -->
+              <div class="mt-4 sm:mt-0 sm:absolute sm:-bottom-5 sm:-left-8 bg-ivory/95 backdrop-blur-sm border border-champagne/70 rounded-2xl p-4 shadow-soft max-w-[260px] mx-auto sm:mx-0">
+                <p class="font-serif italic text-lg text-espresso leading-snug">
+                  “Quiet details carry the warmest memories.”
+                </p>
+                <p class="mt-1 text-xs uppercase tracking-widest text-roseDark font-medium">
+                  — Kandy Studio Notes
+                </p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Featured Highlights Strip on Home -->
+      <div class="bg-blush/45 border-y border-blushDeep/80 py-16 sm:py-20">
+        <div class="max-w-6xl mx-auto px-5 sm:px-8">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10 reveal-on-scroll">
+            <div>
+              <p class="text-xs uppercase tracking-[0.2em] text-roseDark font-medium mb-2">Curated Highlights</p>
+              <h2 class="font-serif text-3xl sm:text-4xl text-espresso font-medium">
+                Recent <span class="italic">creative</span> chapters
+              </h2>
+            </div>
+            <button
+              type="button"
+              onclick="navigateTo('gallery')"
+              class="self-start sm:self-auto text-sm font-medium text-roseDark hover:text-espresso inline-flex items-center gap-1.5 transition-colors"
+            >
+              <span>View full gallery</span>
+              <span aria-hidden="true">→</span>
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-7">
+            <!-- Highlight Card 1 -->
+            <article
+              onclick="openProjectById('hanthana-tea')"
+              class="reveal-on-scroll gallery-card cursor-pointer group bg-ivory rounded-3xl overflow-hidden border border-blushDeep/80 shadow-soft hover:shadow-card transition-all duration-300"
+            >
+              <div class="aspect-[4/3] overflow-hidden bg-blush">
+                <img
+                  src="https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&w=800&q=80"
+                  alt="Hanthana Mist Tea packaging and warm botanical styling"
+                  onerror="this.onerror=null; this.src='https://placehold.co/800x600/F6E3E0/2B2324?text=Hanthana+Mist+Tea';"
+                  class="gallery-card-img w-full h-full object-cover"
+                />
+              </div>
+              <div class="p-6">
+                <span class="text-[11px] uppercase tracking-[0.18em] text-roseDark font-medium">Branding &amp; Packaging</span>
+                <h3 class="font-serif text-2xl text-espresso mt-1 group-hover:text-roseDark transition-colors">Hanthana Mist Tea</h3>
+                <p class="text-sm text-espressoMuted mt-2 line-clamp-2 leading-relaxed">
+                  Artisanal highland tea tins, hand-drawn botanical crests, and tasting notes inspired by Kandy’s morning fog.
+                </p>
+              </div>
+            </article>
+
+            <!-- Highlight Card 2 -->
+            <article
+              onclick="openProjectById('monsoon-letters')"
+              class="reveal-on-scroll gallery-card cursor-pointer group bg-ivory rounded-3xl overflow-hidden border border-blushDeep/80 shadow-soft hover:shadow-card transition-all duration-300"
+              style="transition-delay: 90ms;"
+            >
+              <div class="aspect-[4/3] overflow-hidden bg-blush">
+                <img
+                  src="https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=800&q=80"
+                  alt="Monsoon Letters editorial journal and handwritten typography"
+                  onerror="this.onerror=null; this.src='https://placehold.co/800x600/F6E3E0/2B2324?text=Monsoon+Letters';"
+                  class="gallery-card-img w-full h-full object-cover"
+                />
+              </div>
+              <div class="p-6">
+                <span class="text-[11px] uppercase tracking-[0.18em] text-roseDark font-medium">Editorial &amp; Print</span>
+                <h3 class="font-serif text-2xl text-espresso mt-1 group-hover:text-roseDark transition-colors">Monsoon Letters Zine</h3>
+                <p class="text-sm text-espressoMuted mt-2 line-clamp-2 leading-relaxed">
+                  A slow-reading print journal pairing poetic essays, delicate serif pacing, and warm cream paper stocks.
+                </p>
+              </div>
+            </article>
+
+            <!-- Highlight Card 3 -->
+            <article
+              onclick="openProjectById('velvet-linen')"
+              class="reveal-on-scroll gallery-card cursor-pointer group bg-ivory rounded-3xl overflow-hidden border border-blushDeep/80 shadow-soft hover:shadow-card transition-all duration-300"
+              style="transition-delay: 180ms;"
+            >
+              <div class="aspect-[4/3] overflow-hidden bg-blush">
+                <img
+                  src="https://images.unsplash.com/photo-1507652313519-d4e9174996dd?auto=format&fit=crop&w=800&q=80"
+                  alt="Velvet Linen moodboard with soft rose fabrics and gold accents"
+                  onerror="this.onerror=null; this.src='https://placehold.co/800x600/F6E3E0/2B2324?text=Velvet+Linen+Moodboard';"
+                  class="gallery-card-img w-full h-full object-cover"
+                />
+              </div>
+              <div class="p-6">
+                <span class="text-[11px] uppercase tracking-[0.18em] text-roseDark font-medium">Moodboards</span>
+                <h3 class="font-serif text-2xl text-espresso mt-1 group-hover:text-roseDark transition-colors">Velvet &amp; Linen Study</h3>
+                <p class="text-sm text-espressoMuted mt-2 line-clamp-2 leading-relaxed">
+                  Tactile color and material direction blending blush rose, raw linen, and champagne brass for a bridal atelier.
+                </p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+
+      <!-- Gentle Invitation Banner -->
+      <div class="max-w-5xl mx-auto px-5 sm:px-8 py-16 sm:py-20">
+        <div class="reveal-on-scroll rounded-[32px] bg-ivorySoft border border-champagne/70 p-8 sm:p-12 text-center shadow-soft">
+          <span class="font-serif italic text-xl text-roseDark">Collaborative &amp; Thoughtful</span>
+          <h2 class="font-serif text-3xl sm:text-4xl text-espresso mt-2">
+            Have a tender idea waiting to take shape?
+          </h2>
+          <p class="text-espressoMuted max-w-xl mx-auto mt-3 text-sm sm:text-base leading-relaxed">
+            Whether you’re launching a boutique brand, publishing a print keepsake, or searching for cohesive visual direction, I’d love to hear your story.
+          </p>
+          <div class="mt-6 flex flex-wrap items-center justify-center gap-3">
+            <button
+              type="button"
+              onclick="openContactModal()"
+              class="px-7 py-3 rounded-full bg-espresso text-ivory text-sm font-medium hover:bg-roseDark transition-all duration-300 shadow-sm"
+            >
+              Start a Conversation
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- PAGE 2: ABOUT & STORY                                                 -->
+    <!-- ===================================================================== -->
+    <section id="page-about" class="page-section hidden">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8 pt-12 pb-20">
+
+        <!-- Intro Header & Portrait -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center mb-20">
+          <div class="lg:col-span-5">
+            <div class="relative max-w-sm mx-auto">
+              <div class="absolute -inset-3 rounded-[36px] bg-blush/80 -rotate-2 -z-10"></div>
+              <div class="overflow-hidden rounded-[30px] shadow-card aspect-[3/4] bg-blush">
+                <img
+                  src="https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?auto=format&fit=crop&w=800&q=80"
+                  alt="Nethmi Senanayake portrait in warm natural light"
+                  onerror="this.onerror=null; this.src='https://placehold.co/750x1000/F6E3E0/2B2324?text=Nethmi+Senanayake';"
+                  class="w-full h-full object-cover"
+                />
+              </div>
+              <div class="mt-4 text-center">
+                <p class="font-serif text-xl text-espresso">Nethmi Senanayake</p>
+                <p class="text-xs uppercase tracking-[0.18em] text-roseDark mt-0.5">Kandy • Sri Lanka</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 space-y-5">
+            <p class="text-xs uppercase tracking-[0.2em] text-roseDark font-medium">About &amp; Creative Story</p>
+            <h1 class="font-serif text-4xl sm:text-5xl text-espresso font-medium leading-tight">
+              Designing with <span class="italic text-roseDark">warmth</span>, restraint, and human feeling.
+            </h1>
+            <p class="text-espressoMuted text-base leading-relaxed">
+              Growing up amidst the misty hills and botanical quiet of Kandy, I learned early on to notice small details—the way afternoon sunlight filters through temple trees, the texture of handmade cotton paper, and the comfort of unhurried conversations over Ceylon tea.
+            </p>
+            <p class="text-espressoMuted text-base leading-relaxed">
+              My work lives at the intersection of <strong>brand identity</strong>, <strong>editorial print</strong>, and <strong>moodboard curation</strong>. Instead of loud trends or cluttered screens, I create gentle, cohesive visual systems that help small founders, makers, and storytellers feel deeply at home in their craft.
+            </p>
+
+            <!-- Core Pillars -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-3">
+              <div class="p-4 rounded-2xl bg-blush/55 border border-blushDeep">
+                <h2 class="font-serif text-xl text-espresso">Brand Identity</h2>
+                <p class="text-xs sm:text-sm text-espressoMuted mt-1 leading-relaxed">
+                  Thoughtful logos, expressive typography pairings, color palettes, and packaging keepsakes.
+                </p>
+              </div>
+              <div class="p-4 rounded-2xl bg-ivorySoft border border-champagne/60">
+                <h2 class="font-serif text-xl text-espresso">Editorial &amp; Print</h2>
+                <p class="text-xs sm:text-sm text-espressoMuted mt-1 leading-relaxed">
+                  Lookbooks, zines, wedding suites, and tactile booklets balanced with generous breathing room.
+                </p>
+              </div>
+              <div class="p-4 rounded-2xl bg-ivorySoft border border-champagne/60">
+                <h2 class="font-serif text-xl text-espresso">UI Moodboards</h2>
+                <p class="text-xs sm:text-sm text-espressoMuted mt-1 leading-relaxed">
+                  Atmosphere boards, digital look-and-feel studies, and serene interface direction.
+                </p>
+              </div>
+              <div class="p-4 rounded-2xl bg-blush/55 border border-blushDeep">
+                <h2 class="font-serif text-xl text-espresso">Visual Storytelling</h2>
+                <p class="text-xs sm:text-sm text-espressoMuted mt-1 leading-relaxed">
+                  Weaving cultural memory, poetic copy rhythms, and cohesive imagery into every touchpoint.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Creative Journey Timeline -->
+        <div class="mb-20">
+          <div class="text-center max-w-2xl mx-auto mb-12 reveal-on-scroll">
+            <p class="text-xs uppercase tracking-[0.2em] text-roseDark font-medium mb-2">Journey &amp; Milestones</p>
+            <h2 class="font-serif text-3xl sm:text-4xl text-espresso font-medium">
+              A <span class="italic">slow-grown</span> creative path
+            </h2>
+          </div>
+
+          <div class="relative max-w-4xl mx-auto">
+            <!-- Vertical timeline line -->
+            <div class="hidden sm:block absolute left-1/2 top-0 bottom-0 w-px bg-champagne/80 -translate-x-1/2"></div>
+
+            <div class="space-y-8 sm:space-y-12">
+              <!-- Milestone 1 -->
+              <div class="reveal-on-scroll relative grid grid-cols-1 sm:grid-cols-2 gap-6 items-center">
+                <div class="sm:text-right sm:pr-10">
+                  <span class="inline-block px-3 py-1 rounded-full text-xs font-medium bg-blush text-roseDark">2019</span>
+                  <h3 class="font-serif text-2xl text-espresso mt-2">First Sketchbooks &amp; Printmaking</h3>
+                  <p class="text-sm text-espressoMuted mt-1.5 leading-relaxed">
+                    Experimented with linocut florals, hand-bound notebooks, and editorial layout fundamentals in Kandy.
+                  </p>
+                </div>
+                <div class="hidden sm:flex justify-center items-center absolute left-1/2 -translate-x-1/2 w-4 h-4 rounded-full bg-rose ring-4 ring-ivory"></div>
+                <div class="hidden sm:block"></div>
+              </div>
+
+              <!-- Milestone 2 -->
+              <div class="reveal-on-scroll relative grid grid-cols-1 sm:grid-cols-2 gap-6 items-center">
+                <div class="hidden sm:block"></div>
+                <div class="hidden sm:flex justify-center items-center absolute left-1/2 -translate-x-1/2 w-4 h-4 rounded-full bg-champagne ring-4 ring-ivory"></div>
+                <div class="sm:pl-10">
+                  <span class="inline-block px-3 py-1 rounded-full text-xs font-medium bg-champagneLight/70 text-espresso">2021</span>
+                  <h3 class="font-serif text-2xl text-espresso mt-2">Visual Communication &amp; Brand Craft</h3>
+                  <p class="text-sm text-espressoMuted mt-1.5 leading-relaxed">
+                    Developed bespoke brand identities for independent ceramicists, herbal tea makers, and slow-fashion studios.
+                  </p>
+                </div>
+              </div>
+
+              <!-- Milestone 3 -->
+              <div class="reveal-on-scroll relative grid grid-cols-1 sm:grid-cols-2 gap-6 items-center">
+                <div class="sm:text-right sm:pr-10">
+                  <span class="inline-block px-3 py-1 rounded-full text-xs font-medium bg-blush text-roseDark">2023</span>
+                  <h3 class="font-serif text-2xl text-espresso mt-2">Editorial Curation &amp; Moodboards</h3>
+                  <p class="text-sm text-espressoMuted mt-1.5 leading-relaxed">
+                    Expanded into art direction, tactile moodboard decks, and poetic storytelling for lifestyle publications.
+                  </p>
+                </div>
+                <div class="hidden sm:flex justify-center items-center absolute left-1/2 -translate-x-1/2 w-4 h-4 rounded-full bg-rose ring-4 ring-ivory"></div>
+                <div class="hidden sm:block"></div>
+              </div>
+
+              <!-- Milestone 4 -->
+              <div class="reveal-on-scroll relative grid grid-cols-1 sm:grid-cols-2 gap-6 items-center">
+                <div class="hidden sm:block"></div>
+                <div class="hidden sm:flex justify-center items-center absolute left-1/2 -translate-x-1/2 w-4 h-4 rounded-full bg-champagne ring-4 ring-ivory"></div>
+                <div class="sm:pl-10">
+                  <span class="inline-block px-3 py-1 rounded-full text-xs font-medium bg-champagneLight/70 text-espresso">Today</span>
+                  <h3 class="font-serif text-2xl text-espresso mt-2">Independent Studio in Kandy</h3>
+                  <p class="text-sm text-espressoMuted mt-1.5 leading-relaxed">
+                    Partnering closely with warm-hearted founders worldwide to craft serene brands, print pieces, and visual worlds.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Favorite Tools & Skills -->
+        <div class="reveal-on-scroll rounded-[32px] bg-blush/50 border border-blushDeep p-7 sm:p-11">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+            <div>
+              <p class="text-xs uppercase tracking-[0.2em] text-roseDark font-medium mb-1.5">Tools &amp; Craft</p>
+              <h2 class="font-serif text-3xl text-espresso font-medium">
+                Everyday <span class="italic">studio</span> companions
+              </h2>
+            </div>
+            <p class="text-sm text-espressoMuted max-w-md">
+              A gentle blend of analog sketchbook habits and modern design tools.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
+            <div class="bg-ivory rounded-2xl p-4 border border-blushDeep/70 shadow-2xs hover:-translate-y-0.5 transition-transform">
+              <p class="font-serif text-xl text-espresso">Figma</p>
+              <p class="text-xs text-espressoMuted mt-1">UI Moodboards &amp; Systems</p>
+            </div>
+            <div class="bg-ivory rounded-2xl p-4 border border-blushDeep/70 shadow-2xs hover:-translate-y-0.5 transition-transform">
+              <p class="font-serif text-xl text-espresso">Adobe InDesign</p>
+              <p class="text-xs text-espressoMuted mt-1">Editorial &amp; Zine Layouts</p>
+            </div>
+            <div class="bg-ivory rounded-2xl p-4 border border-blushDeep/70 shadow-2xs hover:-translate-y-0.5 transition-transform">
+              <p class="font-serif text-xl text-espresso">Adobe Illustrator</p>
+              <p class="text-xs text-espressoMuted mt-1">Marks, Monograms &amp; Linework</p>
+            </div>
+            <div class="bg-ivory rounded-2xl p-4 border border-blushDeep/70 shadow-2xs hover:-translate-y-0.5 transition-transform">
+              <p class="font-serif text-xl text-espresso">Adobe Photoshop</p>
+              <p class="text-xs text-espressoMuted mt-1">Color Grading &amp; Mockups</p>
+            </div>
+            <div class="bg-ivory rounded-2xl p-4 border border-blushDeep/70 shadow-2xs hover:-translate-y-0.5 transition-transform">
+              <p class="font-serif text-xl text-espresso">Procreate</p>
+              <p class="text-xs text-espressoMuted mt-1">Botanical Sketches &amp; Notes</p>
+            </div>
+            <div class="bg-ivory rounded-2xl p-4 border border-blushDeep/70 shadow-2xs hover:-translate-y-0.5 transition-transform">
+              <p class="font-serif text-xl text-espresso">Typography</p>
+              <p class="text-xs text-espressoMuted mt-1">Editorial Serif &amp; Pairing</p>
+            </div>
+            <div class="bg-ivory rounded-2xl p-4 border border-blushDeep/70 shadow-2xs hover:-translate-y-0.5 transition-transform">
+              <p class="font-serif text-xl text-espresso">Paper &amp; Foil</p>
+              <p class="text-xs text-espressoMuted mt-1">Cotton Stocks &amp; Embossing</p>
+            </div>
+            <div class="bg-ivory rounded-2xl p-4 border border-blushDeep/70 shadow-2xs hover:-translate-y-0.5 transition-transform">
+              <p class="font-serif text-xl text-espresso">Story Curation</p>
+              <p class="text-xs text-espressoMuted mt-1">Art Direction &amp; Tone</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- PAGE 3: GALLERY / WORK                                                -->
+    <!-- ===================================================================== -->
+    <section id="page-gallery" class="page-section hidden">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8 pt-12 pb-20">
+
+        <!-- Gallery Header -->
+        <div class="text-center max-w-2xl mx-auto mb-10">
+          <p class="text-xs uppercase tracking-[0.2em] text-roseDark font-medium mb-2">Gallery &amp; Selected Work</p>
+          <h1 class="font-serif text-4xl sm:text-5xl text-espresso font-medium">
+            Pieces crafted with <span class="italic text-roseDark">care</span> &amp; intention
+          </h1>
+          <p class="text-espressoMuted text-sm sm:text-base mt-3 leading-relaxed">
+            Filter by discipline or click any project card to read the story, color &amp; material notes, and deliverables behind it.
+          </p>
+        </div>
+
+        <!-- Category Filter Pills -->
+        <div role="tablist" aria-label="Filter Portfolio Projects" class="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 mb-12">
+          <button
+            type="button"
+            data-filter="All"
+            onclick="filterProjects('All')"
+            class="filter-btn active px-5 py-2.5 rounded-full text-sm font-medium bg-rose text-ivory shadow-sm transition-all duration-300"
+          >
+            All
+          </button>
+          <button
+            type="button"
+            data-filter="Branding"
+            onclick="filterProjects('Branding')"
+            class="filter-btn px-5 py-2.5 rounded-full text-sm font-medium bg-blush/70 text-espresso hover:bg-blush transition-all duration-300"
+          >
+            Branding
+          </button>
+          <button
+            type="button"
+            data-filter="Editorial"
+            onclick="filterProjects('Editorial')"
+            class="filter-btn px-5 py-2.5 rounded-full text-sm font-medium bg-blush/70 text-espresso hover:bg-blush transition-all duration-300"
+          >
+            Editorial
+          </button>
+          <button
+            type="button"
+            data-filter="Moodboards"
+            onclick="filterProjects('Moodboards')"
+            class="filter-btn px-5 py-2.5 rounded-full text-sm font-medium bg-blush/70 text-espresso hover:bg-blush transition-all duration-300"
+          >
+            Moodboards
+          </button>
+        </div>
+
+        <!-- Projects Grid (Populated & Filtered via JS) -->
+        <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7"></div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Warm Editorial Footer -->
+  <footer class="relative z-10 bg-ivorySoft border-t border-blushDeep/90 mt-auto">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 py-10 flex flex-col sm:flex-row items-center justify-between gap-6">
+      <div class="text-center sm:text-left">
+        <span class="font-serif text-2xl font-semibold text-espresso">Nethmi<span class="italic text-rose">.</span></span>
+        <p class="text-xs text-espressoMuted mt-1">
+          Visual Designer &amp; Creative Storyteller • Kandy, Sri Lanka
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-center gap-6 text-xs sm:text-sm text-espressoMuted">
+        <button type="button" onclick="navigateTo('home')" class="hover:text-roseDark transition-colors">Home</button>
+        <button type="button" onclick="navigateTo('about')" class="hover:text-roseDark transition-colors">About &amp; Story</button>
+        <button type="button" onclick="navigateTo('gallery')" class="hover:text-roseDark transition-colors">Gallery / Work</button>
+        <button type="button" onclick="openContactModal()" class="text-roseDark font-medium hover:underline">Say Hello</button>
+      </div>
+
+      <p class="text-xs text-espressoMuted text-center sm:text-right">
+        © <span id="current-year">2026</span> Nethmi Senanayake. All rights reserved.
+      </p>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- PROJECT PREVIEW MODAL                                                 -->
+  <!-- ===================================================================== -->
+  <div
+    id="project-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-project-title"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-espresso/45 backdrop-blur-xs"
+    onclick="handleBackdropClick(event, 'project-modal')"
+  >
+    <div class="relative w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-[30px] bg-ivory border border-champagne/70 shadow-modal page-enter">
+      <!-- Close Button -->
+      <button
+        type="button"
+        onclick="closeProjectModal()"
+        aria-label="Close project preview"
+        class="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-ivory/90 text-espresso hover:bg-blush flex items-center justify-center shadow-sm transition-colors"
+      >
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+      <!-- Modal Image -->
+      <div class="aspect-[16/9] w-full overflow-hidden bg-blush">
+        <img
+          id="modal-project-img"
+          src=""
+          alt=""
+          onerror="this.onerror=null; this.src='https://placehold.co/900x520/F6E3E0/2B2324?text=Portfolio+Work';"
+          class="w-full h-full object-cover"
+        />
+      </div>
+
+      <!-- Modal Details -->
+      <div class="p-6 sm:p-8 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span id="modal-project-category" class="px-3.5 py-1 rounded-full text-xs font-medium bg-blush text-roseDark"></span>
+          <span id="modal-project-year" class="text-xs uppercase tracking-widest text-espressoMuted"></span>
+        </div>
+
+        <h2 id="modal-project-title" class="font-serif text-3xl sm:text-4xl text-espresso font-medium"></h2>
+
+        <p id="modal-project-story" class="text-sm sm:text-base text-espressoMuted leading-relaxed"></p>
+
+        <!-- Deliverables & Palette -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+          <div class="p-4 rounded-2xl bg-ivorySoft border border-blushDeep/70">
+            <h3 class="text-xs uppercase tracking-[0.16em] text-roseDark font-semibold mb-2">Deliverables</h3>
+            <ul id="modal-project-deliverables" class="space-y-1 text-sm text-espresso"></ul>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-ivorySoft border border-blushDeep/70">
+            <h3 class="text-xs uppercase tracking-[0.16em] text-roseDark font-semibold mb-2">Mood &amp; Palette</h3>
+            <div id="modal-project-swatches" class="flex items-center gap-2.5 mb-2"></div>
+            <p id="modal-project-note" class="text-xs text-espressoMuted italic"></p>
+          </div>
+        </div>
+
+        <div class="pt-3 flex flex-wrap items-center justify-between gap-3 border-t border-blushDeep/70">
+          <button
+            type="button"
+            onclick="closeProjectModal()"
+            class="px-5 py-2.5 rounded-full text-sm font-medium text-espressoMuted hover:text-espresso transition-colors"
+          >
+            Back to Gallery
+          </button>
+          <button
+            type="button"
+            onclick="closeProjectModal(); openContactModal(document.getElementById('modal-project-title').textContent);"
+            class="px-6 py-2.5 rounded-full text-sm font-medium bg-rose text-ivory hover:bg-roseDark shadow-sm transition-all"
+          >
+            Inquire About Similar Work
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- CONTACT / SAY HELLO MODAL                                             -->
+  <!-- ===================================================================== -->
+  <div
+    id="contact-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="contact-modal-title"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-espresso/45 backdrop-blur-xs"
+    onclick="handleBackdropClick(event, 'contact-modal')"
+  >
+    <div class="relative w-full max-w-lg rounded-[30px] bg-ivory border border-champagne/70 p-6 sm:p-8 shadow-modal page-enter">
+      <button
+        type="button"
+        onclick="closeContactModal()"
+        aria-label="Close contact dialog"
+        class="absolute top-5 right-5 w-9 h-9 rounded-full bg-blush/60 text-espresso hover:bg-blush flex items-center justify-center transition-colors"
+      >
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+      <p class="text-xs uppercase tracking-[0.2em] text-roseDark font-medium">Kandy Studio</p>
+      <h2 id="contact-modal-title" class="font-serif text-3xl text-espresso font-medium mt-1">
+        Say <span class="italic text-roseDark">hello</span> to Nethmi
+      </h2>
+      <p class="text-sm text-espressoMuted mt-2 leading-relaxed">
+        Share a few gentle details about your project, timeline, or idea. Direct notes go to <span class="text-espresso font-medium">hello@nethmisenanayake.lk</span>.
+      </p>
+
+      <form id="contact-form" onsubmit="handleContactSubmit(event)" class="mt-5 space-y-4">
+        <div>
+          <label for="sender-name" class="block text-xs font-medium uppercase tracking-wider text-espressoMuted mb-1.5">Your Name</label>
+          <input
+            id="sender-name"
+            type="text"
+            required
+            placeholder="e.g., Amaya Perera"
+            class="w-full px-4 py-2.5 rounded-2xl bg-ivorySoft border border-blushDeep focus:border-rose focus:outline-none text-sm text-espresso"
+          />
+        </div>
+
+        <div>
+          <label for="sender-email" class="block text-xs font-medium uppercase tracking-wider text-espressoMuted mb-1.5">Email Address</label>
+          <input
+            id="sender-email"
+            type="email"
+            required
+            placeholder="you@example.com"
+            class="w-full px-4 py-2.5 rounded-2xl bg-ivorySoft border border-blushDeep focus:border-rose focus:outline-none text-sm text-espresso"
+          />
+        </div>
+
+        <div>
+          <label for="sender-message" class="block text-xs font-medium uppercase tracking-wider text-espressoMuted mb-1.5">Your Story or Project Note</label>
+          <textarea
+            id="sender-message"
+            rows="4"
+            required
+            placeholder="Tell me what you are dreaming up..."
+            class="w-full px-4 py-2.5 rounded-2xl bg-ivorySoft border border-blushDeep focus:border-rose focus:outline-none text-sm text-espresso resize-none"
+          ></textarea>
+        </div>
+
+        <!-- Inline status feedback box (no alert() used) -->
+        <div id="contact-feedback" class="hidden rounded-2xl px-4 py-3 text-xs sm:text-sm bg-blush/80 text-espresso border border-rose/30"></div>
+
+        <div class="pt-1 flex items-center justify-end gap-3">
+          <button
+            type="button"
+            onclick="closeContactModal()"
+            class="px-4 py-2.5 rounded-full text-sm text-espressoMuted hover:text-espresso transition-colors"
+          >
+            Cancel
+          </button>
+          <button
+            type="submit"
+            class="px-6 py-2.5 rounded-full text-sm font-medium bg-rose text-ivory hover:bg-roseDark shadow-sm transition-all"
+          >
+            Send Warm Note
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT: ROUTING, SCROLL REVEAL, GALLERY FILTERS & MODALS           -->
+  <!-- ===================================================================== -->
+  <script>
+    /**
+     * Curated Portfolio Works for Nethmi Senanayake.
+     * Categories: 'Branding', 'Editorial', 'Moodboards'.
+     */
+    const PORTFOLIO_PROJECTS = [
+      {
+        id: 'hanthana-tea',
+        title: 'Hanthana Mist Tea',
+        category: 'Branding',
+        year: '2025',
+        summary: 'Artisanal highland tea tins, hand-drawn botanical crests, and tasting notes inspired by Kandy’s morning fog.',
+        story: 'Created for a family-run estate near the Hanthana range, this identity pairs delicate botanical linework with soft ivory and champagne foil accents. Each tea tin includes a poetic steeping card designed to feel like a quiet morning ritual.',
+        deliverables: ['Primary & Botanical Crest Marks', 'Collector Tea Tin Packaging', 'Steeping Ritual Cards'],
+        swatches: ['#FDFBF7', '#F6E3E0', '#C87D7B', '#2B2324'],
+        moodNote: 'Misty dawn light, warm brass, and tender leaf silhouettes.',
+        image: 'https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&w=900&q=80'
+      },
+      {
+        id: 'monsoon-letters',
+        title: 'Monsoon Letters Zine',
+        category: 'Editorial',
+        year: '2025',
+        summary: 'A slow-reading print journal pairing poetic essays, delicate serif pacing, and warm cream paper stocks.',
+        story: 'Designed as an antidote to rushed digital feeds, Monsoon Letters gathers short reflections on rain, memory, and creative stillness. Generous margins and expressive serif pull-quotes give every essay room to breathe.',
+        deliverables: ['64-Page Editorial Layout', 'Typography & Grid System', 'Print Production Supervision'],
+        swatches: ['#FDFBF7', '#EED9BC', '#A9615F', '#2B2324'],
+        moodNote: 'Soft rain on terracotta tiles and unbleached cotton pages.',
+        image: 'https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=900&q=80'
+      },
+      {
+        id: 'velvet-linen',
+        title: 'Velvet & Linen Study',
+        category: 'Moodboards',
+        year: '2025',
+        summary: 'Tactile color and material direction blending blush rose, raw linen, and champagne brass for a bridal atelier.',
+        story: 'Before designing a single invitation or web screen, this moodboard suite established a calm, romantic atmosphere for an intimate garden celebration studio—balancing soft blush fabrics with grounded espresso typography.',
+        deliverables: ['Visual Direction Moodboards', 'Color & Texture Swatch Deck', 'Art Direction Guidelines'],
+        swatches: ['#F6E3E0', '#D9B382', '#C87D7B', '#2B2324'],
+        moodNote: 'Sun-warmed garden roses, raw weave, and gentle gold.',
+        image: 'https://images.unsplash.com/photo-1507652313519-d4e9174996dd?auto=format&fit=crop&w=900&q=80'
+      },
+      {
+        id: 'kithul-hearth',
+        title: 'Kithul & Hearth Bakery',
+        category: 'Branding',
+        year: '2024',
+        summary: 'Warm identity, pastry boxes, and handwritten menu boards for a neighborhood bakehouse celebrating local sweetness.',
+        story: 'Kithul & Hearth blends classic European bakery charm with Sri Lankan kithul treacle and spiced cardamom notes. Rounded type, blush-tinted wrapping paper, and warm stamps bring personality to every pastry bag.',
+        deliverables: ['Brand Identity & Wordmark', 'Pastry Wrapping & Stickers', 'Menu & Counter Signage'],
+        swatches: ['#FDFBF7', '#EAD0CC', '#C87D7B', '#2B2324'],
+        moodNote: 'Warm cardamom, butter-soft cream, and inviting bakery charm.',
+        image: 'https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=900&q=80'
+      },
+      {
+        id: 'still-bloom-journal',
+        title: 'Still Bloom Lookbook',
+        category: 'Editorial',
+        year: '2024',
+        summary: 'Seasonal lookbook celebrating dried florals, sculptural ceramics, and unhurried home styling.',
+        story: 'An airy seasonal catalogue structured like a personal diary. Each spread pairs quiet still-life photography with short reflective captions and delicate hairline dividers.',
+        deliverables: ['Seasonal Lookbook Spreads', 'Caption & Essay Curation', 'Digital & Print Ready Files'],
+        swatches: ['#FDFBF7', '#F6E3E0', '#D9B382', '#68595A'],
+        moodNote: 'Quiet afternoon light, dried petals, and serene balance.',
+        image: 'https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=900&q=80'
+      },
+      {
+        id: 'serendib-atelier-mood',
+        title: 'Serene Atelier UI Board',
+        category: 'Moodboards',
+        year: '2024',
+        summary: 'Digital interface moodboard exploring soft cards, pill navigation, and editorial warmth for creative studios.',
+        story: 'A visual exploration translating tactile print hierarchy into calm web interfaces—using soft ivory surfaces, blush accents, and rounded corners that feel welcoming rather than clinical.',
+        deliverables: ['UI Moodboard & Style Tiles', 'Component Radius & Elevation Notes', 'Typography Scale Study'],
+        swatches: ['#FDFBF7', '#F6E3E0', '#C87D7B', '#2B2324'],
+        moodNote: 'Airy cream canvases, soft rose highlights, and calm rhythm.',
+        image: 'https://images.unsplash.com/photo-1517842645767-c639042777db?auto=format&fit=crop&w=900&q=80'
+      }
+    ];
+
+    let activeCategory = 'All';
+    let scrollObserver = null;
+
+    /**
+     * Switches smoothly between the 3 main pages: 'home', 'about', and 'gallery'.
+     * Updates active navigation states and re-triggers IntersectionObserver for visible elements.
+     */
+    function navigateTo(pageKey) {
+      const validPages = ['home', 'about', 'gallery'];
+      const targetKey = validPages.includes(pageKey) ? pageKey : 'home';
+
+      // Hide all pages and reveal the chosen page with entrance animation
+      validPages.forEach((key) => {
+        const section = document.getElementById(`page-${key}`);
+        if (!section) return;
+        if (key === targetKey) {
+          section.classList.remove('hidden');
+          section.classList.remove('page-enter');
+          // Force reflow so page-enter plays cleanly
+          void section.offsetWidth;
+          section.classList.add('page-enter');
+        } else {
+          section.classList.add('hidden');
+        }
+      });
+
+      // Update desktop nav active underline & color
+      document.querySelectorAll('[data-nav]').forEach((btn) => {
+        const isCurrent = btn.getAttribute('data-nav') === targetKey;
+        btn.classList.toggle('active', isCurrent);
+        btn.classList.toggle('text-espresso', isCurrent);
+        btn.classList.toggle('text-espressoMuted', !isCurrent);
+      });
+
+      // Update mobile nav active pill
+      document.querySelectorAll('[data-mobile-nav]').forEach((btn) => {
+        const isCurrent = btn.getAttribute('data-mobile-nav') === targetKey;
+        btn.classList.toggle('bg-blush/70', isCurrent);
+        btn.classList.toggle('text-espresso', isCurrent);
+        btn.classList.toggle('text-espressoMuted', !isCurrent);
+      });
+
+      // Scroll smoothly to top of viewport
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      // Observe newly revealed sections/cards
+      setTimeout(() => {
+        observeScrollReveals();
+      }, 80);
+    }
+
+    /**
+     * Toggles the mobile navigation drawer open/closed.
+     */
+    function toggleMobileMenu(forceState) {
+      const drawer = document.getElementById('mobile-nav-drawer');
+      const btn = document.getElementById('mobile-menu-btn');
+      const iconOpen = document.getElementById('menu-icon-open');
+      const iconClose = document.getElementById('menu-icon-close');
+      if (!drawer || !btn) return;
+
+      const isCurrentlyOpen = !drawer.classList.contains('hidden');
+      const nextOpen = typeof forceState === 'boolean' ? forceState : !isCurrentlyOpen;
+
+      drawer.classList.toggle('hidden', !nextOpen);
+      btn.setAttribute('aria-expanded', String(nextOpen));
+      iconOpen?.classList.toggle('hidden', nextOpen);
+      iconClose?.classList.toggle('hidden', !nextOpen);
+    }
+
+    /**
+     * Renders portfolio project cards for the active filter category.
+     */
+    function renderProjects(category = 'All') {
+      const grid = document.getElementById('projects-grid');
+      if (!grid) return;
+
+      const filtered = category === 'All'
+        ? PORTFOLIO_PROJECTS
+        : PORTFOLIO_PROJECTS.filter((item) => item.category === category);
+
+      grid.innerHTML = filtered.map((project, index) => `
+        <article
+          onclick="openProjectById('${project.id}')"
+          class="reveal-on-scroll gallery-card cursor-pointer group bg-ivory rounded-3xl overflow-hidden border border-blushDeep/85 shadow-soft hover:shadow-card transition-all duration-300 flex flex-col"
+          style="transition-delay: ${index * 65}ms;"
+        >
+          <div class="aspect-[4/3] overflow-hidden bg-blush relative">
+            <img
+              src="${project.image}"
+              alt="${escapeHtml(project.title)}"
+              onerror="this.onerror=null; this.src='https://placehold.co/800x600/F6E3E0/2B2324?text=${encodeURIComponent(project.title)}';"
+              class="gallery-card-img w-full h-full object-cover"
+            />
+            <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full text-[11px] font-medium bg-ivory/90 backdrop-blur-xs text-espresso border border-champagne/60">
+              ${escapeHtml(project.category)}
+            </span>
+          </div>
+
+          <div class="p-6 flex flex-col flex-grow justify-between space-y-4">
+            <div>
+              <div class="flex items-center justify-between text-xs text-espressoMuted mb-1">
+                <span>${escapeHtml(project.year)}</span>
+                <span class="text-roseDark font-medium group-hover:translate-x-0.5 transition-transform">Preview →</span>
+              </div>
+              <h3 class="font-serif text-2xl text-espresso group-hover:text-roseDark transition-colors">
+                ${escapeHtml(project.title)}
+              </h3>
+              <p class="text-sm text-espressoMuted mt-2 leading-relaxed">
+                ${escapeHtml(project.summary)}
+              </p>
+            </div>
+
+            <!-- Subtle color swatches preview -->
+            <div class="flex items-center gap-2 pt-2 border-t border-blush/70">
+              ${project.swatches.map((hex) => `
+                <span
+                  class="w-4 h-4 rounded-full border border-espresso/15 shadow-2xs"
+                  style="background-color: ${hex};"
+                  title="${hex}"
+                ></span>
+              `).join('')}
+            </div>
+          </div>
+        </article>
+      `).join('');
+
+      observeScrollReveals();
+    }
+
+    /**
+     * Filters gallery items by category and updates active pill styling.
+     */
+    function filterProjects(category) {
+      activeCategory = category;
+
+      document.querySelectorAll('.filter-btn').forEach((btn) => {
+        const isSelected = btn.getAttribute('data-filter') === category;
+        btn.classList.toggle('active', isSelected);
+        btn.classList.toggle('bg-rose', isSelected);
+        btn.classList.toggle('text-ivory', isSelected);
+        btn.classList.toggle('shadow-sm', isSelected);
+        btn.classList.toggle('bg-blush/70', !isSelected);
+        btn.classList.toggle('text-espresso', !isSelected);
+      });
+
+      renderProjects(category);
+    }
+
+    /**
+     * Opens the project preview modal for a given project ID.
+     */
+    function openProjectById(projectId) {
+      const project = PORTFOLIO_PROJECTS.find((p) => p.id === projectId);
+      if (!project) return;
+
+      const modal = document.getElementById('project-modal');
+      const img = document.getElementById('modal-project-img');
+      const cat = document.getElementById('modal-project-category');
+      const year = document.getElementById('modal-project-year');
+      const title = document.getElementById('modal-project-title');
+      const story = document.getElementById('modal-project-story');
+      const deliverables = document.getElementById('modal-project-deliverables');
+      const swatches = document.getElementById('modal-project-swatches');
+      const note = document.getElementById('modal-project-note');
+
+      if (img) {
+        img.src = project.image;
+        img.alt = project.title;
+      }
+      if (cat) cat.textContent = project.category;
+      if (year) year.textContent = project.year;
+      if (title) title.textContent = project.title;
+      if (story) story.textContent = project.story;
+      if (note) note.textContent = project.moodNote;
+
+      if (deliverables) {
+        deliverables.innerHTML = project.deliverables
+          .map((item) => `<li class="flex items-center gap-2"><span class="text-rose">•</span><span>${escapeHtml(item)}</span></li>`)
+          .join('');
+      }
+
+      if (swatches) {
+        swatches.innerHTML = project.swatches
+          .map((hex) => `<span class="w-6 h-6 rounded-full border border-espresso/15 shadow-2xs" style="background-color: ${hex};" title="${hex}"></span>`)
+          .join('');
+      }
+
+      if (modal) {
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        document.body.classList.add('overflow-hidden');
+      }
+    }
+
+    /**
+     * Closes the project preview modal.
+     */
+    function closeProjectModal() {
+      const modal = document.getElementById('project-modal');
+      if (!modal) return;
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.classList.remove('overflow-hidden');
+    }
+
+    /**
+     * Opens the Say Hello contact modal, optionally prefilling a project subject.
+     */
+    function openContactModal(prefillTopic = '') {
+      const modal = document.getElementById('contact-modal');
+      const textarea = document.getElementById('sender-message');
+      const feedback = document.getElementById('contact-feedback');
+
+      if (feedback) {
+        feedback.classList.add('hidden');
+        feedback.textContent = '';
+      }
+
+      if (prefillTopic && textarea && !textarea.value.trim()) {
+        textarea.value = `Hello Nethmi, I loved "${prefillTopic}" and would love to chat about a similar project.`;
+      }
+
+      if (modal) {
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        document.body.classList.add('overflow-hidden');
+      }
+    }
+
+    /**
+     * Closes the contact modal.
+     */
+    function closeContactModal() {
+      const modal = document.getElementById('contact-modal');
+      if (!modal) return;
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.classList.remove('overflow-hidden');
+    }
+
+    /**
+     * Closes modals when clicking on the dimmed backdrop.
+     */
+    function handleBackdropClick(event, modalId) {
+      if (event.target && event.target.id === modalId) {
+        if (modalId === 'project-modal') closeProjectModal();
+        if (modalId === 'contact-modal') closeContactModal();
+      }
+    }
+
+    /**
+     * Handles contact form submission with warm inline confirmation message.
+     */
+    function handleContactSubmit(event) {
+      event.preventDefault();
+      const nameInput = document.getElementById('sender-name');
+      const feedback = document.getElementById('contact-feedback');
+      const form = document.getElementById('contact-form');
+
+      const senderName = nameInput ? nameInput.value.trim() : 'friend';
+      if (feedback) {
+        feedback.classList.remove('hidden');
+        feedback.textContent = `Thank you, ${senderName}! Your note has been prepared for Nethmi in Kandy—she typically replies within one to two gentle days.`;
+      }
+
+      if (form) {
+        form.reset();
+      }
+    }
+
+    /**
+     * Sets up IntersectionObserver for smooth scroll-reveal entrance animations.
+     */
+    function observeScrollReveals() {
+      const elements = document.querySelectorAll('.reveal-on-scroll');
+      if (!elements.length) return;
+
+      if (!('IntersectionObserver' in window)) {
+        elements.forEach((el) => el.classList.add('is-visible'));
+        return;
+      }
+
+      if (scrollObserver) {
+        scrollObserver.disconnect();
+      }
+
+      scrollObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              scrollObserver.unobserve(entry.target);
+            }
+          });
+        },
+        {
+          threshold: 0.12,
+          rootMargin: '0px 0px -30px 0px'
+        }
+      );
+
+      elements.forEach((el) => {
+        if (!el.classList.contains('is-visible')) {
+          scrollObserver.observe(el);
+        }
+      });
+    }
+
+    /**
+     * Escapes HTML special characters to keep dynamic text safe.
+     */
+    function escapeHtml(value) {
+      return String(value)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    // Keyboard Escape key support for closing open modals
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') {
+        closeProjectModal();
+        closeContactModal();
+        toggleMobileMenu(false);
+      }
+    });
+
+    // Initialize portfolio on DOM ready
+    document.addEventListener('DOMContentLoaded', () => {
+      const yearEl = document.getElementById('current-year');
+      if (yearEl) {
+        yearEl.textContent = String(new Date().getFullYear());
+      }
+
+      renderProjects(activeCategory);
+      observeScrollReveals();
+    });
+  </script>
+</body>
+</html>

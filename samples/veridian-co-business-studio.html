@@ -1,0 +1,1702 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Veridian &amp; Co. — Classic Modern Multi-Page Business Studio</title>
+
+  <!-- Google Fonts: Playfair Display (Classic Editorial Serif) + Plus Jakarta Sans & Inter (Modern UI/Body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Classic-Modern & Multi-Spectrum Design Tokens -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ivory: '#FBF8F3',
+            ivoryWarm: '#F3ECE0',
+            navyDeep: '#0B132B',
+            navySlate: '#1C2541',
+            inkSoft: '#334155',
+            goldAccent: '#D99B26',
+            goldBright: '#F4C44E',
+            emeraldRich: '#059669',
+            tealDeep: '#0F766E',
+            violetRoyal: '#6D28D9',
+            indigoDeep: '#3730A3',
+            crimsonCoral: '#E11D48',
+            coralSoft: '#FB7185',
+            cyanElectric: '#0284C7',
+            cobaltBright: '#2563EB',
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', '"Inter"', 'system-ui', 'sans-serif'],
+          },
+          boxShadow: {
+            editorial: '0 24px 60px -15px rgba(11, 19, 43, 0.14)',
+            cardSoft: '0 14px 36px -12px rgba(15, 23, 42, 0.08)',
+            spectrum: '0 14px 32px -10px rgba(37, 99, 235, 0.25)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Base editorial typography and spacious rhythm */
+    body {
+      background-color: #FBF8F3;
+      color: #0B132B;
+      font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, .font-editorial {
+      font-family: 'Playfair Display', Georgia, serif;
+    }
+
+    /* Multi-color editorial accent bar across top edge */
+    .spectrum-top-strip {
+      background: linear-gradient(90deg, #0B132B 0%, #2563EB 20%, #059669 40%, #D99B26 60%, #6D28D9 80%, #E11D48 100%);
+    }
+
+    /* Smooth page view transition */
+    .page-view {
+      animation: pageFadeIn 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes pageFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Active switcher pill highlight */
+    .page-tab[aria-selected="true"] {
+      background-color: #0B132B;
+      color: #FBF8F3;
+      box-shadow: 0 8px 20px -6px rgba(11, 19, 43, 0.35);
+    }
+
+    /* Filter button active state */
+    .filter-pill.is-active {
+      background-color: #0B132B;
+      color: #FBF8F3;
+      border-color: #0B132B;
+      box-shadow: 0 8px 20px -6px rgba(11, 19, 43, 0.3);
+    }
+
+    /* Subtle hover lift */
+    .lift-card {
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease, border-color 0.3s ease;
+    }
+    .lift-card:hover {
+      transform: translateY(-4px);
+    }
+  </style>
+</head>
+<body class="bg-ivory text-navyDeep antialiased selection:bg-goldBright/30 selection:text-navyDeep">
+
+  <!-- Full-Spectrum Top Accent Line -->
+  <div aria-hidden="true" class="h-1.5 w-full spectrum-top-strip"></div>
+
+  <!-- Sticky Multi-Page Header & Quick Page Switcher -->
+  <header id="site-header" class="sticky top-0 z-40 bg-ivory/95 backdrop-blur-md border-b border-navyDeep/10 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+      <!-- Top Row: Brand Wordmark + Primary Action -->
+      <div class="flex items-center justify-between h-20">
+        <!-- Brand Identity -->
+        <button
+          type="button"
+          data-page-target="home"
+          class="flex items-center gap-3.5 text-left group focus:outline-none cursor-pointer"
+        >
+          <div class="w-11 h-11 rounded-2xl bg-navyDeep text-goldBright border border-goldAccent/60 flex items-center justify-center font-editorial text-2xl font-bold shadow-sm transition-transform duration-300 group-hover:scale-105">
+            V
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="font-editorial text-2xl sm:text-[28px] font-bold tracking-tight text-navyDeep leading-none">
+                Veridian &amp; Co.
+              </span>
+              <span class="hidden sm:inline-block w-2 h-2 rounded-full bg-emeraldRich"></span>
+              <span class="hidden sm:inline-block w-2 h-2 rounded-full bg-violetRoyal"></span>
+              <span class="hidden sm:inline-block w-2 h-2 rounded-full bg-crimsonCoral"></span>
+            </div>
+            <p class="text-[11px] uppercase tracking-[0.2em] text-inkSoft font-medium mt-1">
+              Classic Modern Studio &bull; Multi-Page Architecture
+            </p>
+          </div>
+        </button>
+
+        <!-- Desktop Page Switcher Pills -->
+        <nav aria-label="Primary Page Switcher" class="hidden lg:flex items-center gap-1.5 p-1.5 rounded-full bg-ivoryWarm border border-navyDeep/10">
+          <button
+            type="button"
+            role="tab"
+            aria-selected="true"
+            data-page-target="home"
+            class="page-tab px-4 py-2 rounded-full text-sm font-semibold text-navyDeep hover:bg-white/80 transition-all cursor-pointer"
+          >
+            01. Home
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected="false"
+            data-page-target="services"
+            class="page-tab px-4 py-2 rounded-full text-sm font-semibold text-navyDeep hover:bg-white/80 transition-all cursor-pointer"
+          >
+            02. Services
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected="false"
+            data-page-target="portfolio"
+            class="page-tab px-4 py-2 rounded-full text-sm font-semibold text-navyDeep hover:bg-white/80 transition-all cursor-pointer"
+          >
+            03. Portfolio
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected="false"
+            data-page-target="about"
+            class="page-tab px-4 py-2 rounded-full text-sm font-semibold text-navyDeep hover:bg-white/80 transition-all cursor-pointer"
+          >
+            04. About
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected="false"
+            data-page-target="contact"
+            class="page-tab px-4 py-2 rounded-full text-sm font-semibold text-navyDeep hover:bg-white/80 transition-all cursor-pointer"
+          >
+            05. Contact
+          </button>
+        </nav>
+
+        <!-- Right CTA & Mobile Hamburger -->
+        <div class="flex items-center gap-3">
+          <button
+            type="button"
+            data-page-target="contact"
+            class="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-navyDeep via-indigoDeep to-cobaltBright text-ivory text-sm font-semibold shadow-spectrum hover:opacity-95 transition-all cursor-pointer"
+          >
+            <span>Start a Project</span>
+            <span aria-hidden="true">&rarr;</span>
+          </button>
+
+          <button
+            id="mobile-drawer-btn"
+            type="button"
+            aria-label="Open page navigation menu"
+            aria-expanded="false"
+            class="lg:hidden p-3 rounded-xl bg-ivoryWarm border border-navyDeep/15 text-navyDeep hover:bg-white transition-colors"
+          >
+            <svg id="drawer-icon-open" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+            </svg>
+            <svg id="drawer-icon-close" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Tablet / Mobile Quick Page Bar (Always easy to tap on touch devices) -->
+      <div class="flex lg:hidden items-center gap-2 overflow-x-auto pb-3 pt-1 no-scrollbar">
+        <button type="button" data-page-target="home" aria-selected="true" class="page-tab shrink-0 px-3.5 py-2 rounded-full text-xs font-semibold bg-ivoryWarm text-navyDeep border border-navyDeep/10">
+          Home
+        </button>
+        <button type="button" data-page-target="services" aria-selected="false" class="page-tab shrink-0 px-3.5 py-2 rounded-full text-xs font-semibold bg-ivoryWarm text-navyDeep border border-navyDeep/10">
+          Services
+        </button>
+        <button type="button" data-page-target="portfolio" aria-selected="false" class="page-tab shrink-0 px-3.5 py-2 rounded-full text-xs font-semibold bg-ivoryWarm text-navyDeep border border-navyDeep/10">
+          Portfolio
+        </button>
+        <button type="button" data-page-target="about" aria-selected="false" class="page-tab shrink-0 px-3.5 py-2 rounded-full text-xs font-semibold bg-ivoryWarm text-navyDeep border border-navyDeep/10">
+          About
+        </button>
+        <button type="button" data-page-target="contact" aria-selected="false" class="page-tab shrink-0 px-3.5 py-2 rounded-full text-xs font-semibold bg-ivoryWarm text-navyDeep border border-navyDeep/10">
+          Contact
+        </button>
+      </div>
+    </div>
+
+    <!-- Expandable Mobile Drawer -->
+    <div id="mobile-drawer" class="hidden lg:hidden bg-ivory border-t border-navyDeep/10 px-4 py-5 space-y-2 shadow-xl">
+      <button type="button" data-page-target="home" class="drawer-page-btn w-full flex items-center justify-between px-4 py-3.5 rounded-2xl bg-ivoryWarm hover:bg-navyDeep hover:text-ivory text-left font-semibold text-sm transition-colors">
+        <span>01. Home Page — Overview &amp; Highlights</span>
+        <span>&rarr;</span>
+      </button>
+      <button type="button" data-page-target="services" class="drawer-page-btn w-full flex items-center justify-between px-4 py-3.5 rounded-2xl bg-ivoryWarm hover:bg-navyDeep hover:text-ivory text-left font-semibold text-sm transition-colors">
+        <span>02. Services &amp; Solutions — Catalog &amp; Pricing</span>
+        <span>&rarr;</span>
+      </button>
+      <button type="button" data-page-target="portfolio" class="drawer-page-btn w-full flex items-center justify-between px-4 py-3.5 rounded-2xl bg-ivoryWarm hover:bg-navyDeep hover:text-ivory text-left font-semibold text-sm transition-colors">
+        <span>03. Portfolio &amp; Case Studies — Projects &amp; Impact</span>
+        <span>&rarr;</span>
+      </button>
+      <button type="button" data-page-target="about" class="drawer-page-btn w-full flex items-center justify-between px-4 py-3.5 rounded-2xl bg-ivoryWarm hover:bg-navyDeep hover:text-ivory text-left font-semibold text-sm transition-colors">
+        <span>04. About &amp; Studio Story — Heritage &amp; Team</span>
+        <span>&rarr;</span>
+      </button>
+      <button type="button" data-page-target="contact" class="drawer-page-btn w-full flex items-center justify-between px-4 py-3.5 rounded-2xl bg-gradient-to-r from-navyDeep to-cobaltBright text-ivory text-left font-semibold text-sm transition-colors">
+        <span>05. Contact &amp; Inquiry — Brief, Hours &amp; FAQ</span>
+        <span>&rarr;</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Multi-Page Container -->
+  <main id="app-main" class="min-h-screen">
+
+    <!-- ===================================================================== -->
+    <!-- PAGE 1: HOME PAGE                                                     -->
+    <!-- ===================================================================== -->
+    <section id="page-home" data-page="home" class="page-view">
+
+      <!-- Spacious Full-Bleed Editorial Hero -->
+      <div class="relative bg-gradient-to-br from-navyDeep via-navySlate to-indigoDeep text-ivory py-20 sm:py-28 lg:py-32 overflow-hidden border-b-4 border-goldAccent">
+        <!-- Multi-color ambient orbs -->
+        <div aria-hidden="true" class="pointer-events-none absolute -top-28 -right-24 w-[28rem] h-[28rem] rounded-full bg-cobaltBright/25 blur-3xl"></div>
+        <div aria-hidden="true" class="pointer-events-none absolute bottom-0 left-1/4 w-[24rem] h-[24rem] rounded-full bg-emeraldRich/20 blur-3xl"></div>
+        <div aria-hidden="true" class="pointer-events-none absolute top-1/2 -left-20 w-72 h-72 rounded-full bg-crimsonCoral/20 blur-3xl"></div>
+
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
+
+            <!-- Hero Copy -->
+            <div class="lg:col-span-7 space-y-7">
+              <div class="flex flex-wrap items-center gap-2.5">
+                <span class="px-3.5 py-1.5 rounded-full bg-goldAccent/20 border border-goldBright/40 text-goldBright text-xs font-semibold uppercase tracking-[0.2em]">
+                  Classic Editorial &bull; Modern Scale
+                </span>
+                <span class="px-3.5 py-1.5 rounded-full bg-emeraldRich/20 border border-emerald-400/40 text-emerald-200 text-xs font-semibold">
+                  5 Dedicated Views
+                </span>
+                <span class="px-3.5 py-1.5 rounded-full bg-violetRoyal/30 border border-purple-300/30 text-purple-200 text-xs font-semibold">
+                  Full-Spectrum Palette
+                </span>
+              </div>
+
+              <h1 class="font-editorial text-4xl sm:text-6xl lg:text-[68px] font-bold leading-[1.05] tracking-tight text-ivory">
+                Timeless business elegance, engineered for <span class="italic font-medium text-goldBright">vibrant modern</span> growth.
+              </h1>
+
+              <p class="text-base sm:text-xl text-ivory/85 leading-relaxed max-w-2xl">
+                A spacious, multi-page business experience combining classic serif authority with a balanced spectrum of navy, gold, emerald, royal violet, crimson coral, and electric cyan accents. Switch between pages above to explore full solutions, case studies, studio heritage, and inquiries.
+              </p>
+
+              <!-- Primary & Secondary Page Navigation CTAs -->
+              <div class="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-4 pt-2">
+                <button
+                  type="button"
+                  data-page-target="services"
+                  class="px-8 py-4 rounded-full bg-goldBright text-navyDeep text-sm sm:text-base font-bold tracking-wide hover:bg-ivory transition-all shadow-lg cursor-pointer"
+                >
+                  Explore Services &amp; Packages &rarr;
+                </button>
+                <button
+                  type="button"
+                  data-page-target="portfolio"
+                  class="px-8 py-4 rounded-full bg-white/10 hover:bg-white/20 text-ivory border border-white/25 text-sm sm:text-base font-semibold tracking-wide transition-all cursor-pointer"
+                >
+                  View Case Studies
+                </button>
+                <button
+                  type="button"
+                  data-page-target="contact"
+                  class="px-6 py-4 rounded-full bg-emeraldRich/90 hover:bg-emeraldRich text-white text-sm font-semibold tracking-wide transition-all cursor-pointer"
+                >
+                  Book Consultation
+                </button>
+              </div>
+            </div>
+
+            <!-- Hero Visual Showcase Card -->
+            <div class="lg:col-span-5">
+              <div class="rounded-3xl bg-ivory text-navyDeep p-6 sm:p-8 shadow-editorial border-2 border-goldBright/70">
+                <div class="flex items-center justify-between pb-4 mb-5 border-b border-navyDeep/10">
+                  <div>
+                    <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-violetRoyal">Studio Flagship</p>
+                    <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-navyDeep mt-0.5">Multi-Page Architecture</h2>
+                  </div>
+                  <span class="px-3 py-1 rounded-full text-xs font-bold bg-crimsonCoral/10 text-crimsonCoral border border-crimsonCoral/25">
+                    Live Preview
+                  </span>
+                </div>
+
+                <div class="relative rounded-2xl overflow-hidden mb-6 border border-navyDeep/10">
+                  <img
+                    src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1200&q=80"
+                    alt="Spacious classic-modern executive interior and studio space"
+                    onerror="this.onerror=null;this.src='https://placehold.co/1200x700/0B132B/F4C44E?text=Veridian+%26+Co.+Executive+Studio';"
+                    class="w-full h-52 sm:h-60 object-cover"
+                  />
+                  <div class="absolute inset-0 bg-gradient-to-t from-navyDeep/85 via-navyDeep/25 to-transparent"></div>
+                  <div class="absolute bottom-4 left-4 right-4 flex items-end justify-between text-ivory">
+                    <div>
+                      <p class="text-[11px] uppercase tracking-widest text-goldBright font-semibold">Signature Standard</p>
+                      <p class="font-editorial text-xl font-bold">Editorial Clarity &amp; Speed</p>
+                    </div>
+                    <span class="px-3 py-1 rounded-full bg-cyanElectric text-white text-xs font-bold">
+                      99/100 UX
+                    </span>
+                  </div>
+                </div>
+
+                <!-- Color Spectrum Swatch Bar -->
+                <div class="space-y-2.5">
+                  <div class="flex items-center justify-between text-xs font-semibold text-inkSoft">
+                    <span>Balanced Full-Spectrum Palette</span>
+                    <span>6 Signature Accents</span>
+                  </div>
+                  <div class="grid grid-cols-6 gap-2 h-8">
+                    <div class="rounded-lg bg-navyDeep" title="Deep Navy"></div>
+                    <div class="rounded-lg bg-goldAccent" title="Warm Gold"></div>
+                    <div class="rounded-lg bg-emeraldRich" title="Emerald Green"></div>
+                    <div class="rounded-lg bg-violetRoyal" title="Royal Violet"></div>
+                    <div class="rounded-lg bg-crimsonCoral" title="Crimson Coral"></div>
+                    <div class="rounded-lg bg-cyanElectric" title="Electric Cyan"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- Spacious Multi-Color Capability Highlights -->
+      <div class="py-20 sm:py-28 max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
+          <div class="max-w-2xl space-y-3">
+            <span class="inline-block px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-[0.2em] bg-cyanElectric/10 text-cyanElectric">
+              Core Capabilities
+            </span>
+            <h2 class="font-editorial text-3xl sm:text-5xl font-bold text-navyDeep leading-tight">
+              Every discipline color-coded for instant clarity.
+            </h2>
+          </div>
+          <button
+            type="button"
+            data-page-target="services"
+            class="self-start md:self-auto px-6 py-3 rounded-full border-2 border-navyDeep text-navyDeep text-sm font-bold hover:bg-navyDeep hover:text-ivory transition-colors cursor-pointer"
+          >
+            All Services &amp; Tiers &rarr;
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+          <!-- Card 1: Emerald -->
+          <div class="lift-card rounded-3xl bg-white p-7 sm:p-8 border-t-4 border-emeraldRich shadow-cardSoft">
+            <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-emeraldRich/10 text-emeraldRich mb-4">
+              Brand &amp; Identity
+            </span>
+            <h3 class="font-editorial text-2xl sm:text-3xl font-bold text-navyDeep mb-3">
+              Heritage Logos &amp; Visual Systems
+            </h3>
+            <p class="text-sm sm:text-base text-inkSoft leading-relaxed mb-6">
+              Crafted crests, typographic hierarchies, and multi-tone color systems that make your business unmistakable across print and digital.
+            </p>
+            <button type="button" data-page-target="services" class="text-sm font-bold text-emeraldRich hover:underline cursor-pointer">
+              Explore Brand Packages &rarr;
+            </button>
+          </div>
+
+          <!-- Card 2: Royal Violet -->
+          <div class="lift-card rounded-3xl bg-white p-7 sm:p-8 border-t-4 border-violetRoyal shadow-cardSoft">
+            <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-violetRoyal/10 text-violetRoyal mb-4">
+              Digital Platforms
+            </span>
+            <h3 class="font-editorial text-2xl sm:text-3xl font-bold text-navyDeep mb-3">
+              Spacious Multi-Page Websites
+            </h3>
+            <p class="text-sm sm:text-base text-inkSoft leading-relaxed mb-6">
+              Dedicated service pages, interactive portfolios, and high-converting inquiry flows designed with generous whitespace and fluid responsiveness.
+            </p>
+            <button type="button" data-page-target="portfolio" class="text-sm font-bold text-violetRoyal hover:underline cursor-pointer">
+              See Live Case Studies &rarr;
+            </button>
+          </div>
+
+          <!-- Card 3: Crimson Coral -->
+          <div class="lift-card rounded-3xl bg-white p-7 sm:p-8 border-t-4 border-crimsonCoral shadow-cardSoft">
+            <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-crimsonCoral/10 text-crimsonCoral mb-4">
+              Commercial Growth
+            </span>
+            <h3 class="font-editorial text-2xl sm:text-3xl font-bold text-navyDeep mb-3">
+              Campaigns, Funnels &amp; Launches
+            </h3>
+            <p class="text-sm sm:text-base text-inkSoft leading-relaxed mb-6">
+              High-impact product launches, pitch decks, and conversion storytelling tailored for local Sri Lankan and global markets.
+            </p>
+            <button type="button" data-page-target="contact" class="text-sm font-bold text-crimsonCoral hover:underline cursor-pointer">
+              Request Launch Plan &rarr;
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Client Metrics & 4-Step Process Band -->
+      <div class="bg-ivoryWarm border-y border-navyDeep/10 py-20 sm:py-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 space-y-16">
+
+          <!-- Client Metrics Row -->
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-6">
+            <div class="rounded-3xl bg-white p-6 sm:p-8 border border-navyDeep/10 shadow-sm">
+              <p class="font-editorial text-4xl sm:text-5xl font-bold text-navyDeep">180+</p>
+              <p class="text-xs sm:text-sm font-semibold text-cobaltBright mt-2">Business Launches</p>
+              <p class="text-xs text-inkSoft mt-1">Across retail, hospitality, tech &amp; advisory</p>
+            </div>
+            <div class="rounded-3xl bg-white p-6 sm:p-8 border border-navyDeep/10 shadow-sm">
+              <p class="font-editorial text-4xl sm:text-5xl font-bold text-emeraldRich">3.4x</p>
+              <p class="text-xs sm:text-sm font-semibold text-emeraldRich mt-2">Average Inquiry Lift</p>
+              <p class="text-xs text-inkSoft mt-1">Within 90 days of full redesign</p>
+            </div>
+            <div class="rounded-3xl bg-white p-6 sm:p-8 border border-navyDeep/10 shadow-sm">
+              <p class="font-editorial text-4xl sm:text-5xl font-bold text-violetRoyal">97%</p>
+              <p class="text-xs sm:text-sm font-semibold text-violetRoyal mt-2">Client Satisfaction</p>
+              <p class="text-xs text-inkSoft mt-1">Long-term partnerships &amp; referrals</p>
+            </div>
+            <div class="rounded-3xl bg-white p-6 sm:p-8 border border-navyDeep/10 shadow-sm">
+              <p class="font-editorial text-4xl sm:text-5xl font-bold text-crimsonCoral">5 Pages</p>
+              <p class="text-xs sm:text-sm font-semibold text-crimsonCoral mt-2">Modular Architecture</p>
+              <p class="text-xs text-inkSoft mt-1">Home, Services, Portfolio, About &amp; Contact</p>
+            </div>
+          </div>
+
+          <!-- Process Steps -->
+          <div class="space-y-8">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-[0.2em] text-goldAccent">How We Deliver</span>
+                <h2 class="font-editorial text-3xl sm:text-4xl font-bold text-navyDeep mt-1">Four structured phases from idea to live site.</h2>
+              </div>
+              <button type="button" data-page-target="about" class="text-sm font-bold text-navyDeep hover:text-cobaltBright cursor-pointer">
+                Read About Our Studio &rarr;
+              </button>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+              <div class="rounded-2xl bg-navyDeep text-ivory p-6 border-b-4 border-goldBright">
+                <span class="text-xs font-bold uppercase tracking-widest text-goldBright">Step 01</span>
+                <h3 class="font-editorial text-2xl font-bold mt-2 mb-2">Discovery &amp; Blueprint</h3>
+                <p class="text-sm text-ivory/80 leading-relaxed">We map your goals, audience, and page structure with clear milestones.</p>
+              </div>
+              <div class="rounded-2xl bg-navyDeep text-ivory p-6 border-b-4 border-cyanElectric">
+                <span class="text-xs font-bold uppercase tracking-widest text-sky-300">Step 02</span>
+                <h3 class="font-editorial text-2xl font-bold mt-2 mb-2">Editorial &amp; Color Craft</h3>
+                <p class="text-sm text-ivory/80 leading-relaxed">We pair classic typography with balanced multi-color visual accents.</p>
+              </div>
+              <div class="rounded-2xl bg-navyDeep text-ivory p-6 border-b-4 border-emeraldRich">
+                <span class="text-xs font-bold uppercase tracking-widest text-emerald-300">Step 03</span>
+                <h3 class="font-editorial text-2xl font-bold mt-2 mb-2">Interactive Build</h3>
+                <p class="text-sm text-ivory/80 leading-relaxed">We engineer responsive layouts, filters, and smooth multi-page views.</p>
+              </div>
+              <div class="rounded-2xl bg-navyDeep text-ivory p-6 border-b-4 border-crimsonCoral">
+                <span class="text-xs font-bold uppercase tracking-widest text-rose-300">Step 04</span>
+                <h3 class="font-editorial text-2xl font-bold mt-2 mb-2">Launch &amp; Growth</h3>
+                <p class="text-sm text-ivory/80 leading-relaxed">We polish performance, test every screen size, and support your launch.</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Featured Showcase Banner -->
+      <div class="py-20 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+        <div class="rounded-3xl bg-gradient-to-r from-indigoDeep via-navyDeep to-tealDeep text-ivory p-8 sm:p-12 lg:p-14 shadow-editorial flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
+          <div class="space-y-3 max-w-2xl">
+            <span class="inline-block px-3.5 py-1 rounded-full bg-white/15 text-goldBright text-xs font-bold uppercase tracking-[0.2em]">
+              Ready to Explore Deeper?
+            </span>
+            <h2 class="font-editorial text-3xl sm:text-5xl font-bold leading-tight">
+              Jump directly to any dedicated studio page.
+            </h2>
+            <p class="text-sm sm:text-base text-ivory/80">
+              Compare service tiers, filter real portfolio case studies, meet our story, or submit your project brief.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-3">
+            <button type="button" data-page-target="services" class="px-6 py-3.5 rounded-full bg-goldBright text-navyDeep font-bold text-sm hover:bg-white transition-colors cursor-pointer">
+              Services Page
+            </button>
+            <button type="button" data-page-target="portfolio" class="px-6 py-3.5 rounded-full bg-emeraldRich text-white font-bold text-sm hover:opacity-95 transition-opacity cursor-pointer">
+              Portfolio Page
+            </button>
+            <button type="button" data-page-target="contact" class="px-6 py-3.5 rounded-full bg-crimsonCoral text-white font-bold text-sm hover:opacity-95 transition-opacity cursor-pointer">
+              Contact Page
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- PAGE 2: SERVICES & SOLUTIONS PAGE                                     -->
+    <!-- ===================================================================== -->
+    <section id="page-services" data-page="services" class="page-view hidden">
+
+      <!-- Page Header Banner -->
+      <div class="bg-gradient-to-r from-navyDeep via-indigoDeep to-violetRoyal text-ivory py-16 sm:py-24 border-b-4 border-emeraldRich">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+          <span class="inline-block px-3.5 py-1 rounded-full bg-white/15 text-goldBright text-xs font-bold uppercase tracking-[0.2em] mb-4">
+            Page 02 &bull; Services &amp; Solutions
+          </span>
+          <h1 class="font-editorial text-4xl sm:text-6xl font-bold max-w-4xl leading-tight">
+            Comprehensive business solutions across <span class="italic text-goldBright">every stage</span> of growth.
+          </h1>
+          <p class="text-base sm:text-lg text-ivory/80 max-w-2xl mt-4 leading-relaxed">
+            Filter our service catalog by category below, inspect deliverables, and compare transparent investment tiers.
+          </p>
+        </div>
+      </div>
+
+      <!-- Interactive Multi-Category Filter & Catalog -->
+      <div class="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 space-y-16">
+
+        <!-- Category Filter Tabs -->
+        <div class="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-navyDeep/10">
+          <div id="service-filter-bar" class="flex flex-wrap gap-2.5" role="tablist" aria-label="Filter Services by Category">
+            <button type="button" data-service-filter="all" class="filter-pill is-active px-4 py-2.5 rounded-full text-xs sm:text-sm font-bold border border-navyDeep/15 bg-white text-navyDeep transition-all cursor-pointer">
+              All Solutions (6)
+            </button>
+            <button type="button" data-service-filter="branding" class="filter-pill px-4 py-2.5 rounded-full text-xs sm:text-sm font-bold border border-emeraldRich/30 bg-emeraldRich/10 text-emeraldRich transition-all cursor-pointer">
+              Branding &amp; Identity
+            </button>
+            <button type="button" data-service-filter="web" class="filter-pill px-4 py-2.5 rounded-full text-xs sm:text-sm font-bold border border-cobaltBright/30 bg-cobaltBright/10 text-cobaltBright transition-all cursor-pointer">
+              Web &amp; Digital
+            </button>
+            <button type="button" data-service-filter="growth" class="filter-pill px-4 py-2.5 rounded-full text-xs sm:text-sm font-bold border border-violetRoyal/30 bg-violetRoyal/10 text-violetRoyal transition-all cursor-pointer">
+              Growth &amp; Strategy
+            </button>
+            <button type="button" data-service-filter="commerce" class="filter-pill px-4 py-2.5 rounded-full text-xs sm:text-sm font-bold border border-crimsonCoral/30 bg-crimsonCoral/10 text-crimsonCoral transition-all cursor-pointer">
+              Commerce &amp; Booking
+            </button>
+          </div>
+          <p id="service-count-label" class="text-xs sm:text-sm font-semibold text-inkSoft">
+            Showing all 6 specialized business solutions
+          </p>
+        </div>
+
+        <!-- Service Cards Grid -->
+        <div id="services-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+          <!-- Service 1: Branding -->
+          <article data-service-cat="branding" class="service-card lift-card rounded-3xl bg-white p-8 border border-navyDeep/10 shadow-cardSoft flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <span class="px-3 py-1 rounded-full text-xs font-bold bg-emeraldRich/15 text-emeraldRich">Branding &amp; Identity</span>
+                <span class="font-editorial text-xl font-bold text-navyDeep">From $1,400</span>
+              </div>
+              <h2 class="font-editorial text-3xl font-bold text-navyDeep mb-3">Classic-Modern Brand System</h2>
+              <p class="text-sm text-inkSoft leading-relaxed mb-5">
+                A complete visual foundation with primary marks, monograms, balanced color tokens, and editorial typography guidelines.
+              </p>
+              <ul class="space-y-2 text-sm text-navyDeep/85 border-t border-navyDeep/10 pt-4 mb-6">
+                <li>&bull; 3 Original Identity Concepts &amp; Refinements</li>
+                <li>&bull; Serif + Sans Typographic Pairing</li>
+                <li>&bull; Print &amp; Digital Brand Guidelines Book</li>
+              </ul>
+            </div>
+            <button type="button" data-page-target="contact" class="w-full py-3 rounded-xl bg-emeraldRich text-white text-sm font-bold hover:opacity-95 transition-opacity cursor-pointer">
+              Inquire About Branding
+            </button>
+          </article>
+
+          <!-- Service 2: Web -->
+          <article data-service-cat="web" class="service-card lift-card rounded-3xl bg-white p-8 border border-navyDeep/10 shadow-cardSoft flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <span class="px-3 py-1 rounded-full text-xs font-bold bg-cobaltBright/15 text-cobaltBright">Web &amp; Digital</span>
+                <span class="font-editorial text-xl font-bold text-navyDeep">From $2,200</span>
+              </div>
+              <h2 class="font-editorial text-3xl font-bold text-navyDeep mb-3">Multi-Page Flagship Website</h2>
+              <p class="text-sm text-inkSoft leading-relaxed mb-5">
+                Spacious, responsive multi-view websites with dedicated service pages, case study filters, and interactive inquiry forms.
+              </p>
+              <ul class="space-y-2 text-sm text-navyDeep/85 border-t border-navyDeep/10 pt-4 mb-6">
+                <li>&bull; Up to 6 Custom Structured Views</li>
+                <li>&bull; Mobile, Tablet &amp; Desktop Optimization</li>
+                <li>&bull; Interactive Forms &amp; Smooth Transitions</li>
+              </ul>
+            </div>
+            <button type="button" data-page-target="contact" class="w-full py-3 rounded-xl bg-cobaltBright text-white text-sm font-bold hover:opacity-95 transition-opacity cursor-pointer">
+              Start Website Build
+            </button>
+          </article>
+
+          <!-- Service 3: Growth -->
+          <article data-service-cat="growth" class="service-card lift-card rounded-3xl bg-white p-8 border border-navyDeep/10 shadow-cardSoft flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <span class="px-3 py-1 rounded-full text-xs font-bold bg-violetRoyal/15 text-violetRoyal">Growth &amp; Strategy</span>
+                <span class="font-editorial text-xl font-bold text-navyDeep">From $1,150</span>
+              </div>
+              <h2 class="font-editorial text-3xl font-bold text-navyDeep mb-3">Positioning &amp; Copy Architecture</h2>
+              <p class="text-sm text-inkSoft leading-relaxed mb-5">
+                Sharp value propositions, service matrices, and persuasion copywriting that articulate why clients choose your business.
+              </p>
+              <ul class="space-y-2 text-sm text-navyDeep/85 border-t border-navyDeep/10 pt-4 mb-6">
+                <li>&bull; Competitor &amp; Audience Positioning Map</li>
+                <li>&bull; Full Website &amp; Pitch Narrative Copy</li>
+                <li>&bull; Conversion &amp; Call-to-Action Audit</li>
+              </ul>
+            </div>
+            <button type="button" data-page-target="contact" class="w-full py-3 rounded-xl bg-violetRoyal text-white text-sm font-bold hover:opacity-95 transition-opacity cursor-pointer">
+              Book Strategy Session
+            </button>
+          </article>
+
+          <!-- Service 4: Commerce -->
+          <article data-service-cat="commerce" class="service-card lift-card rounded-3xl bg-white p-8 border border-navyDeep/10 shadow-cardSoft flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <span class="px-3 py-1 rounded-full text-xs font-bold bg-crimsonCoral/15 text-crimsonCoral">Commerce &amp; Booking</span>
+                <span class="font-editorial text-xl font-bold text-navyDeep">From $2,800</span>
+              </div>
+              <h2 class="font-editorial text-3xl font-bold text-navyDeep mb-3">Boutique Showcase &amp; Inquiries</h2>
+              <p class="text-sm text-inkSoft leading-relaxed mb-5">
+                Editorial product catalogs, service booking workflows, and rich gallery presentations built for high-trust businesses.
+              </p>
+              <ul class="space-y-2 text-sm text-navyDeep/85 border-t border-navyDeep/10 pt-4 mb-6">
+                <li>&bull; Filterable Catalog &amp; Detail Views</li>
+                <li>&bull; Consultation &amp; Appointment Flows</li>
+                <li>&bull; Fast Asset &amp; Layout Performance</li>
+              </ul>
+            </div>
+            <button type="button" data-page-target="contact" class="w-full py-3 rounded-xl bg-crimsonCoral text-white text-sm font-bold hover:opacity-95 transition-opacity cursor-pointer">
+              Plan Commerce Experience
+            </button>
+          </article>
+
+          <!-- Service 5: Web + Cyan -->
+          <article data-service-cat="web" class="service-card lift-card rounded-3xl bg-white p-8 border border-navyDeep/10 shadow-cardSoft flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <span class="px-3 py-1 rounded-full text-xs font-bold bg-cyanElectric/15 text-cyanElectric">Web &amp; Digital</span>
+                <span class="font-editorial text-xl font-bold text-navyDeep">From $1,600</span>
+              </div>
+              <h2 class="font-editorial text-3xl font-bold text-navyDeep mb-3">Editorial Redesign &amp; Refresh</h2>
+              <p class="text-sm text-inkSoft leading-relaxed mb-5">
+                Transform dated or cramped business sites into airy, modern classic experiences with crisp hierarchy and vibrant accents.
+              </p>
+              <ul class="space-y-2 text-sm text-navyDeep/85 border-t border-navyDeep/10 pt-4 mb-6">
+                <li>&bull; Spacing, Typography &amp; Color Overhaul</li>
+                <li>&bull; Mobile Navigation &amp; Readability Upgrade</li>
+                <li>&bull; Seamless Content Migration Plan</li>
+              </ul>
+            </div>
+            <button type="button" data-page-target="contact" class="w-full py-3 rounded-xl bg-cyanElectric text-white text-sm font-bold hover:opacity-95 transition-opacity cursor-pointer">
+              Request Site Audit
+            </button>
+          </article>
+
+          <!-- Service 6: Branding + Gold -->
+          <article data-service-cat="branding" class="service-card lift-card rounded-3xl bg-white p-8 border border-navyDeep/10 shadow-cardSoft flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <span class="px-3 py-1 rounded-full text-xs font-bold bg-goldAccent/20 text-amber-800">Branding &amp; Identity</span>
+                <span class="font-editorial text-xl font-bold text-navyDeep">From $1,850</span>
+              </div>
+              <h2 class="font-editorial text-3xl font-bold text-navyDeep mb-3">Executive Decks &amp; Collateral</h2>
+              <p class="text-sm text-inkSoft leading-relaxed mb-5">
+                Cohesive investor decks, client proposals, brochures, and social templates styled in your signature classic-modern palette.
+              </p>
+              <ul class="space-y-2 text-sm text-navyDeep/85 border-t border-navyDeep/10 pt-4 mb-6">
+                <li>&bull; 20-Slide Master Pitch &amp; Proposal Kit</li>
+                <li>&bull; Business Cards &amp; Letterhead Layouts</li>
+                <li>&bull; Editable Social &amp; Campaign Templates</li>
+              </ul>
+            </div>
+            <button type="button" data-page-target="contact" class="w-full py-3 rounded-xl bg-navyDeep text-goldBright text-sm font-bold hover:bg-navySlate transition-colors cursor-pointer">
+              Order Collateral Kit
+            </button>
+          </article>
+
+        </div>
+
+        <!-- Package Comparison Table -->
+        <div class="space-y-6 pt-6">
+          <div class="max-w-2xl">
+            <span class="text-xs font-bold uppercase tracking-[0.2em] text-goldAccent">Tier Comparison</span>
+            <h2 class="font-editorial text-3xl sm:text-4xl font-bold text-navyDeep mt-1">
+              Compare studio engagement packages side by side.
+            </h2>
+          </div>
+
+          <div class="overflow-x-auto rounded-3xl border border-navyDeep/15 bg-white shadow-cardSoft">
+            <table class="w-full text-left border-collapse min-w-[640px]">
+              <thead>
+                <tr class="bg-navyDeep text-ivory text-sm">
+                  <th class="py-4 px-6 font-semibold">Feature / Deliverable</th>
+                  <th class="py-4 px-6 font-semibold">Foundation</th>
+                  <th class="py-4 px-6 font-semibold text-goldBright">Signature (Popular)</th>
+                  <th class="py-4 px-6 font-semibold">Enterprise Suite</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-navyDeep/10 text-sm">
+                <tr>
+                  <td class="py-4 px-6 font-semibold text-navyDeep">Multi-Page Views</td>
+                  <td class="py-4 px-6 text-inkSoft">3 Dedicated Views</td>
+                  <td class="py-4 px-6 font-semibold text-cobaltBright">5 Full Views (All Included)</td>
+                  <td class="py-4 px-6 text-inkSoft">Unlimited Custom Views</td>
+                </tr>
+                <tr class="bg-ivory/60">
+                  <td class="py-4 px-6 font-semibold text-navyDeep">Editorial Typography &amp; Palette</td>
+                  <td class="py-4 px-6 text-emeraldRich font-semibold">&#10003; Included</td>
+                  <td class="py-4 px-6 text-emeraldRich font-semibold">&#10003; Full Spectrum System</td>
+                  <td class="py-4 px-6 text-emeraldRich font-semibold">&#10003; Bespoke Multi-Brand</td>
+                </tr>
+                <tr>
+                  <td class="py-4 px-6 font-semibold text-navyDeep">Interactive Filters &amp; Case Studies</td>
+                  <td class="py-4 px-6 text-inkSoft">Basic Grid</td>
+                  <td class="py-4 px-6 text-emeraldRich font-semibold">&#10003; Interactive Drawer &amp; Tabs</td>
+                  <td class="py-4 px-6 text-emeraldRich font-semibold">&#10003; Custom Workflows</td>
+                </tr>
+                <tr class="bg-ivory/60">
+                  <td class="py-4 px-6 font-semibold text-navyDeep">Launch Support &amp; Handoff</td>
+                  <td class="py-4 px-6 text-inkSoft">14 Days</td>
+                  <td class="py-4 px-6 text-emeraldRich font-semibold">30 Days Priority</td>
+                  <td class="py-4 px-6 text-emeraldRich font-semibold">90 Days Dedicated Partner</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- PAGE 3: PORTFOLIO & CASE STUDIES PAGE                                 -->
+    <!-- ===================================================================== -->
+    <section id="page-portfolio" data-page="portfolio" class="page-view hidden">
+
+      <!-- Page Header -->
+      <div class="bg-gradient-to-r from-navyDeep via-tealDeep to-emeraldRich text-ivory py-16 sm:py-24 border-b-4 border-goldBright">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+          <span class="inline-block px-3.5 py-1 rounded-full bg-white/15 text-goldBright text-xs font-bold uppercase tracking-[0.2em] mb-4">
+            Page 03 &bull; Portfolio &amp; Case Studies
+          </span>
+          <h1 class="font-editorial text-4xl sm:text-6xl font-bold max-w-4xl leading-tight">
+            Selected work with <span class="italic text-goldBright">measurable impact</span> and classic polish.
+          </h1>
+          <p class="text-base sm:text-lg text-ivory/85 max-w-2xl mt-4 leading-relaxed">
+            Filter projects by sector and click any case study card to inspect full before/after metrics, challenge notes, and client stories.
+          </p>
+        </div>
+      </div>
+
+      <div class="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 space-y-12">
+
+        <!-- Portfolio Filter Pills -->
+        <div id="portfolio-filter-bar" class="flex flex-wrap gap-2.5 pb-6 border-b border-navyDeep/10">
+          <button type="button" data-portfolio-filter="all" class="filter-pill is-active px-4 py-2.5 rounded-full text-xs sm:text-sm font-bold border border-navyDeep/15 bg-white text-navyDeep cursor-pointer">
+            All Case Studies (4)
+          </button>
+          <button type="button" data-portfolio-filter="hospitality" class="filter-pill px-4 py-2.5 rounded-full text-xs sm:text-sm font-bold border border-goldAccent/40 bg-goldAccent/15 text-amber-900 cursor-pointer">
+            Hospitality &amp; Lifestyle
+          </button>
+          <button type="button" data-portfolio-filter="advisory" class="filter-pill px-4 py-2.5 rounded-full text-xs sm:text-sm font-bold border border-cobaltBright/30 bg-cobaltBright/10 text-cobaltBright cursor-pointer">
+            Advisory &amp; Finance
+          </button>
+          <button type="button" data-portfolio-filter="retail" class="filter-pill px-4 py-2.5 rounded-full text-xs sm:text-sm font-bold border border-crimsonCoral/30 bg-crimsonCoral/10 text-crimsonCoral cursor-pointer">
+            Retail &amp; Craft
+          </button>
+        </div>
+
+        <!-- Case Studies Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+
+          <!-- Case Study 1 -->
+          <article data-portfolio-cat="hospitality" class="portfolio-card lift-card rounded-3xl bg-white overflow-hidden border border-navyDeep/10 shadow-cardSoft flex flex-col justify-between">
+            <div>
+              <img
+                src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1000&q=80"
+                alt="Kandy Sanctuary Resort and Spa classical modern architecture"
+                onerror="this.onerror=null;this.src='https://placehold.co/1000x550/0F766E/FBF8F3?text=Kandy+Sanctuary+Retreat';"
+                class="w-full h-56 object-cover"
+              />
+              <div class="p-7 sm:p-8">
+                <div class="flex items-center justify-between gap-2 mb-3">
+                  <span class="px-3 py-1 rounded-full text-xs font-bold bg-emeraldRich/15 text-emeraldRich">Hospitality &amp; Lifestyle</span>
+                  <span class="text-xs font-bold text-goldAccent">+145% Direct Bookings</span>
+                </div>
+                <h2 class="font-editorial text-3xl font-bold text-navyDeep mb-2">Kandy Sanctuary Retreat</h2>
+                <p class="text-sm text-inkSoft leading-relaxed mb-5">
+                  Reimagined an eco-luxury hillside retreat with rich serif storytelling, suite galleries, and streamlined booking inquiries.
+                </p>
+              </div>
+            </div>
+            <div class="px-7 sm:px-8 pb-7">
+              <button
+                type="button"
+                data-open-case="kandy"
+                class="w-full py-3 rounded-xl bg-navyDeep text-ivory text-sm font-bold hover:bg-tealDeep transition-colors cursor-pointer"
+              >
+                Inspect Case Study &amp; Metrics &rarr;
+              </button>
+            </div>
+          </article>
+
+          <!-- Case Study 2 -->
+          <article data-portfolio-cat="advisory" class="portfolio-card lift-card rounded-3xl bg-white overflow-hidden border border-navyDeep/10 shadow-cardSoft flex flex-col justify-between">
+            <div>
+              <img
+                src="https://images.unsplash.com/photo-1554469384-e58fac16e23a?auto=format&fit=crop&w=1000&q=80"
+                alt="Meridian Wealth Partners modern glass and classic stone office"
+                onerror="this.onerror=null;this.src='https://placehold.co/1000x550/1C2541/F4C44E?text=Meridian+Wealth+Partners';"
+                class="w-full h-56 object-cover"
+              />
+              <div class="p-7 sm:p-8">
+                <div class="flex items-center justify-between gap-2 mb-3">
+                  <span class="px-3 py-1 rounded-full text-xs font-bold bg-cobaltBright/15 text-cobaltBright">Advisory &amp; Finance</span>
+                  <span class="text-xs font-bold text-cobaltBright">2.8x Qualified Leads</span>
+                </div>
+                <h2 class="font-editorial text-3xl font-bold text-navyDeep mb-2">Meridian Wealth Partners</h2>
+                <p class="text-sm text-inkSoft leading-relaxed mb-5">
+                  Elevated an independent wealth advisory firm with structured service views, report previews, and executive trust signals.
+                </p>
+              </div>
+            </div>
+            <div class="px-7 sm:px-8 pb-7">
+              <button
+                type="button"
+                data-open-case="meridian"
+                class="w-full py-3 rounded-xl bg-navyDeep text-ivory text-sm font-bold hover:bg-cobaltBright transition-colors cursor-pointer"
+              >
+                Inspect Case Study &amp; Metrics &rarr;
+              </button>
+            </div>
+          </article>
+
+          <!-- Case Study 3 -->
+          <article data-portfolio-cat="retail" class="portfolio-card lift-card rounded-3xl bg-white overflow-hidden border border-navyDeep/10 shadow-cardSoft flex flex-col justify-between">
+            <div>
+              <img
+                src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1000&q=80"
+                alt="Saffron & Loom artisanal boutique interior"
+                onerror="this.onerror=null;this.src='https://placehold.co/1000x550/6D28D9/FBF8F3?text=Saffron+%26+Loom+Atelier';"
+                class="w-full h-56 object-cover"
+              />
+              <div class="p-7 sm:p-8">
+                <div class="flex items-center justify-between gap-2 mb-3">
+                  <span class="px-3 py-1 rounded-full text-xs font-bold bg-crimsonCoral/15 text-crimsonCoral">Retail &amp; Craft</span>
+                  <span class="text-xs font-bold text-crimsonCoral">+92% Wholesale Inquiries</span>
+                </div>
+                <h2 class="font-editorial text-3xl font-bold text-navyDeep mb-2">Saffron &amp; Loom Atelier</h2>
+                <p class="text-sm text-inkSoft leading-relaxed mb-5">
+                  Showcased handwoven textiles and vibrant color collections with classic editorial lookbooks and trade inquiry workflows.
+                </p>
+              </div>
+            </div>
+            <div class="px-7 sm:px-8 pb-7">
+              <button
+                type="button"
+                data-open-case="saffron"
+                class="w-full py-3 rounded-xl bg-navyDeep text-ivory text-sm font-bold hover:bg-crimsonCoral transition-colors cursor-pointer"
+              >
+                Inspect Case Study &amp; Metrics &rarr;
+              </button>
+            </div>
+          </article>
+
+          <!-- Case Study 4 -->
+          <article data-portfolio-cat="advisory" class="portfolio-card lift-card rounded-3xl bg-white overflow-hidden border border-navyDeep/10 shadow-cardSoft flex flex-col justify-between">
+            <div>
+              <img
+                src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1000&q=80"
+                alt="Northstar Academy collaborative studio learning space"
+                onerror="this.onerror=null;this.src='https://placehold.co/1000x550/3730A3/F4C44E?text=Northstar+Executive+Academy';"
+                class="w-full h-56 object-cover"
+              />
+              <div class="p-7 sm:p-8">
+                <div class="flex items-center justify-between gap-2 mb-3">
+                  <span class="px-3 py-1 rounded-full text-xs font-bold bg-violetRoyal/15 text-violetRoyal">Advisory &amp; Education</span>
+                  <span class="text-xs font-bold text-violetRoyal">+68% Cohort Enrollment</span>
+                </div>
+                <h2 class="font-editorial text-3xl font-bold text-navyDeep mb-2">Northstar Executive Academy</h2>
+                <p class="text-sm text-inkSoft leading-relaxed mb-5">
+                  Organized executive leadership programs into clear tracks with syllabus highlights, faculty stories, and application steps.
+                </p>
+              </div>
+            </div>
+            <div class="px-7 sm:px-8 pb-7">
+              <button
+                type="button"
+                data-open-case="northstar"
+                class="w-full py-3 rounded-xl bg-navyDeep text-ivory text-sm font-bold hover:bg-violetRoyal transition-colors cursor-pointer"
+              >
+                Inspect Case Study &amp; Metrics &rarr;
+              </button>
+            </div>
+          </article>
+
+        </div>
+
+        <!-- Expandable / Detailed Case Study Inspector Panel -->
+        <div id="case-study-inspector" class="rounded-3xl bg-navyDeep text-ivory p-7 sm:p-10 lg:p-12 shadow-editorial border-2 border-goldBright/60">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 mb-8 border-b border-white/15">
+            <div>
+              <span id="cs-badge" class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-emeraldRich/25 text-emerald-200 mb-2">
+                Featured Case Study Inspection
+              </span>
+              <h2 id="cs-title" class="font-editorial text-3xl sm:text-4xl font-bold text-ivory">
+                Kandy Sanctuary Retreat
+              </h2>
+              <p id="cs-subtitle" class="text-sm text-goldBright font-medium mt-1">
+                Hospitality &amp; Lifestyle &bull; Brand Identity + Multi-Page Experience
+              </p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" data-open-case="kandy" class="px-3.5 py-2 rounded-full text-xs font-bold bg-white/10 hover:bg-white/20 cursor-pointer">Kandy Retreat</button>
+              <button type="button" data-open-case="meridian" class="px-3.5 py-2 rounded-full text-xs font-bold bg-white/10 hover:bg-white/20 cursor-pointer">Meridian Wealth</button>
+              <button type="button" data-open-case="saffron" class="px-3.5 py-2 rounded-full text-xs font-bold bg-white/10 hover:bg-white/20 cursor-pointer">Saffron &amp; Loom</button>
+              <button type="button" data-open-case="northstar" class="px-3.5 py-2 rounded-full text-xs font-bold bg-white/10 hover:bg-white/20 cursor-pointer">Northstar Academy</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <div class="lg:col-span-7 space-y-5">
+              <div>
+                <h3 class="text-xs font-bold uppercase tracking-widest text-goldBright mb-2">Before &amp; Challenge</h3>
+                <p id="cs-before" class="text-sm sm:text-base text-ivory/85 leading-relaxed">
+                  Visitors struggled to navigate room tiers on mobile phones, and the visual presentation felt generic compared to the serene physical property.
+                </p>
+              </div>
+              <div>
+                <h3 class="text-xs font-bold uppercase tracking-widest text-emerald-300 mb-2">After &amp; Solution</h3>
+                <p id="cs-after" class="text-sm sm:text-base text-ivory/85 leading-relaxed">
+                  We introduced spacious editorial sections, emerald and gold accents, clear suite comparisons, and a 30-second inquiry flow.
+                </p>
+              </div>
+              <blockquote id="cs-quote" class="rounded-2xl bg-white/5 border-l-4 border-goldBright p-5 italic font-editorial text-xl text-ivory">
+                &ldquo;Our direct inquiries rose sharply within weeks, and international guests consistently mention how calm and refined the website feels.&rdquo;
+              </blockquote>
+            </div>
+
+            <div class="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-4">
+              <div class="rounded-2xl bg-white/10 p-5 border border-white/15">
+                <p class="text-xs uppercase tracking-wider text-ivory/70">Primary Outcome</p>
+                <p id="cs-metric-1" class="font-editorial text-3xl font-bold text-goldBright mt-1">+145% Direct Bookings</p>
+              </div>
+              <div class="rounded-2xl bg-white/10 p-5 border border-white/15">
+                <p class="text-xs uppercase tracking-wider text-ivory/70">Mobile Engagement</p>
+                <p id="cs-metric-2" class="font-editorial text-3xl font-bold text-emerald-300 mt-1">2.4x Longer Session</p>
+              </div>
+              <button
+                type="button"
+                data-page-target="contact"
+                class="w-full py-3.5 px-6 rounded-2xl bg-goldBright text-navyDeep text-sm font-bold hover:bg-white transition-colors cursor-pointer"
+              >
+                Build a Similar Project &rarr;
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- PAGE 4: ABOUT & STUDIO STORY PAGE                                     -->
+    <!-- ===================================================================== -->
+    <section id="page-about" data-page="about" class="page-view hidden">
+
+      <!-- Page Header -->
+      <div class="bg-gradient-to-r from-navyDeep via-violetRoyal to-crimsonCoral text-ivory py-16 sm:py-24 border-b-4 border-goldBright">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+          <span class="inline-block px-3.5 py-1 rounded-full bg-white/15 text-goldBright text-xs font-bold uppercase tracking-[0.2em] mb-4">
+            Page 04 &bull; About &amp; Studio Story
+          </span>
+          <h1 class="font-editorial text-4xl sm:text-6xl font-bold max-w-4xl leading-tight">
+            Built on <span class="italic text-goldBright">classic principles</span> and modern creative energy.
+          </h1>
+          <p class="text-base sm:text-lg text-ivory/85 max-w-2xl mt-4 leading-relaxed">
+            Discover our story, leadership philosophy, milestones timeline, and the colorful core values guiding every business partnership.
+          </p>
+        </div>
+      </div>
+
+      <div class="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 space-y-20">
+
+        <!-- Heritage & Leadership Philosophy -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          <div class="lg:col-span-6 space-y-5">
+            <span class="text-xs font-bold uppercase tracking-[0.2em] text-violetRoyal">Our Heritage &amp; Philosophy</span>
+            <h2 class="font-editorial text-3xl sm:text-5xl font-bold text-navyDeep leading-tight">
+              Why we combine timeless structure with vibrant modern color.
+            </h2>
+            <p class="text-sm sm:text-base text-inkSoft leading-relaxed">
+              Classic editorial design gives businesses permanence, trust, and clear reading rhythm. Modern digital craft brings speed, interactive clarity, and energetic personality. Instead of choosing one over the other—or settling for dull gray templates—we harmonize warm ivory, deep navy, gold, emerald, violet, crimson, and cyan into a cohesive, readable experience.
+            </p>
+            <div class="rounded-2xl bg-ivoryWarm p-6 border border-navyDeep/10">
+              <p class="font-editorial text-xl font-bold text-navyDeep">Leadership Note</p>
+              <p class="text-sm text-inkSoft mt-1 leading-relaxed">
+                &ldquo;Great business design should never feel rushed or cramped. When space breathes and hierarchy is clear, clients immediately feel confidence in your brand.&rdquo;
+              </p>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6">
+            <img
+              src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&w=1100&q=80"
+              alt="Creative directors reviewing brand and multi-page layout strategy"
+              onerror="this.onerror=null;this.src='https://placehold.co/1100x750/1C2541/F4C44E?text=Veridian+%26+Co.+Studio+Team';"
+              class="w-full h-80 sm:h-96 object-cover rounded-3xl shadow-editorial border-2 border-navyDeep/10"
+            />
+          </div>
+        </div>
+
+        <!-- Core Values in a Colorful Grid -->
+        <div class="space-y-8">
+          <div class="text-center max-w-2xl mx-auto">
+            <span class="text-xs font-bold uppercase tracking-[0.2em] text-emeraldRich">Core Values</span>
+            <h2 class="font-editorial text-3xl sm:text-5xl font-bold text-navyDeep mt-1">Six principles behind every build.</h2>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div class="rounded-3xl bg-white p-7 border-l-4 border-navyDeep shadow-cardSoft">
+              <h3 class="font-editorial text-2xl font-bold text-navyDeep mb-2">Clarity Over Clutter</h3>
+              <p class="text-sm text-inkSoft">Generous spacing and focused sections so visitors find answers effortlessly.</p>
+            </div>
+            <div class="rounded-3xl bg-white p-7 border-l-4 border-goldAccent shadow-cardSoft">
+              <h3 class="font-editorial text-2xl font-bold text-navyDeep mb-2">Enduring Craft</h3>
+              <p class="text-sm text-inkSoft">Classic typographic proportions that age gracefully for years.</p>
+            </div>
+            <div class="rounded-3xl bg-white p-7 border-l-4 border-emeraldRich shadow-cardSoft">
+              <h3 class="font-editorial text-2xl font-bold text-navyDeep mb-2">Honest Outcomes</h3>
+              <p class="text-sm text-inkSoft">Design decisions tied to real business inquiries, trust, and growth.</p>
+            </div>
+            <div class="rounded-3xl bg-white p-7 border-l-4 border-violetRoyal shadow-cardSoft">
+              <h3 class="font-editorial text-2xl font-bold text-navyDeep mb-2">Expressive Character</h3>
+              <p class="text-sm text-inkSoft">Thoughtful multi-color accents that reflect your brand&apos;s distinct energy.</p>
+            </div>
+            <div class="rounded-3xl bg-white p-7 border-l-4 border-crimsonCoral shadow-cardSoft">
+              <h3 class="font-editorial text-2xl font-bold text-navyDeep mb-2">Responsive Care</h3>
+              <p class="text-sm text-inkSoft">Seamless touch and desktop interactions across every screen size.</p>
+            </div>
+            <div class="rounded-3xl bg-white p-7 border-l-4 border-cyanElectric shadow-cardSoft">
+              <h3 class="font-editorial text-2xl font-bold text-navyDeep mb-2">Collaborative Speed</h3>
+              <p class="text-sm text-inkSoft">Clear communication, fast iterations, and dependable delivery.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Milestones Timeline -->
+        <div class="rounded-3xl bg-ivoryWarm p-8 sm:p-12 border border-navyDeep/10 space-y-8">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-[0.2em] text-crimsonCoral">Studio Milestones</span>
+            <h2 class="font-editorial text-3xl sm:text-4xl font-bold text-navyDeep mt-1">Our journey through the years.</h2>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+            <div class="rounded-2xl bg-white p-6 border border-navyDeep/10">
+              <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-navyDeep text-goldBright mb-3">2020</span>
+              <h3 class="font-editorial text-xl font-bold text-navyDeep mb-1">Studio Founded</h3>
+              <p class="text-xs sm:text-sm text-inkSoft">Started with editorial brand identity and boutique business websites.</p>
+            </div>
+            <div class="rounded-2xl bg-white p-6 border border-navyDeep/10">
+              <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-emeraldRich text-white mb-3">2022</span>
+              <h3 class="font-editorial text-xl font-bold text-navyDeep mb-1">50+ Launches</h3>
+              <p class="text-xs sm:text-sm text-inkSoft">Expanded into hospitality, advisory firms, and retail showcases.</p>
+            </div>
+            <div class="rounded-2xl bg-white p-6 border border-navyDeep/10">
+              <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-violetRoyal text-white mb-3">2024</span>
+              <h3 class="font-editorial text-xl font-bold text-navyDeep mb-1">Multi-Page Systems</h3>
+              <p class="text-xs sm:text-sm text-inkSoft">Introduced modular multi-view architectures and interactive case studies.</p>
+            </div>
+            <div class="rounded-2xl bg-white p-6 border border-navyDeep/10">
+              <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-crimsonCoral text-white mb-3">2026</span>
+              <h3 class="font-editorial text-xl font-bold text-navyDeep mb-1">Regional &amp; Global</h3>
+              <p class="text-xs sm:text-sm text-inkSoft">Supporting ambitious brands locally and internationally with 180+ projects.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- PAGE 5: CONTACT & INQUIRY PAGE                                        -->
+    <!-- ===================================================================== -->
+    <section id="page-contact" data-page="contact" class="page-view hidden">
+
+      <!-- Page Header -->
+      <div class="bg-gradient-to-r from-navyDeep via-cobaltBright to-cyanElectric text-ivory py-16 sm:py-24 border-b-4 border-goldBright">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+          <span class="inline-block px-3.5 py-1 rounded-full bg-white/15 text-goldBright text-xs font-bold uppercase tracking-[0.2em] mb-4">
+            Page 05 &bull; Contact &amp; Inquiry
+          </span>
+          <h1 class="font-editorial text-4xl sm:text-6xl font-bold max-w-4xl leading-tight">
+            Let&apos;s build something <span class="italic text-goldBright">memorable</span> for your business.
+          </h1>
+          <p class="text-base sm:text-lg text-ivory/90 max-w-2xl mt-4 leading-relaxed">
+            Fill out your project brief below for an instant confirmation summary, explore our studio hours, or read answers to common questions.
+          </p>
+        </div>
+      </div>
+
+      <div class="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 space-y-20">
+
+        <!-- Inquiry Form + Direct Channels -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+
+          <!-- Left: Contact Channels & Studio Hours -->
+          <div class="lg:col-span-5 space-y-6">
+            <div class="rounded-3xl bg-white p-7 sm:p-8 border border-navyDeep/10 shadow-cardSoft space-y-5">
+              <h2 class="font-editorial text-3xl font-bold text-navyDeep">Direct Studio Channels</h2>
+              <p class="text-sm text-inkSoft leading-relaxed">
+                Prefer reaching out directly? Use any channel below—we respond within one business day.
+              </p>
+
+              <div class="space-y-4 pt-2">
+                <div class="p-4 rounded-2xl bg-ivory border-l-4 border-cobaltBright">
+                  <p class="text-xs font-bold uppercase tracking-wider text-cobaltBright">Email Inquiries</p>
+                  <p class="text-sm font-semibold text-navyDeep mt-1">hello@veridianandco.studio</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-ivory border-l-4 border-emeraldRich">
+                  <p class="text-xs font-bold uppercase tracking-wider text-emeraldRich">Phone &amp; WhatsApp</p>
+                  <p class="text-sm font-semibold text-navyDeep mt-1">+94 11 284 9100</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-ivory border-l-4 border-violetRoyal">
+                  <p class="text-xs font-bold uppercase tracking-wider text-violetRoyal">Studio Hours</p>
+                  <p class="text-sm font-semibold text-navyDeep mt-1">Mon – Fri: 9:00 AM – 6:00 PM (+05:30 IST)</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-ivory border-l-4 border-crimsonCoral">
+                  <p class="text-xs font-bold uppercase tracking-wider text-crimsonCoral">Clients Served</p>
+                  <p class="text-sm font-semibold text-navyDeep mt-1">Sri Lanka &amp; International Businesses</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Interactive Project Brief Form -->
+          <div class="lg:col-span-7">
+            <div class="rounded-3xl bg-white p-7 sm:p-10 border border-navyDeep/12 shadow-editorial">
+              <h2 class="font-editorial text-3xl font-bold text-navyDeep mb-2">Project Brief &amp; Inquiry Form</h2>
+              <p class="text-sm text-inkSoft mb-6">
+                All required fields are validated live with an instant summary upon submission.
+              </p>
+
+              <form id="full-brief-form" novalidate class="space-y-5">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                  <div>
+                    <label for="brief-name" class="block text-xs font-bold uppercase tracking-wider text-navyDeep mb-2">
+                      Full Name *
+                    </label>
+                    <input
+                      id="brief-name"
+                      type="text"
+                      placeholder="e.g., Dilshan Perera"
+                      class="w-full px-4 py-3.5 rounded-xl bg-ivory border border-navyDeep/15 text-sm text-navyDeep focus:outline-none focus:border-cobaltBright"
+                    />
+                  </div>
+                  <div>
+                    <label for="brief-email" class="block text-xs font-bold uppercase tracking-wider text-navyDeep mb-2">
+                      Email Address *
+                    </label>
+                    <input
+                      id="brief-email"
+                      type="email"
+                      placeholder="dilshan@business.lk"
+                      class="w-full px-4 py-3.5 rounded-xl bg-ivory border border-navyDeep/15 text-sm text-navyDeep focus:outline-none focus:border-cobaltBright"
+                    />
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                  <div>
+                    <label for="brief-company" class="block text-xs font-bold uppercase tracking-wider text-navyDeep mb-2">
+                      Business Name
+                    </label>
+                    <input
+                      id="brief-company"
+                      type="text"
+                      placeholder="Your Company or Brand"
+                      class="w-full px-4 py-3.5 rounded-xl bg-ivory border border-navyDeep/15 text-sm text-navyDeep focus:outline-none focus:border-cobaltBright"
+                    />
+                  </div>
+                  <div>
+                    <label for="brief-package" class="block text-xs font-bold uppercase tracking-wider text-navyDeep mb-2">
+                      Preferred Package / Service
+                    </label>
+                    <select
+                      id="brief-package"
+                      class="w-full px-4 py-3.5 rounded-xl bg-ivory border border-navyDeep/15 text-sm text-navyDeep focus:outline-none focus:border-cobaltBright"
+                    >
+                      <option value="Signature Multi-Page Website ($2,200+)">Signature Multi-Page Website ($2,200+)</option>
+                      <option value="Classic-Modern Brand System ($1,400+)">Classic-Modern Brand System ($1,400+)</option>
+                      <option value="Positioning & Copy Architecture ($1,150+)">Positioning &amp; Copy Architecture ($1,150+)</option>
+                      <option value="Boutique Showcase & Inquiries ($2,800+)">Boutique Showcase &amp; Inquiries ($2,800+)</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                  <div>
+                    <label for="brief-timeline" class="block text-xs font-bold uppercase tracking-wider text-navyDeep mb-2">
+                      Target Timeline
+                    </label>
+                    <select
+                      id="brief-timeline"
+                      class="w-full px-4 py-3.5 rounded-xl bg-ivory border border-navyDeep/15 text-sm text-navyDeep focus:outline-none focus:border-cobaltBright"
+                    >
+                      <option value="2–4 Weeks">2–4 Weeks</option>
+                      <option value="4–6 Weeks">4–6 Weeks</option>
+                      <option value="Flexible / Planning Ahead">Flexible / Planning Ahead</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label for="brief-budget" class="block text-xs font-bold uppercase tracking-wider text-navyDeep mb-2">
+                      Estimated Budget Range
+                    </label>
+                    <select
+                      id="brief-budget"
+                      class="w-full px-4 py-3.5 rounded-xl bg-ivory border border-navyDeep/15 text-sm text-navyDeep focus:outline-none focus:border-cobaltBright"
+                    >
+                      <option value="$1,000 – $2,000">$1,000 – $2,000</option>
+                      <option value="$2,000 – $4,000">$2,000 – $4,000</option>
+                      <option value="$4,000+ Full Flagship">$4,000+ Full Flagship</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div>
+                  <label for="brief-goals" class="block text-xs font-bold uppercase tracking-wider text-navyDeep mb-2">
+                    Project Goals &amp; Details *
+                  </label>
+                  <textarea
+                    id="brief-goals"
+                    rows="4"
+                    placeholder="Tell us about your business, what pages or services you need, and any color or style preferences..."
+                    class="w-full px-4 py-3.5 rounded-xl bg-ivory border border-navyDeep/15 text-sm text-navyDeep focus:outline-none focus:border-cobaltBright resize-y"
+                  ></textarea>
+                </div>
+
+                <!-- Live Validation / Confirmation Box -->
+                <div id="brief-status" role="status" aria-live="polite" class="hidden rounded-2xl p-5 text-sm"></div>
+
+                <button
+                  type="submit"
+                  class="w-full sm:w-auto px-8 py-4 rounded-full bg-gradient-to-r from-navyDeep via-indigoDeep to-cobaltBright text-ivory text-sm font-bold tracking-wide shadow-spectrum hover:opacity-95 transition-opacity cursor-pointer"
+                >
+                  Submit Project Brief &rarr;
+                </button>
+              </form>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Interactive FAQ Accordion -->
+        <div class="max-w-4xl mx-auto space-y-6">
+          <div class="text-center">
+            <span class="text-xs font-bold uppercase tracking-[0.2em] text-goldAccent">Frequently Asked Questions</span>
+            <h2 class="font-editorial text-3xl sm:text-4xl font-bold text-navyDeep mt-1">Common questions before we begin.</h2>
+          </div>
+
+          <div class="space-y-3" id="faq-accordion">
+            <div class="rounded-2xl bg-white border border-navyDeep/12 overflow-hidden">
+              <button type="button" class="faq-trigger w-full px-6 py-4 text-left flex items-center justify-between font-bold text-sm sm:text-base text-navyDeep cursor-pointer" aria-expanded="true">
+                <span>How does switching between pages work in this website?</span>
+                <span class="faq-icon text-cobaltBright text-xl font-bold">&minus;</span>
+              </button>
+              <div class="faq-panel px-6 pb-5 text-sm text-inkSoft leading-relaxed border-t border-navyDeep/5 pt-3">
+                Clicking any page tab in the top bar, mobile bar, or navigation buttons smoothly switches to a dedicated full-screen view (Home, Services, Portfolio, About, or Contact) and scrolls cleanly to the top.
+              </div>
+            </div>
+
+            <div class="rounded-2xl bg-white border border-navyDeep/12 overflow-hidden">
+              <button type="button" class="faq-trigger w-full px-6 py-4 text-left flex items-center justify-between font-bold text-sm sm:text-base text-navyDeep cursor-pointer" aria-expanded="false">
+                <span>Can we customize the colors and copy for a specific business?</span>
+                <span class="faq-icon text-cobaltBright text-xl font-bold">+</span>
+              </button>
+              <div class="faq-panel hidden px-6 pb-5 text-sm text-inkSoft leading-relaxed border-t border-navyDeep/5 pt-3">
+                Yes. Every section, service tier, case study, and accent color can be tailored to your exact brand identity, products, or target market.
+              </div>
+            </div>
+
+            <div class="rounded-2xl bg-white border border-navyDeep/12 overflow-hidden">
+              <button type="button" class="faq-trigger w-full px-6 py-4 text-left flex items-center justify-between font-bold text-sm sm:text-base text-navyDeep cursor-pointer" aria-expanded="false">
+                <span>Is the layout optimized for both mobile phones and wide screens?</span>
+                <span class="faq-icon text-cobaltBright text-xl font-bold">+</span>
+              </button>
+              <div class="faq-panel hidden px-6 pb-5 text-sm text-inkSoft leading-relaxed border-t border-navyDeep/5 pt-3">
+                Yes. Responsive grids, touch-friendly buttons, quick-scroll page pills, and readable typography adapt smoothly across phones, tablets, and desktops without horizontal overflow.
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Multi-Page Footer with Quick Page Links -->
+  <footer class="bg-navyDeep text-ivory pt-14 pb-10 border-t-4 border-goldAccent">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-10 border-b border-white/15">
+        <div class="md:col-span-5 space-y-3">
+          <p class="font-editorial text-3xl font-bold text-ivory">Veridian &amp; Co.</p>
+          <p class="text-sm text-ivory/75 leading-relaxed max-w-md">
+            Classic editorial poise paired with modern multi-page structure and a vibrant, balanced color palette for growing businesses.
+          </p>
+        </div>
+
+        <div class="md:col-span-4 space-y-2.5">
+          <p class="text-xs font-bold uppercase tracking-[0.2em] text-goldBright">Switch Pages</p>
+          <div class="flex flex-wrap gap-2 pt-1">
+            <button type="button" data-page-target="home" class="px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-goldBright hover:text-navyDeep text-xs font-semibold transition-colors cursor-pointer">Home</button>
+            <button type="button" data-page-target="services" class="px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-goldBright hover:text-navyDeep text-xs font-semibold transition-colors cursor-pointer">Services</button>
+            <button type="button" data-page-target="portfolio" class="px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-goldBright hover:text-navyDeep text-xs font-semibold transition-colors cursor-pointer">Portfolio</button>
+            <button type="button" data-page-target="about" class="px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-goldBright hover:text-navyDeep text-xs font-semibold transition-colors cursor-pointer">About</button>
+            <button type="button" data-page-target="contact" class="px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-goldBright hover:text-navyDeep text-xs font-semibold transition-colors cursor-pointer">Contact</button>
+          </div>
+        </div>
+
+        <div class="md:col-span-3 space-y-2">
+          <p class="text-xs font-bold uppercase tracking-[0.2em] text-emerald-300">Studio Contact</p>
+          <p class="text-sm text-ivory/85">hello@veridianandco.studio</p>
+          <p class="text-xs text-ivory/65">Mon – Fri &bull; 9:00 AM – 6:00 PM</p>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-ivory/65">
+        <p>&copy; <span id="footer-year">2026</span> Veridian &amp; Co. Multi-Page Business Studio.</p>
+        <p class="text-goldBright font-semibold tracking-wide">Made by Kaveesha Shehara</p>
+        <p>Playfair Display &amp; Plus Jakarta Sans &bull; Full-Spectrum Classic Modern</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Interactive Multi-Page Switcher, Filters, Case Study Inspector, Form & FAQ -->
+  <script>
+    (function () {
+      try {
+        // 1. Dynamic Year
+        const yearEl = document.getElementById('footer-year');
+        if (yearEl) {
+          yearEl.textContent = String(new Date().getFullYear());
+        }
+
+        // 2. Live Multi-Page Switcher
+        const pageSections = document.querySelectorAll('[data-page]');
+        const pageTriggers = document.querySelectorAll('[data-page-target]');
+        const pageTabs = document.querySelectorAll('.page-tab');
+        const mobileDrawer = document.getElementById('mobile-drawer');
+        const drawerBtn = document.getElementById('mobile-drawer-btn');
+        const drawerOpenIcon = document.getElementById('drawer-icon-open');
+        const drawerCloseIcon = document.getElementById('drawer-icon-close');
+
+        function setDrawerOpen(open) {
+          if (!mobileDrawer || !drawerBtn || !drawerOpenIcon || !drawerCloseIcon) return;
+          mobileDrawer.classList.toggle('hidden', !open);
+          drawerBtn.setAttribute('aria-expanded', String(open));
+          drawerOpenIcon.classList.toggle('hidden', open);
+          drawerCloseIcon.classList.toggle('hidden', !open);
+        }
+
+        function switchPage(targetPage) {
+          if (!targetPage) return;
+
+          // Show matching page section, hide others
+          pageSections.forEach(function (sec) {
+            const isMatch = sec.getAttribute('data-page') === targetPage;
+            sec.classList.toggle('hidden', !isMatch);
+            if (isMatch) {
+              // Retrigger smooth fade animation
+              sec.classList.remove('page-view');
+              void sec.offsetWidth;
+              sec.classList.add('page-view');
+            }
+          });
+
+          // Update aria-selected on tab pills
+          pageTabs.forEach(function (tab) {
+            const isSelected = tab.getAttribute('data-page-target') === targetPage;
+            tab.setAttribute('aria-selected', String(isSelected));
+          });
+
+          // Close mobile drawer if open and scroll smoothly to top
+          setDrawerOpen(false);
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        pageTriggers.forEach(function (trigger) {
+          trigger.addEventListener('click', function () {
+            const target = trigger.getAttribute('data-page-target');
+            switchPage(target);
+          });
+        });
+
+        if (drawerBtn) {
+          drawerBtn.addEventListener('click', function () {
+            const isExpanded = drawerBtn.getAttribute('aria-expanded') === 'true';
+            setDrawerOpen(!isExpanded);
+          });
+        }
+
+        // 3. Services Category Filter
+        const serviceFilterBtns = document.querySelectorAll('[data-service-filter]');
+        const serviceCards = document.querySelectorAll('.service-card');
+        const serviceCountLabel = document.getElementById('service-count-label');
+
+        serviceFilterBtns.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const filter = btn.getAttribute('data-service-filter');
+
+            serviceFilterBtns.forEach(function (b) {
+              b.classList.toggle('is-active', b === btn);
+            });
+
+            let visibleCount = 0;
+            serviceCards.forEach(function (card) {
+              const cat = card.getAttribute('data-service-cat');
+              const show = filter === 'all' || cat === filter;
+              card.classList.toggle('hidden', !show);
+              if (show) visibleCount += 1;
+            });
+
+            if (serviceCountLabel) {
+              serviceCountLabel.textContent =
+                filter === 'all'
+                  ? 'Showing all 6 specialized business solutions'
+                  : 'Showing ' + visibleCount + ' solution(s) in "' + filter + '"';
+            }
+          });
+        });
+
+        // 4. Portfolio Filter & Case Study Inspector
+        const portfolioFilterBtns = document.querySelectorAll('[data-portfolio-filter]');
+        const portfolioCards = document.querySelectorAll('.portfolio-card');
+
+        portfolioFilterBtns.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const filter = btn.getAttribute('data-portfolio-filter');
+
+            portfolioFilterBtns.forEach(function (b) {
+              b.classList.toggle('is-active', b === btn);
+            });
+
+            portfolioCards.forEach(function (card) {
+              const cat = card.getAttribute('data-portfolio-cat');
+              const show = filter === 'all' || cat === filter;
+              card.classList.toggle('hidden', !show);
+            });
+          });
+        });
+
+        const caseStudyData = {
+          kandy: {
+            badge: 'Hospitality & Lifestyle • Case Study',
+            title: 'Kandy Sanctuary Retreat',
+            subtitle: 'Hospitality & Lifestyle • Brand Identity + Multi-Page Experience',
+            before: 'Visitors struggled to compare suite tiers on mobile phones, and the visual presentation felt generic compared to the serene hillside retreat.',
+            after: 'We introduced spacious editorial layouts, emerald and gold accents, clear suite breakdowns, and a fast direct-booking inquiry path.',
+            quote: '"Our direct inquiries rose sharply within weeks, and international guests consistently mention how calm and refined the website feels."',
+            metric1: '+145% Direct Bookings',
+            metric2: '2.4x Longer Session',
+          },
+          meridian: {
+            badge: 'Advisory & Finance • Case Study',
+            title: 'Meridian Wealth Partners',
+            subtitle: 'Advisory & Finance • Positioning + Multi-Page Flagship',
+            before: 'The firm had deep advisory expertise but an outdated single-column page that did not clearly separate private and corporate services.',
+            after: 'We built dedicated service views, transparent comparison tables, and high-trust editorial copy aligned with executive decision-makers.',
+            quote: '"Prospective clients now arrive already informed about our advisory model, cutting early discovery calls in half while raising lead quality."',
+            metric1: '2.8x Qualified Leads',
+            metric2: '+64% Consultation Rate',
+          },
+          saffron: {
+            badge: 'Retail & Craft • Case Study',
+            title: 'Saffron & Loom Atelier',
+            subtitle: 'Retail & Craft • Multi-Color Lookbook + Trade Inquiries',
+            before: 'Vibrant handwoven collections were displayed in crowded grids that hid textile details and made wholesale inquiries cumbersome.',
+            after: 'We paired warm ivory backgrounds and classic serif titles with crimson, violet, and gold accents plus an easy trade inquiry workflow.',
+            quote: '"The balance of classic editorial warmth and vibrant color accents captures our craft heritage while winning international boutique orders."',
+            metric1: '+92% Wholesale Inquiries',
+            metric2: '3.1x Catalog Views',
+          },
+          northstar: {
+            badge: 'Advisory & Education • Case Study',
+            title: 'Northstar Executive Academy',
+            subtitle: 'Advisory & Education • Program Architecture + Application Flow',
+            before: 'Prospective executives found cohort dates and program differences buried inside dense PDFs.',
+            after: 'We structured clear program tracks, faculty highlights, and a streamlined application brief with instant confirmation.',
+            quote: '"Applicants complete their program brief smoothly on both phones and laptops, helping us fill cohorts ahead of schedule."',
+            metric1: '+68% Cohort Enrollment',
+            metric2: '82% Form Completion',
+          },
+        };
+
+        const csBadge = document.getElementById('cs-badge');
+        const csTitle = document.getElementById('cs-title');
+        const csSubtitle = document.getElementById('cs-subtitle');
+        const csBefore = document.getElementById('cs-before');
+        const csAfter = document.getElementById('cs-after');
+        const csQuote = document.getElementById('cs-quote');
+        const csMetric1 = document.getElementById('cs-metric-1');
+        const csMetric2 = document.getElementById('cs-metric-2');
+        const inspectorEl = document.getElementById('case-study-inspector');
+
+        document.querySelectorAll('[data-open-case]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const key = btn.getAttribute('data-open-case');
+            const item = caseStudyData[key];
+            if (!item) return;
+
+            if (csBadge) csBadge.textContent = item.badge;
+            if (csTitle) csTitle.textContent = item.title;
+            if (csSubtitle) csSubtitle.textContent = item.subtitle;
+            if (csBefore) csBefore.textContent = item.before;
+            if (csAfter) csAfter.textContent = item.after;
+            if (csQuote) csQuote.textContent = item.quote;
+            if (csMetric1) csMetric1.textContent = item.metric1;
+            if (csMetric2) csMetric2.textContent = item.metric2;
+
+            if (inspectorEl && btn.closest('.portfolio-card')) {
+              inspectorEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }
+          });
+        });
+
+        // 5. Contact Form Validation & Confirmation Summary
+        const briefForm = document.getElementById('full-brief-form');
+        const briefStatus = document.getElementById('brief-status');
+
+        function renderBriefStatus(type, htmlContent) {
+          if (!briefStatus) return;
+          briefStatus.classList.remove(
+            'hidden',
+            'bg-rose-50',
+            'text-rose-900',
+            'border',
+            'border-rose-200',
+            'bg-emerald-50',
+            'text-emerald-950',
+            'border-emerald-300'
+          );
+          if (type === 'error') {
+            briefStatus.classList.add('bg-rose-50', 'text-rose-900', 'border', 'border-rose-200');
+          } else {
+            briefStatus.classList.add('bg-emerald-50', 'text-emerald-950', 'border', 'border-emerald-300');
+          }
+          briefStatus.innerHTML = htmlContent;
+        }
+
+        if (briefForm) {
+          briefForm.addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            const nameEl = document.getElementById('brief-name');
+            const emailEl = document.getElementById('brief-email');
+            const companyEl = document.getElementById('brief-company');
+            const packageEl = document.getElementById('brief-package');
+            const timelineEl = document.getElementById('brief-timeline');
+            const budgetEl = document.getElementById('brief-budget');
+            const goalsEl = document.getElementById('brief-goals');
+
+            const name = nameEl ? nameEl.value.trim() : '';
+            const email = emailEl ? emailEl.value.trim() : '';
+            const company = companyEl ? companyEl.value.trim() : 'Not specified';
+            const pkg = packageEl ? packageEl.value : '';
+            const timeline = timelineEl ? timelineEl.value : '';
+            const budget = budgetEl ? budgetEl.value : '';
+            const goals = goalsEl ? goalsEl.value.trim() : '';
+
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+            if (!name) {
+              renderBriefStatus('error', '<strong>Please enter your name</strong> before submitting your project brief.');
+              if (nameEl) nameEl.focus();
+              return;
+            }
+
+            if (!email || !emailRegex.test(email)) {
+              renderBriefStatus('error', '<strong>Please enter a valid email address</strong> so our studio can follow up.');
+              if (emailEl) emailEl.focus();
+              return;
+            }
+
+            if (!goals || goals.length < 12) {
+              renderBriefStatus('error', '<strong>Please share a brief overview (at least 12 characters)</strong> of your business goals.');
+              if (goalsEl) goalsEl.focus();
+              return;
+            }
+
+            renderBriefStatus(
+              'success',
+              '<p class="font-bold text-base mb-1">Inquiry Summary Confirmed for ' +
+                name +
+                '</p>' +
+                '<p class="mb-2">We have prepared your project summary and will reply to <strong>' +
+                email +
+                '</strong> within one business day.</p>' +
+                '<ul class="text-xs space-y-1 opacity-90">' +
+                '<li><strong>Business:</strong> ' +
+                company +
+                '</li>' +
+                '<li><strong>Package:</strong> ' +
+                pkg +
+                '</li>' +
+                '<li><strong>Timeline &amp; Budget:</strong> ' +
+                timeline +
+                ' &bull; ' +
+                budget +
+                '</li>' +
+                '</ul>'
+            );
+
+            briefForm.reset();
+          });
+        }
+
+        // 6. FAQ Accordion Toggles
+        const faqTriggers = document.querySelectorAll('.faq-trigger');
+        faqTriggers.forEach(function (trigger) {
+          trigger.addEventListener('click', function () {
+            const panel = trigger.nextElementSibling;
+            const icon = trigger.querySelector('.faq-icon');
+            const isExpanded = trigger.getAttribute('aria-expanded') === 'true';
+
+            trigger.setAttribute('aria-expanded', String(!isExpanded));
+            if (panel) {
+              panel.classList.toggle('hidden', isExpanded);
+            }
+            if (icon) {
+              icon.innerHTML = isExpanded ? '&#43;' : '&minus;';
+            }
+          });
+        });
+      } catch (err) {
+        console.error('Multi-page studio script error:', err);
+      }
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,1242 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Velvet & Crumb | Artisan Pâtisserie & Classic Cake Atelier</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Classic Serif & Clean Sans Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Lato:wght@300;400;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        ivory: '#FFF9F5',
+                        cream: '#FDF0EB',
+                        parchment: '#F4DDD6',
+                        espresso: '#2D1B24',
+                        cocoa: '#533544',
+                        taupe: '#7D5E6D',
+                        gold: '#C8963E',
+                        goldLight: '#F3D285',
+                        roseDust: '#D95D7E',
+                        roseSoft: '#FFE3EC',
+                        pistachio: '#4E9F76',
+                        pistachioSoft: '#E2F5EB',
+                        lavender: '#7E57C2',
+                        lavenderSoft: '#EFE7FC',
+                        plum: '#5C2751'
+                    },
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+                        display: ['"Playfair Display"', 'Georgia', 'serif'],
+                        sans: ['"Lato"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-ivory text-espresso font-sans antialiased selection:bg-roseSoft selection:text-plum overflow-x-hidden">
+
+    <!-- Top Announcement Ribbon -->
+    <div class="bg-gradient-to-r from-plum via-espresso to-cocoa text-cream text-xs tracking-[0.2em] uppercase py-2.5 px-4 text-center border-b border-goldLight/40">
+        Handcrafted Daily in Small Batches &bull; <span class="text-goldLight font-semibold">Complimentary Chilled Delivery</span> on Orders Over Rs. 12,000
+    </div>
+
+    <!-- Sticky Classic Header -->
+    <header id="navbar" class="sticky top-0 z-40 bg-ivory/95 backdrop-blur-md border-b border-parchment transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20 sm:h-24">
+                <!-- Mobile Menu Button -->
+                <div class="flex items-center lg:hidden">
+                    <button id="mobile-menu-btn" aria-label="Open Navigation" class="p-2.5 rounded-lg text-espresso hover:bg-cream transition">
+                        <i data-lucide="menu" class="w-6 h-6"></i>
+                    </button>
+                </div>
+
+                <!-- Left Navigation Links (Desktop) -->
+                <nav class="hidden lg:flex items-center space-x-8 text-sm tracking-widest uppercase text-cocoa">
+                    <a href="#home" class="hover:text-gold transition py-1 border-b border-transparent hover:border-gold">Home</a>
+                    <a href="#collection" class="hover:text-gold transition py-1 border-b border-transparent hover:border-gold">Signature Cakes</a>
+                    <a href="#bespoke" class="hover:text-gold transition py-1 border-b border-transparent hover:border-gold">Custom Orders</a>
+                </nav>
+
+                <!-- Centered Classic Brand Crest -->
+                <a href="#home" class="flex flex-col items-center text-center group">
+                    <span class="text-[10px] tracking-[0.35em] uppercase text-gold font-semibold">Est. 1998</span>
+                    <span class="font-display text-2xl sm:text-3xl font-semibold tracking-wide text-espresso group-hover:text-cocoa transition">
+                        Velvet &amp; Crumb
+                    </span>
+                    <span class="font-serif italic text-xs sm:text-sm text-taupe -mt-1">Artisan Pâtisserie</span>
+                </a>
+
+                <!-- Right Navigation & Cart -->
+                <div class="flex items-center space-x-4 sm:space-x-8">
+                    <nav class="hidden lg:flex items-center space-x-8 text-sm tracking-widest uppercase text-cocoa">
+                        <a href="#heritage" class="hover:text-gold transition py-1 border-b border-transparent hover:border-gold">Our Craft</a>
+                        <a href="#reviews" class="hover:text-gold transition py-1 border-b border-transparent hover:border-gold">Reviews</a>
+                    </nav>
+
+                    <!-- Shopping Bag Trigger -->
+                    <button id="cart-trigger" aria-label="View Shopping Bag" class="relative flex items-center gap-2.5 px-3.5 py-2.5 rounded-full bg-roseSoft hover:bg-pistachioSoft border border-roseDust/30 text-espresso transition group">
+                        <i data-lucide="shopping-bag" class="w-5 h-5 text-roseDust group-hover:text-pistachio transition"></i>
+                        <span class="hidden sm:inline text-xs uppercase tracking-widest font-semibold">Bag</span>
+                        <span id="cart-badge" class="inline-flex items-center justify-center w-5 h-5 text-[11px] font-bold bg-gradient-to-br from-roseDust to-plum text-ivory rounded-full transition-transform duration-300">0</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Slide-down Menu -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-ivory border-t border-parchment px-6 py-6 space-y-4 shadow-lg">
+            <a href="#home" class="mobile-nav-link block py-2 text-sm uppercase tracking-widest text-espresso hover:text-gold border-b border-parchment/60">Home</a>
+            <a href="#collection" class="mobile-nav-link block py-2 text-sm uppercase tracking-widest text-espresso hover:text-gold border-b border-parchment/60">Signature Cakes</a>
+            <a href="#bespoke" class="mobile-nav-link block py-2 text-sm uppercase tracking-widest text-espresso hover:text-gold border-b border-parchment/60">Custom Orders</a>
+            <a href="#heritage" class="mobile-nav-link block py-2 text-sm uppercase tracking-widest text-espresso hover:text-gold border-b border-parchment/60">Our Craft</a>
+            <a href="#reviews" class="mobile-nav-link block py-2 text-sm uppercase tracking-widest text-espresso hover:text-gold">Testimonials</a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative bg-gradient-to-br from-cream via-ivory to-lavenderSoft/55 overflow-hidden border-b border-parchment">
+        <!-- Subtle Decorative Corner Frames -->
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 lg:py-24">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                <!-- Left Editorial Content -->
+                <div class="lg:col-span-6 text-center lg:text-left space-y-6">
+                    <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-pistachioSoft border border-pistachio/40 text-pistachio text-xs uppercase tracking-[0.22em] font-semibold">
+                        <span class="w-2 h-2 rounded-full bg-roseDust"></span>
+                        <span>Colorful Fine Pâtisserie</span>
+                        <span class="w-2 h-2 rounded-full bg-lavender"></span>
+                    </div>
+
+                    <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-medium text-espresso leading-[1.15]">
+                        Timeless Confections Baked with <span class="italic font-serif bg-gradient-to-r from-roseDust via-lavender to-pistachio bg-clip-text text-transparent font-semibold">Color &amp; Heritage.</span>
+                    </h1>
+
+                    <p class="text-cocoa text-base sm:text-lg leading-relaxed max-w-xl mx-auto lg:mx-0 font-light">
+                        From single-origin Belgian dark chocolate gateaux and pistachio-rose layers to vibrant berry chantilly tiers, every creation is whisked, tinted with natural botanicals, and hand-finished to order.
+                    </p>
+
+                    <div class="pt-3 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+                        <a href="#collection" class="w-full sm:w-auto px-8 py-4 rounded-full bg-gradient-to-r from-roseDust to-plum text-ivory text-xs uppercase tracking-[0.2em] font-semibold hover:opacity-95 transition shadow-md text-center">
+                            Explore Signature Cakes
+                        </a>
+                        <a href="#bespoke" class="w-full sm:w-auto px-8 py-4 rounded-full bg-pistachioSoft/80 border border-pistachio text-espresso text-xs uppercase tracking-[0.2em] font-semibold hover:bg-pistachio hover:text-ivory transition text-center">
+                            Commission Custom Cake
+                        </a>
+                    </div>
+
+                    <!-- Classic Trust Pillars -->
+                    <div class="pt-6 border-t border-parchment grid grid-cols-3 gap-4 max-w-lg mx-auto lg:mx-0 text-center lg:text-left">
+                        <div class="p-2.5 rounded-2xl bg-roseSoft/70 border border-roseDust/20">
+                            <p class="font-serif text-2xl font-semibold text-plum">100%</p>
+                            <p class="text-xs uppercase tracking-wider text-cocoa">Cultured Butter</p>
+                        </div>
+                        <div class="p-2.5 rounded-2xl bg-pistachioSoft/80 border border-pistachio/25">
+                            <p class="font-serif text-2xl font-semibold text-pistachio">Same-Day</p>
+                            <p class="text-xs uppercase tracking-wider text-cocoa">Fresh Baking</p>
+                        </div>
+                        <div class="p-2.5 rounded-2xl bg-lavenderSoft/80 border border-lavender/25">
+                            <p class="font-serif text-2xl font-semibold text-lavender">4.9 &starf;</p>
+                            <p class="text-xs uppercase tracking-wider text-cocoa">2,400+ Celebrations</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Framed Showcase Image -->
+                <div class="lg:col-span-6 relative">
+                    <div class="relative mx-auto max-w-lg lg:max-w-none p-3 sm:p-4 bg-ivory rounded-t-[12rem] rounded-b-3xl border border-gold/40 shadow-xl">
+                        <div class="overflow-hidden rounded-t-[11rem] rounded-b-2xl aspect-[4/4.3] bg-parchment relative">
+                            <img 
+                                src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=1000&q=85" 
+                                onerror="this.onerror=null;this.src='https://placehold.co/800x860/EAE0D0/2C1E16?text=Velvet+%26+Crumb+Signature+Gateau';"
+                                alt="Signature Velvet & Crumb Artisan Chocolate & Berry Cake" 
+                                class="w-full h-full object-cover hover:scale-105 transition duration-700"
+                            >
+                            <!-- Floating Classic Badge -->
+                            <div class="absolute bottom-5 left-5 right-5 sm:left-auto sm:right-6 sm:w-64 bg-ivory/95 backdrop-blur-md p-4 rounded-2xl border border-gold/40 shadow-lg">
+                                <p class="text-[10px] uppercase tracking-[0.2em] text-gold font-bold">Pâtissier's Selection</p>
+                                <p class="font-display text-lg text-espresso mt-0.5">Royal Noir Truffle Gateau</p>
+                                <p class="text-xs text-taupe mt-1">70% Belgian couverture, roasted hazelnut praline &amp; gold leaf.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Signature Collection & Filter Section -->
+    <section id="collection" class="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Section Heading -->
+        <div class="text-center max-w-2xl mx-auto space-y-4">
+            <span class="text-xs uppercase tracking-[0.3em] text-gold font-semibold">The Seasonal Menu</span>
+            <h2 class="font-display text-3xl sm:text-5xl text-espresso">Signature Creations</h2>
+            <div class="flex items-center justify-center gap-3 py-1">
+                <span class="h-px w-12 bg-gold/60"></span>
+                <span class="text-gold text-sm">&#10022;</span>
+                <span class="h-px w-12 bg-gold/60"></span>
+            </div>
+            <p class="text-taupe text-sm sm:text-base leading-relaxed">
+                Select any cake below to personalize its weight, sponge base, frosting finish, and complimentary hand-piped celebration inscription.
+            </p>
+        </div>
+
+        <!-- Category Filter Tabs -->
+        <div id="category-tabs" class="mt-10 flex flex-wrap items-center justify-center gap-2.5 sm:gap-3">
+            <button data-category="all" class="filter-btn active px-5 py-2.5 rounded-full text-xs uppercase tracking-widest font-semibold bg-gradient-to-r from-roseDust to-plum text-ivory border border-plum shadow-sm transition">
+                All Creations
+            </button>
+            <button data-category="classic" class="filter-btn px-5 py-2.5 rounded-full text-xs uppercase tracking-widest font-semibold bg-lavenderSoft text-lavender border border-lavender/30 hover:bg-lavender hover:text-ivory transition">
+                Classic &amp; Tiered
+            </button>
+            <button data-category="chocolate" class="filter-btn px-5 py-2.5 rounded-full text-xs uppercase tracking-widest font-semibold bg-cream text-plum border border-gold/40 hover:bg-plum hover:text-ivory transition">
+                Chocolate &amp; Truffle
+            </button>
+            <button data-category="fruit" class="filter-btn px-5 py-2.5 rounded-full text-xs uppercase tracking-widest font-semibold bg-roseSoft text-roseDust border border-roseDust/30 hover:bg-roseDust hover:text-ivory transition">
+                Fruit &amp; Berry
+            </button>
+            <button data-category="pastries" class="filter-btn px-5 py-2.5 rounded-full text-xs uppercase tracking-widest font-semibold bg-pistachioSoft text-pistachio border border-pistachio/35 hover:bg-pistachio hover:text-ivory transition">
+                Pastries &amp; Cupcakes
+            </button>
+        </div>
+
+        <!-- Product Grid -->
+        <div id="cake-grid" class="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- Dynamically populated by JavaScript -->
+        </div>
+    </section>
+
+    <!-- Heritage / Craftsmanship Banner -->
+    <section id="heritage" class="bg-gradient-to-r from-pistachioSoft/65 via-cream to-roseSoft/65 border-y border-parchment py-16 sm:py-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <div class="lg:col-span-5">
+                    <div class="p-3 bg-ivory rounded-3xl border border-gold/40 shadow-md">
+                        <img 
+                            src="https://images.unsplash.com/photo-1556910103-1c02745aae4d?auto=format&fit=crop&w=900&q=80" 
+                            onerror="this.onerror=null;this.src='https://placehold.co/700x750/EAE0D0/2C1E16?text=Artisan+Pastry+Atelier';"
+                            alt="Master Pâtissier decorating a classic layered cake" 
+                            class="w-full h-96 object-cover rounded-2xl"
+                        >
+                    </div>
+                </div>
+                <div class="lg:col-span-7 space-y-6">
+                    <span class="text-xs uppercase tracking-[0.3em] text-gold font-semibold">Our Philosophy</span>
+                    <h2 class="font-display text-3xl sm:text-4xl text-espresso leading-tight">
+                        Slow-Whisked Tradition, Pure Botanicals &amp; Zero Artificial Shortcuts.
+                    </h2>
+                    <p class="text-cocoa leading-relaxed">
+                        At Velvet &amp; Crumb, we believe a celebration cake should taste as unforgettable as it looks. We never use premixes, vegetable shortenings, or synthetic essences. Every sponge is baked using farm-fresh free-range eggs, cultured Normandy-style butter, whole Madagascar vanilla pods, and single-estate Ceylon spices and cocoa.
+                    </p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-2">
+                        <div class="p-5 rounded-2xl bg-ivory border border-roseDust/30 shadow-xs">
+                            <div class="w-10 h-10 rounded-full bg-roseSoft flex items-center justify-center text-roseDust mb-3">
+                                <i data-lucide="award" class="w-5 h-5"></i>
+                            </div>
+                            <h3 class="font-serif text-xl font-semibold text-espresso">Bespoke Inscriptions</h3>
+                            <p class="text-sm text-taupe mt-1">Hand-lettered calligraphy on white, ruby, or dark chocolate plaques included with every cake.</p>
+                        </div>
+                        <div class="p-5 rounded-2xl bg-ivory border border-pistachio/35 shadow-xs">
+                            <div class="w-10 h-10 rounded-full bg-pistachioSoft flex items-center justify-center text-pistachio mb-3">
+                                <i data-lucide="snowflake" class="w-5 h-5"></i>
+                            </div>
+                            <h3 class="font-serif text-xl font-semibold text-espresso">Temperature-Controlled Courier</h3>
+                            <p class="text-sm text-taupe mt-1">Delivered in pastel ribbon-tied keepsake boxes inside chilled vehicles to preserve pristine edges.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bespoke / Custom Cake Commission Section -->
+    <section id="bespoke" class="py-16 sm:py-24 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="bg-gradient-to-br from-cream via-ivory to-lavenderSoft/50 rounded-3xl border border-gold/45 p-6 sm:p-12 shadow-sm">
+            <div class="text-center max-w-2xl mx-auto space-y-3 mb-10">
+                <span class="text-xs uppercase tracking-[0.3em] text-gold font-semibold">Bespoke Atelier</span>
+                <h2 class="font-display text-3xl sm:text-4xl text-espresso">Commission a Custom Tiered Cake</h2>
+                <p class="text-taupe text-sm sm:text-base">
+                    Planning a wedding, milestone anniversary, or private gala? Share your vision with our head pâtissier for a tailored tasting box and design sketch.
+                </p>
+            </div>
+
+            <form id="bespoke-form" class="space-y-6">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                    <div>
+                        <label for="client-name" class="block text-xs uppercase tracking-wider text-cocoa font-semibold mb-2">Your Full Name *</label>
+                        <input type="text" id="client-name" required placeholder="e.g., Amaya Perera" class="w-full px-4 py-3 rounded-xl bg-ivory border border-parchment focus:border-gold focus:outline-none text-espresso text-sm">
+                    </div>
+                    <div>
+                        <label for="client-contact" class="block text-xs uppercase tracking-wider text-cocoa font-semibold mb-2">Phone or Email *</label>
+                        <input type="text" id="client-contact" required placeholder="e.g., +94 77 123 4567" class="w-full px-4 py-3 rounded-xl bg-ivory border border-parchment focus:border-gold focus:outline-none text-espresso text-sm">
+                    </div>
+                    <div>
+                        <label for="event-type" class="block text-xs uppercase tracking-wider text-cocoa font-semibold mb-2">Occasion</label>
+                        <select id="event-type" class="w-full px-4 py-3 rounded-xl bg-ivory border border-parchment focus:border-gold focus:outline-none text-espresso text-sm">
+                            <option value="Wedding Reception">Wedding Reception</option>
+                            <option value="Milestone Birthday">Milestone Birthday</option>
+                            <option value="Anniversary Dinner">Anniversary Dinner</option>
+                            <option value="Bridal / Baby Shower">Bridal / Baby Shower</option>
+                            <option value="Corporate Gala">Corporate Gala</option>
+                        </select>
+                    </div>
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label for="event-date" class="block text-xs uppercase tracking-wider text-cocoa font-semibold mb-2">Event Date *</label>
+                            <input type="date" id="event-date" required class="w-full px-3.5 py-3 rounded-xl bg-ivory border border-parchment focus:border-gold focus:outline-none text-espresso text-sm">
+                        </div>
+                        <div>
+                            <label for="guest-count" class="block text-xs uppercase tracking-wider text-cocoa font-semibold mb-2">Est. Guests</label>
+                            <input type="number" id="guest-count" min="10" max="1000" value="60" class="w-full px-3.5 py-3 rounded-xl bg-ivory border border-parchment focus:border-gold focus:outline-none text-espresso text-sm">
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <label for="flavor-notes" class="block text-xs uppercase tracking-wider text-cocoa font-semibold mb-2">Preferred Flavors, Tiers &amp; Aesthetic Notes</label>
+                    <textarea id="flavor-notes" rows="3" placeholder="Tell us about your preferred sponge flavors (e.g., Pistachio Rosewater, Belgian Truffle), floral styling, or color palette..." class="w-full px-4 py-3 rounded-xl bg-ivory border border-parchment focus:border-gold focus:outline-none text-espresso text-sm"></textarea>
+                </div>
+
+                <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-2">
+                    <p class="text-xs text-taupe italic">Our atelier responds within 4 business hours with a personalized proposal.</p>
+                    <button type="submit" class="w-full sm:w-auto px-8 py-3.5 rounded-full bg-gradient-to-r from-lavender to-plum text-ivory text-xs uppercase tracking-[0.2em] font-semibold hover:opacity-95 transition shadow">
+                        Request Consultation
+                    </button>
+                </div>
+            </form>
+
+            <!-- Inline Confirmation Banner (Hidden by default) -->
+            <div id="bespoke-success" class="hidden mt-8 p-6 rounded-2xl bg-ivory border border-gold text-center space-y-2">
+                <div class="w-12 h-12 rounded-full bg-cream text-gold mx-auto flex items-center justify-center">
+                    <i data-lucide="check" class="w-6 h-6"></i>
+                </div>
+                <h3 class="font-display text-2xl text-espresso">Consultation Request Received</h3>
+                <p id="bespoke-success-text" class="text-sm text-cocoa max-w-lg mx-auto"></p>
+                <button id="bespoke-reset" class="mt-2 inline-block text-xs uppercase tracking-widest text-gold font-semibold underline hover:text-espresso">
+                    Submit Another Inquiry
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Classic Testimonials -->
+    <section id="reviews" class="bg-cream border-t border-parchment py-16 sm:py-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-xl mx-auto space-y-3 mb-12">
+                <span class="text-xs uppercase tracking-[0.3em] text-gold font-semibold">Guest Reflections</span>
+                <h2 class="font-display text-3xl sm:text-4xl text-espresso">Words from Our Patrons</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-ivory p-8 rounded-3xl border border-parchment flex flex-col justify-between space-y-6">
+                    <div class="space-y-4">
+                        <div class="text-gold tracking-widest text-sm">&starf;&starf;&starf;&starf;&starf;</div>
+                        <p class="font-serif italic text-xl text-espresso leading-relaxed">
+                            “The Madagascar Vanilla &amp; Fresh Strawberry Chantilly gateau was the centerpiece of my mother’s 60th birthday. Not overly sweet—just pure, velvety perfection.”
+                        </p>
+                    </div>
+                    <div class="border-t border-parchment pt-4">
+                        <p class="font-semibold text-sm text-espresso">Nethmi Jayasuriya</p>
+                        <p class="text-xs text-taupe uppercase tracking-wider">Colombo 07</p>
+                    </div>
+                </div>
+
+                <div class="bg-ivory p-8 rounded-3xl border border-parchment flex flex-col justify-between space-y-6">
+                    <div class="space-y-4">
+                        <div class="text-gold tracking-widest text-sm">&starf;&starf;&starf;&starf;&starf;</div>
+                        <p class="font-serif italic text-xl text-espresso leading-relaxed">
+                            “Velvet &amp; Crumb crafted our three-tier wedding cake with pressed botanicals and Belgian truffle layers. Every single guest asked for a second slice.”
+                        </p>
+                    </div>
+                    <div class="border-t border-parchment pt-4">
+                        <p class="font-semibold text-sm text-espresso">Dinesh &amp; Kavindi Fernando</p>
+                        <p class="text-xs text-taupe uppercase tracking-wider">Kandy</p>
+                    </div>
+                </div>
+
+                <div class="bg-ivory p-8 rounded-3xl border border-parchment flex flex-col justify-between space-y-6">
+                    <div class="space-y-4">
+                        <div class="text-gold tracking-widest text-sm">&starf;&starf;&starf;&starf;&starf;</div>
+                        <p class="font-serif italic text-xl text-espresso leading-relaxed">
+                            “From the gold-embossed keepsake box to the hand-piped calligraphy on the dark chocolate plaque, their attention to classic detail is unmatched.”
+                        </p>
+                    </div>
+                    <div class="border-t border-parchment pt-4">
+                        <p class="font-semibold text-sm text-espresso">Tanya Wickramasinghe</p>
+                        <p class="text-xs text-taupe uppercase tracking-wider">Mount Lavinia</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Elegant Footer -->
+    <footer class="bg-espresso text-cream pt-16 pb-10 border-t border-gold/30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-cocoa">
+                <!-- Brand Col -->
+                <div class="space-y-4">
+                    <h3 class="font-display text-2xl text-ivory">Velvet &amp; Crumb</h3>
+                    <p class="text-sm text-parchment/80 leading-relaxed">
+                        Artisan European pâtisserie &amp; bespoke cake atelier crafting timeless confections for life’s cherished milestones.
+                    </p>
+                    <p class="font-serif italic text-goldLight text-base">Baked fresh every morning.</p>
+                </div>
+
+                <!-- Boutique Hours -->
+                <div class="space-y-3">
+                    <h4 class="text-xs uppercase tracking-[0.25em] text-gold font-semibold">Atelier Hours</h4>
+                    <ul class="text-sm text-parchment/80 space-y-2">
+                        <li>Monday – Friday: 8:30 AM – 8:00 PM</li>
+                        <li>Saturday: 9:00 AM – 9:00 PM</li>
+                        <li>Sunday: 10:00 AM – 6:00 PM</li>
+                    </ul>
+                </div>
+
+                <!-- Location & Contact -->
+                <div class="space-y-3">
+                    <h4 class="text-xs uppercase tracking-[0.25em] text-gold font-semibold">Visit &amp; Concierge</h4>
+                    <ul class="text-sm text-parchment/80 space-y-2">
+                        <li>42 Horton Place, Cinnamon Gardens, Colombo 07</li>
+                        <li>Concierge: +94 11 268 4920</li>
+                        <li>orders@velvetandcrumb.lk</li>
+                    </ul>
+                </div>
+
+                <!-- Quick Links -->
+                <div class="space-y-3">
+                    <h4 class="text-xs uppercase tracking-[0.25em] text-gold font-semibold">Navigation</h4>
+                    <ul class="text-sm text-parchment/80 space-y-2">
+                        <li><a href="#collection" class="hover:text-gold transition">Signature Cake Menu</a></li>
+                        <li><a href="#bespoke" class="hover:text-gold transition">Wedding &amp; Event Tiers</a></li>
+                        <li><a href="#heritage" class="hover:text-gold transition">Ingredients &amp; Allergens</a></li>
+                        <li><a href="#reviews" class="hover:text-gold transition">Client Testimonials</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-parchment/60 gap-4">
+                <p>&copy; 2026 Velvet &amp; Crumb Artisan Pâtisserie. All Rights Reserved.</p>
+                <p class="tracking-widest uppercase">Crafted with Cultured Butter &amp; Passion</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===================================================================== -->
+    <!-- CAKE CUSTOMIZATION MODAL                                              -->
+    <!-- ===================================================================== -->
+    <div id="customizer-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-espresso/60 backdrop-blur-sm">
+        <div class="bg-ivory w-full max-w-3xl rounded-3xl border border-gold/50 shadow-2xl overflow-hidden max-h-[92vh] flex flex-col">
+            <!-- Modal Header -->
+            <div class="flex items-center justify-between px-6 py-4 bg-cream border-b border-parchment">
+                <span class="text-xs uppercase tracking-[0.25em] text-gold font-semibold">Personalize Your Gateau</span>
+                <button id="close-customizer" aria-label="Close Modal" class="p-2 rounded-full hover:bg-parchment text-espresso transition">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- Modal Body -->
+            <div class="overflow-y-auto p-6 sm:p-8 grid grid-cols-1 md:grid-cols-12 gap-8">
+                <!-- Left Image & Summary -->
+                <div class="md:col-span-5 space-y-4">
+                    <div class="aspect-square rounded-2xl overflow-hidden border border-parchment bg-cream">
+                        <img id="modal-cake-img" src="" alt="Selected Cake" class="w-full h-full object-cover">
+                    </div>
+                    <div>
+                        <span id="modal-cake-tag" class="text-[11px] uppercase tracking-widest text-gold font-semibold"></span>
+                        <h3 id="modal-cake-title" class="font-display text-2xl text-espresso mt-0.5"></h3>
+                        <p id="modal-cake-desc" class="text-xs text-taupe leading-relaxed mt-2"></p>
+                    </div>
+                </div>
+
+                <!-- Right Customization Options -->
+                <div class="md:col-span-7 space-y-5">
+                    <!-- Weight / Size Selection -->
+                    <div>
+                        <label class="block text-xs uppercase tracking-wider text-cocoa font-bold mb-2">1. Select Weight &amp; Servings</label>
+                        <div id="size-options" class="grid grid-cols-3 gap-2.5">
+                            <button type="button" data-size="1 kg (8–10 Guests)" data-multiplier="1" class="size-choice active p-3 rounded-xl border border-espresso bg-espresso text-ivory text-left transition">
+                                <span class="block text-xs font-bold">1.0 kg</span>
+                                <span class="block text-[10px] opacity-80">8–10 Guests</span>
+                            </button>
+                            <button type="button" data-size="1.5 kg (14–16 Guests)" data-multiplier="1.45" class="size-choice p-3 rounded-xl border border-parchment bg-cream text-espresso hover:border-gold text-left transition">
+                                <span class="block text-xs font-bold">1.5 kg</span>
+                                <span class="block text-[10px] text-taupe">14–16 Guests</span>
+                            </button>
+                            <button type="button" data-size="2 kg (20–24 Guests)" data-multiplier="1.9" class="size-choice p-3 rounded-xl border border-parchment bg-cream text-espresso hover:border-gold text-left transition">
+                                <span class="block text-xs font-bold">2.0 kg</span>
+                                <span class="block text-[10px] text-taupe">20–24 Guests</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Sponge Base -->
+                    <div>
+                        <label for="sponge-select" class="block text-xs uppercase tracking-wider text-cocoa font-bold mb-2">2. Artisanal Sponge Base</label>
+                        <select id="sponge-select" class="w-full px-4 py-2.5 rounded-xl bg-cream border border-parchment focus:border-gold focus:outline-none text-sm text-espresso">
+                            <option value="Signature Recipe Sponge">Signature Recipe Sponge (Recommended)</option>
+                            <option value="Madagascar Vanilla Bean">Madagascar Vanilla Bean</option>
+                            <option value="70% Belgian Dark Chocolate">70% Belgian Dark Chocolate</option>
+                            <option value="Classic Crimson Red Velvet">Classic Crimson Red Velvet</option>
+                            <option value="Roasted Almond & Honey">Roasted Almond &amp; Honey</option>
+                        </select>
+                    </div>
+
+                    <!-- Frosting Finish -->
+                    <div>
+                        <label for="frosting-select" class="block text-xs uppercase tracking-wider text-cocoa font-bold mb-2">3. Frosting &amp; Color Palette</label>
+                        <select id="frosting-select" class="w-full px-4 py-2.5 rounded-xl bg-cream border border-parchment focus:border-gold focus:outline-none text-sm text-espresso">
+                            <option value="Signature Atelier Finish">Signature Atelier Finish</option>
+                            <option value="Berry Rose Swiss Meringue">Berry Rose Swiss Meringue</option>
+                            <option value="Pistachio & Vanilla Chantilly">Pistachio &amp; Vanilla Chantilly</option>
+                            <option value="Lavender Honey Buttercream">Lavender Honey Buttercream</option>
+                            <option value="Dark Chocolate Ganache Glaze">Dark Chocolate Ganache Glaze</option>
+                        </select>
+                    </div>
+
+                    <!-- Hand-Piped Message -->
+                    <div>
+                        <label for="cake-inscription" class="block text-xs uppercase tracking-wider text-cocoa font-bold mb-1.5">
+                            4. Complimentary Chocolate Plaque Inscription
+                        </label>
+                        <input type="text" id="cake-inscription" maxlength="45" placeholder="e.g., Happy Birthday Eleanor!" class="w-full px-4 py-2.5 rounded-xl bg-cream border border-parchment focus:border-gold focus:outline-none text-sm text-espresso">
+                        <p class="text-[11px] text-taupe mt-1">Hand-piped in white or dark chocolate calligraphy (max 45 characters).</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Modal Footer / Live Price & Add -->
+            <div class="px-6 py-4 bg-cream border-t border-parchment flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div>
+                    <span class="text-xs uppercase tracking-wider text-taupe block">Total Configuration Price</span>
+                    <span id="modal-live-price" class="font-display text-2xl font-semibold text-espresso">Rs. 0</span>
+                </div>
+                <button id="confirm-add-to-cart" class="w-full sm:w-auto px-8 py-3.5 rounded-full bg-espresso text-ivory text-xs uppercase tracking-[0.2em] font-semibold hover:bg-cocoa transition shadow flex items-center justify-center gap-2">
+                    <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+                    <span>Add to Shopping Bag</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- SLIDE-OUT SHOPPING BAG DRAWER                                         -->
+    <!-- ===================================================================== -->
+    <div id="cart-backdrop" class="fixed inset-0 z-50 hidden bg-espresso/50 backdrop-blur-xs transition-opacity"></div>
+    <aside id="cart-drawer" class="fixed top-0 right-0 z-50 h-full w-full max-w-md bg-ivory border-l border-gold/40 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+        <!-- Drawer Header -->
+        <div class="px-6 py-5 bg-cream border-b border-parchment flex items-center justify-between">
+            <div>
+                <h3 class="font-display text-2xl text-espresso">Your Pastry Bag</h3>
+                <p id="cart-subtitle" class="text-xs text-taupe">0 items selected</p>
+            </div>
+            <button id="close-cart" aria-label="Close Shopping Bag" class="p-2 rounded-full hover:bg-parchment text-espresso transition">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+        </div>
+
+        <!-- Cart Items List -->
+        <div id="cart-items-container" class="flex-1 overflow-y-auto p-6 space-y-4">
+            <!-- Populated dynamically -->
+        </div>
+
+        <!-- Cart Summary & Checkout Trigger -->
+        <div id="cart-footer" class="p-6 bg-cream border-t border-parchment space-y-4">
+            <div class="space-y-2 text-sm">
+                <div class="flex justify-between text-cocoa">
+                    <span>Subtotal</span>
+                    <span id="cart-subtotal" class="font-semibold">Rs. 0</span>
+                </div>
+                <div class="flex justify-between text-cocoa">
+                    <span>Chilled Courier Delivery</span>
+                    <span id="cart-delivery" class="font-semibold">Rs. 650</span>
+                </div>
+                <p id="free-delivery-hint" class="text-[11px] text-gold italic"></p>
+                <div class="pt-2 border-t border-parchment flex justify-between items-baseline">
+                    <span class="text-xs uppercase tracking-widest font-bold text-espresso">Estimated Total</span>
+                    <span id="cart-total" class="font-display text-2xl font-semibold text-espresso">Rs. 0</span>
+                </div>
+            </div>
+
+            <button id="open-checkout-btn" disabled class="w-full py-4 rounded-full bg-espresso text-ivory text-xs uppercase tracking-[0.2em] font-semibold hover:bg-cocoa disabled:opacity-40 disabled:cursor-not-allowed transition shadow">
+                Proceed to Order Details
+            </button>
+        </div>
+    </aside>
+
+    <!-- ===================================================================== -->
+    <!-- CHECKOUT & ORDER CONFIRMATION MODAL                                   -->
+    <!-- ===================================================================== -->
+    <div id="checkout-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-espresso/65 backdrop-blur-sm">
+        <div class="bg-ivory w-full max-w-lg rounded-3xl border border-gold/50 shadow-2xl overflow-hidden max-h-[92vh] flex flex-col">
+            <div class="px-6 py-4 bg-cream border-b border-parchment flex items-center justify-between">
+                <span class="text-xs uppercase tracking-[0.25em] text-gold font-semibold">Finalize Your Order</span>
+                <button id="close-checkout" class="p-2 rounded-full hover:bg-parchment text-espresso">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <div id="checkout-form-view" class="p-6 sm:p-8 overflow-y-auto space-y-5">
+                <form id="checkout-form" class="space-y-4">
+                    <div>
+                        <label class="block text-xs uppercase tracking-wider text-cocoa font-bold mb-1.5">Recipient Name *</label>
+                        <input type="text" id="order-name" required placeholder="Full name for delivery" class="w-full px-4 py-2.5 rounded-xl bg-cream border border-parchment focus:border-gold focus:outline-none text-sm">
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs uppercase tracking-wider text-cocoa font-bold mb-1.5">Mobile Number *</label>
+                            <input type="tel" id="order-phone" required placeholder="+94 77 000 0000" class="w-full px-4 py-2.5 rounded-xl bg-cream border border-parchment focus:border-gold focus:outline-none text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs uppercase tracking-wider text-cocoa font-bold mb-1.5">Delivery Date *</label>
+                            <input type="date" id="order-date" required class="w-full px-4 py-2.5 rounded-xl bg-cream border border-parchment focus:border-gold focus:outline-none text-sm">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs uppercase tracking-wider text-cocoa font-bold mb-1.5">Delivery Address *</label>
+                        <textarea id="order-address" rows="2" required placeholder="Street address, apartment/suite, city" class="w-full px-4 py-2.5 rounded-xl bg-cream border border-parchment focus:border-gold focus:outline-none text-sm"></textarea>
+                    </div>
+                    <div>
+                        <label class="block text-xs uppercase tracking-wider text-cocoa font-bold mb-1.5">Payment Method</label>
+                        <select id="order-payment" class="w-full px-4 py-2.5 rounded-xl bg-cream border border-parchment focus:border-gold focus:outline-none text-sm">
+                            <option value="Card on Delivery / Online Link">Secure Card Payment / Link</option>
+                            <option value="Cash on Delivery">Cash on Chilled Delivery</option>
+                            <option value="Bank Transfer">Direct Bank Transfer</option>
+                        </select>
+                    </div>
+
+                    <div class="p-4 rounded-2xl bg-cream border border-parchment flex justify-between items-center">
+                        <span class="text-xs uppercase tracking-wider text-cocoa font-semibold">Amount Payable</span>
+                        <span id="checkout-payable" class="font-display text-xl font-bold text-espresso">Rs. 0</span>
+                    </div>
+
+                    <button type="submit" class="w-full py-4 rounded-full bg-espresso text-ivory text-xs uppercase tracking-[0.2em] font-semibold hover:bg-cocoa transition shadow">
+                        Confirm &amp; Place Bakery Order
+                    </button>
+                </form>
+            </div>
+
+            <!-- Order Receipt View -->
+            <div id="checkout-receipt-view" class="hidden p-8 text-center space-y-5">
+                <div class="w-16 h-16 rounded-full bg-cream border border-gold text-gold mx-auto flex items-center justify-center">
+                    <i data-lucide="sparkles" class="w-8 h-8"></i>
+                </div>
+                <div class="space-y-1">
+                    <p class="text-xs uppercase tracking-[0.25em] text-gold font-semibold">Order Confirmed</p>
+                    <h3 class="font-display text-3xl text-espresso">Thank You, <span id="receipt-name">Patron</span>!</h3>
+                </div>
+                <p class="text-sm text-cocoa leading-relaxed">
+                    Your order <span id="receipt-id" class="font-bold text-espresso">#VC-8421</span> has been sent to our pâtisserie kitchen. We will send an SMS confirmation prior to chilled dispatch on <span id="receipt-date" class="font-semibold"></span>.
+                </p>
+                <div class="p-4 rounded-2xl bg-cream border border-parchment text-xs text-taupe">
+                    Keep your keepsake box refrigerated until 30 minutes before serving for optimal velvet texture.
+                </div>
+                <button id="finish-order-btn" class="px-8 py-3.5 rounded-full bg-espresso text-ivory text-xs uppercase tracking-[0.2em] font-semibold hover:bg-cocoa transition">
+                    Return to Boutique
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Subtle Floating Toast Notification -->
+    <div id="toast-notification" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-4 transition-all duration-300">
+        <div class="bg-espresso text-ivory px-6 py-3 rounded-full shadow-xl border border-gold/40 flex items-center gap-3 text-xs tracking-wider uppercase">
+            <span class="text-gold">&#10022;</span>
+            <span id="toast-message">Added to your pastry bag</span>
+        </div>
+    </div>
+
+    <!-- Application Logic -->
+    <script>
+        // Curated Signature Cake Catalog with Vibrant Pastel & Jewel Accents
+        const CAKES = [
+            {
+                id: 'royal-noir-truffle',
+                name: 'Royal Noir Truffle Gateau',
+                category: 'chocolate',
+                tag: 'Bestseller • Dark Chocolate',
+                badgeClass: 'bg-plum text-goldLight border-gold/50',
+                accentHex: '#5C2751',
+                swatches: [
+                    { name: 'Velvet Plum & Gold', color: '#5C2751', filter: 'contrast(1.05) saturate(1.15)' },
+                    { name: 'Berry Rose Truffle', color: '#D95D7E', filter: 'hue-rotate(-15deg) saturate(1.2)' },
+                    { name: 'Pistachio Praline', color: '#4E9F76', filter: 'hue-rotate(35deg) saturate(1.1)' }
+                ],
+                basePrice: 6800,
+                weightNote: 'From 1.0 kg (8–10 slices)',
+                description: 'Three layers of moist 70% Belgian couverture sponge layered with whipped dark ganache, roasted hazelnut praline crunch, and edible 24k gold leaf.',
+                image: 'https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=800&q=80',
+                fallback: 'https://placehold.co/600x600/5C2751/FFF9F5?text=Royal+Noir+Truffle'
+            },
+            {
+                id: 'madagascar-strawberry-chantilly',
+                name: 'Fraise & Vanilla Bean Chantilly',
+                category: 'fruit',
+                tag: 'Signature • Berry Rose',
+                badgeClass: 'bg-roseSoft text-roseDust border-roseDust/40',
+                accentHex: '#D95D7E',
+                swatches: [
+                    { name: 'Berry Rose Chantilly', color: '#D95D7E', filter: 'saturate(1.25)' },
+                    { name: 'Lavender Berry', color: '#7E57C2', filter: 'hue-rotate(25deg) saturate(1.15)' },
+                    { name: 'Garden Mint & Berry', color: '#4E9F76', filter: 'hue-rotate(50deg) saturate(1.1)' }
+                ],
+                basePrice: 6200,
+                weightNote: 'From 1.0 kg (8–10 slices)',
+                description: 'Airy Madagascar vanilla bean chiffon brushed with elderflower syrup, layered with rose-tinted mascarpone Chantilly cream and fresh strawberries.',
+                image: 'https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&w=800&q=80',
+                fallback: 'https://placehold.co/600x600/FFE3EC/D95D7E?text=Fraise+Chantilly'
+            },
+            {
+                id: 'velvet-crown-tier',
+                name: 'Empress Crimson Velvet',
+                category: 'classic',
+                tag: 'Classic Heritage',
+                badgeClass: 'bg-lavenderSoft text-lavender border-lavender/40',
+                accentHex: '#7E57C2',
+                swatches: [
+                    { name: 'Crimson & Orchid', color: '#7E57C2', filter: 'saturate(1.2)' },
+                    { name: 'Rose Blush Velvet', color: '#D95D7E', filter: 'hue-rotate(-10deg) saturate(1.15)' },
+                    { name: 'Buttercream Gold', color: '#C8963E', filter: 'sepia(0.2) saturate(1.2)' }
+                ],
+                basePrice: 5900,
+                weightNote: 'From 1.0 kg (8–10 slices)',
+                description: 'Our 1998 heirloom cocoa-buttermilk crimson sponge frosted in tangy whipped cream cheese Swiss meringue and finished with delicate white chocolate curls.',
+                image: 'https://images.unsplash.com/photo-1616541823729-00fe0aacd32c?auto=format&fit=crop&w=800&q=80',
+                fallback: 'https://placehold.co/600x600/EFE7FC/7E57C2?text=Empress+Red+Velvet'
+            },
+            {
+                id: 'ivory-botanical-wedding',
+                name: 'Chantilly Ivory Botanical Cake',
+                category: 'classic',
+                tag: 'Celebration & Bridal',
+                badgeClass: 'bg-pistachioSoft text-pistachio border-pistachio/40',
+                accentHex: '#4E9F76',
+                swatches: [
+                    { name: 'Pistachio Botanical', color: '#4E9F76', filter: 'saturate(1.15)' },
+                    { name: 'Lavender Meadow', color: '#7E57C2', filter: 'hue-rotate(30deg) saturate(1.1)' },
+                    { name: 'Rose Quartz Tier', color: '#D95D7E', filter: 'hue-rotate(-20deg) saturate(1.15)' }
+                ],
+                basePrice: 8500,
+                weightNote: 'From 1.0 kg (10–12 slices)',
+                description: 'Almond-infused white velvet sponge with passionfruit curd and white chocolate Swiss buttercream, adorned with organic pressed botanicals.',
+                image: 'https://images.unsplash.com/photo-1535254973040-607b474cb50d?auto=format&fit=crop&w=800&q=80',
+                fallback: 'https://placehold.co/600x600/E2F5EB/4E9F76?text=Ivory+Botanical'
+            },
+            {
+                id: 'opera-espresso-torte',
+                name: 'Grand Opéra Espresso Torte',
+                category: 'chocolate',
+                tag: 'French Classic',
+                badgeClass: 'bg-cream text-gold border-gold/50',
+                accentHex: '#C8963E',
+                swatches: [
+                    { name: 'Caramel Gold Glaze', color: '#C8963E', filter: 'saturate(1.2)' },
+                    { name: 'Espresso Plum', color: '#5C2751', filter: 'contrast(1.08)' },
+                    { name: 'Pistachio Mocha', color: '#4E9F76', filter: 'hue-rotate(25deg)' }
+                ],
+                basePrice: 7100,
+                weightNote: 'From 1.0 kg (8–10 slices)',
+                description: 'Almond Joconde sponge soaked in freshly pulled Ceylon highland espresso, layered with French coffee buttercream and bittersweet chocolate glaze.',
+                image: 'https://images.unsplash.com/photo-1571115177098-24ec42ed204d?auto=format&fit=crop&w=800&q=80',
+                fallback: 'https://placehold.co/600x600/FDF0EB/C8963E?text=Grand+Opera+Torte'
+            },
+            {
+                id: 'pistachio-rose-box',
+                name: 'Artisan Cupcake & Tartlet Coffret',
+                category: 'pastries',
+                tag: 'Box of 12 • Pistachio & Rose',
+                badgeClass: 'bg-pistachioSoft text-pistachio border-pistachio/40',
+                accentHex: '#4E9F76',
+                swatches: [
+                    { name: 'Pistachio & Mint', color: '#4E9F76', filter: 'saturate(1.25)' },
+                    { name: 'Rosewater Blush', color: '#D95D7E', filter: 'hue-rotate(-25deg) saturate(1.2)' },
+                    { name: 'Lavender Honey', color: '#7E57C2', filter: 'hue-rotate(20deg) saturate(1.15)' }
+                ],
+                basePrice: 4800,
+                weightNote: '12 Assorted Pieces',
+                description: 'A luxury keepsake gift box featuring 6 Persian Pistachio & Rosewater cupcakes and 6 Lemon Meringue & Salted Caramel French tartlets.',
+                image: 'https://images.unsplash.com/photo-1519869325930-281384150729?auto=format&fit=crop&w=800&q=80',
+                fallback: 'https://placehold.co/600x600/E2F5EB/4E9F76?text=Pastry+Coffret'
+            }
+        ];
+
+        // State Management
+        let currentCategory = 'all';
+        let cart = [];
+        let activeModalCake = null;
+        let selectedSize = { label: '1 kg (8–10 Guests)', multiplier: 1 };
+
+        // Currency Formatter (Sri Lankan Rupees)
+        const formatLKR = (amount) => {
+            return 'Rs. ' + Math.round(amount).toLocaleString('en-US');
+        };
+
+        // Initialize Lucide Icons & Default Dates
+        document.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
+            renderCakeGrid();
+            updateCartUI();
+
+            // Set minimum date for date inputs to tomorrow
+            const tomorrow = new Date();
+            tomorrow.setDate(tomorrow.getDate() + 1);
+            const minDateStr = tomorrow.toISOString().split('T')[0];
+
+            const eventDateInput = document.getElementById('event-date');
+            const orderDateInput = document.getElementById('order-date');
+            if (eventDateInput) {
+                eventDateInput.min = minDateStr;
+                eventDateInput.value = minDateStr;
+            }
+            if (orderDateInput) {
+                orderDateInput.min = minDateStr;
+                orderDateInput.value = minDateStr;
+            }
+
+            // Category Filter Tabs
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            filterButtons.forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    currentCategory = btn.dataset.category;
+                    filterButtons.forEach((b) => {
+                        b.classList.remove('active', 'bg-gradient-to-r', 'from-roseDust', 'to-plum', 'text-ivory', 'border-plum', 'shadow-sm');
+                    });
+                    btn.classList.add('active', 'bg-gradient-to-r', 'from-roseDust', 'to-plum', 'text-ivory', 'border-plum', 'shadow-sm');
+                    renderCakeGrid();
+                });
+            });
+
+            // Mobile Menu Toggle
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            if (mobileMenuBtn && mobileMenu) {
+                mobileMenuBtn.addEventListener('click', () => {
+                    mobileMenu.classList.toggle('hidden');
+                });
+
+                document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+                    link.addEventListener('click', () => {
+                        mobileMenu.classList.add('hidden');
+                    });
+                });
+            }
+        });
+
+        // Render Product Cards with Interactive Color Swatch Previews
+        function renderCakeGrid() {
+            const grid = document.getElementById('cake-grid');
+            const filtered = currentCategory === 'all'
+                ? CAKES
+                : CAKES.filter(cake => cake.category === currentCategory);
+
+            grid.innerHTML = filtered.map((cake, cIdx) => {
+                const defaultSwatch = cake.swatches[0];
+                return `
+                <article class="group bg-cream rounded-3xl border border-parchment hover:border-gold/70 overflow-hidden flex flex-col justify-between transition-all duration-300 hover:shadow-xl">
+                    <div>
+                        <!-- Image Container -->
+                        <div class="relative aspect-[4/3.4] overflow-hidden bg-parchment cursor-pointer" onclick="openCustomizer('${cake.id}')">
+                            <img 
+                                id="card-img-${cake.id}"
+                                src="${cake.image}" 
+                                style="filter: ${defaultSwatch.filter};"
+                                onerror="this.onerror=null;this.src='${cake.fallback}';"
+                                alt="${cake.name}" 
+                                class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+                            >
+                            <span class="absolute top-4 left-4 px-3.5 py-1 rounded-full bg-ivory/95 backdrop-blur-xs text-[10px] uppercase tracking-widest font-semibold text-espresso border border-gold/30">
+                                ${cake.tag}
+                            </span>
+                        </div>
+
+                        <!-- Card Content -->
+                        <div class="p-6 space-y-2.5">
+                            <div class="flex items-baseline justify-between gap-2">
+                                <h3 onclick="openCustomizer('${cake.id}')" class="font-display text-2xl text-espresso group-hover:text-roseDust transition cursor-pointer">
+                                    ${cake.name}
+                                </h3>
+                            </div>
+                            <p class="text-xs uppercase tracking-wider text-taupe font-semibold">${cake.weightNote}</p>
+                            <p class="text-sm text-cocoa/90 leading-relaxed line-clamp-2">
+                                ${cake.description}
+                            </p>
+
+                            <!-- Interactive Pastel/Jewel Icing Swatches -->
+                            <div class="pt-2 flex items-center justify-between gap-2">
+                                <span id="swatch-label-${cake.id}" class="text-[11px] font-medium text-cocoa truncate">
+                                    Palette: <strong class="text-espresso">${defaultSwatch.name}</strong>
+                                </span>
+                                <div class="flex items-center gap-1.5 shrink-0" role="group" aria-label="Preview icing palette for ${cake.name}">
+                                    ${cake.swatches.map((sw, sIdx) => `
+                                        <button 
+                                            type="button"
+                                            onclick="previewCakeSwatch('${cake.id}', ${sIdx})"
+                                            title="${sw.name}"
+                                            aria-label="Preview ${sw.name}"
+                                            class="w-5 h-5 rounded-full border-2 ${sIdx === 0 ? 'border-espresso scale-110' : 'border-ivory'} shadow-xs transition-transform hover:scale-110"
+                                            style="background-color: ${sw.color};"
+                                        ></button>
+                                    `).join('')}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card Footer Actions -->
+                    <div class="px-6 pb-6 pt-3 border-t border-parchment/70 flex items-center justify-between gap-3">
+                        <div>
+                            <span class="text-[10px] uppercase tracking-widest text-taupe block">Starting at</span>
+                            <span class="font-display text-xl font-semibold text-espresso">${formatLKR(cake.basePrice)}</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <button onclick="quickAddCake('${cake.id}')" title="Quick Add Standard Size" class="p-3 rounded-full bg-ivory border border-parchment hover:border-pistachio hover:text-pistachio text-espresso transition" aria-label="Quick Add ${cake.name}">
+                                <i data-lucide="plus" class="w-4 h-4"></i>
+                            </button>
+                            <button onclick="openCustomizer('${cake.id}')" class="px-5 py-3 rounded-full bg-gradient-to-r from-roseDust to-plum text-ivory text-xs uppercase tracking-widest font-semibold hover:opacity-95 transition">
+                                Customize
+                            </button>
+                        </div>
+                    </div>
+                </article>
+            `;
+            }).join('');
+
+            lucide.createIcons();
+        }
+
+        // Preview Color Palette Swatch on Cake Card
+        window.previewCakeSwatch = function(cakeId, swatchIndex) {
+            const cake = CAKES.find(c => c.id === cakeId);
+            if (!cake || !cake.swatches[swatchIndex]) return;
+            const sw = cake.swatches[swatchIndex];
+            const imgEl = document.getElementById(`card-img-${cakeId}`);
+            const labelEl = document.getElementById(`swatch-label-${cakeId}`);
+            if (imgEl) imgEl.style.filter = sw.filter;
+            if (labelEl) labelEl.innerHTML = `Palette: <strong class="text-espresso">${sw.name}</strong>`;
+        };
+
+        // Open Customization Modal
+        window.openCustomizer = function(cakeId) {
+            const cake = CAKES.find(c => c.id === cakeId);
+            if (!cake) return;
+
+            activeModalCake = cake;
+            selectedSize = { label: '1 kg (8–10 Guests)', multiplier: 1 };
+
+            document.getElementById('modal-cake-img').src = cake.image;
+            document.getElementById('modal-cake-img').onerror = function() { this.src = cake.fallback; };
+            document.getElementById('modal-cake-tag').textContent = cake.tag;
+            document.getElementById('modal-cake-title').textContent = cake.name;
+            document.getElementById('modal-cake-desc').textContent = cake.description;
+            document.getElementById('cake-inscription').value = '';
+            document.getElementById('sponge-select').selectedIndex = 0;
+            document.getElementById('frosting-select').selectedIndex = 0;
+
+            // Reset size buttons
+            document.querySelectorAll('.size-choice').forEach((btn, idx) => {
+                if (idx === 0) {
+                    btn.classList.add('border-espresso', 'bg-espresso', 'text-ivory');
+                    btn.classList.remove('border-parchment', 'bg-cream', 'text-espresso');
+                } else {
+                    btn.classList.remove('border-espresso', 'bg-espresso', 'text-ivory');
+                    btn.classList.add('border-parchment', 'bg-cream', 'text-espresso');
+                }
+            });
+
+            updateModalPrice();
+            const modal = document.getElementById('customizer-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        };
+
+        function closeCustomizer() {
+            const modal = document.getElementById('customizer-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        document.getElementById('close-customizer').addEventListener('click', closeCustomizer);
+        document.getElementById('customizer-modal').addEventListener('click', (e) => {
+            if (e.target.id === 'customizer-modal') closeCustomizer();
+        });
+
+        // Size Selection inside Modal
+        document.querySelectorAll('.size-choice').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.size-choice').forEach(b => {
+                    b.classList.remove('border-espresso', 'bg-espresso', 'text-ivory');
+                    b.classList.add('border-parchment', 'bg-cream', 'text-espresso');
+                });
+                btn.classList.remove('border-parchment', 'bg-cream', 'text-espresso');
+                btn.classList.add('border-espresso', 'bg-espresso', 'text-ivory');
+
+                selectedSize = {
+                    label: btn.dataset.size,
+                    multiplier: parseFloat(btn.dataset.multiplier)
+                };
+                updateModalPrice();
+            });
+        });
+
+        function updateModalPrice() {
+            if (!activeModalCake) return;
+            const total = activeModalCake.basePrice * selectedSize.multiplier;
+            document.getElementById('modal-live-price').textContent = formatLKR(total);
+        }
+
+        // Confirm Add from Modal
+        document.getElementById('confirm-add-to-cart').addEventListener('click', () => {
+            if (!activeModalCake) return;
+            const sponge = document.getElementById('sponge-select').value;
+            const frosting = document.getElementById('frosting-select').value;
+            const message = document.getElementById('cake-inscription').value.trim();
+            const unitPrice = Math.round(activeModalCake.basePrice * selectedSize.multiplier);
+
+            addToCart({
+                key: `${activeModalCake.id}-${selectedSize.label}-${sponge}-${frosting}-${message}`,
+                id: activeModalCake.id,
+                name: activeModalCake.name,
+                image: activeModalCake.image,
+                fallback: activeModalCake.fallback,
+                size: selectedSize.label,
+                sponge,
+                frosting,
+                message,
+                unitPrice,
+                quantity: 1
+            });
+
+            closeCustomizer();
+            showToast(`${activeModalCake.name} added to your bag`);
+        });
+
+        // Quick Add Standard Configuration
+        window.quickAddCake = function(cakeId) {
+            const cake = CAKES.find(c => c.id === cakeId);
+            if (!cake) return;
+
+            addToCart({
+                key: `${cake.id}-standard`,
+                id: cake.id,
+                name: cake.name,
+                image: cake.image,
+                fallback: cake.fallback,
+                size: cake.category === 'pastries' ? 'Box of 12' : '1 kg (8–10 Guests)',
+                sponge: 'Signature Recipe Sponge',
+                frosting: 'Signature Atelier Finish',
+                message: '',
+                unitPrice: cake.basePrice,
+                quantity: 1
+            });
+
+            showToast(`${cake.name} added to your bag`);
+        };
+
+        // Cart Operations
+        function addToCart(item) {
+            const existingIndex = cart.findIndex(i => i.key === item.key);
+            if (existingIndex > -1) {
+                cart[existingIndex].quantity += 1;
+            } else {
+                cart.push(item);
+            }
+            updateCartUI();
+        }
+
+        window.updateItemQty = function(index, delta) {
+            if (!cart[index]) return;
+            cart[index].quantity += delta;
+            if (cart[index].quantity <= 0) {
+                cart.splice(index, 1);
+            }
+            updateCartUI();
+        };
+
+        window.removeCartItem = function(index) {
+            cart.splice(index, 1);
+            updateCartUI();
+        };
+
+        function updateCartUI() {
+            const badge = document.getElementById('cart-badge');
+            const subtitle = document.getElementById('cart-subtitle');
+            const container = document.getElementById('cart-items-container');
+            const subtotalEl = document.getElementById('cart-subtotal');
+            const deliveryEl = document.getElementById('cart-delivery');
+            const hintEl = document.getElementById('free-delivery-hint');
+            const totalEl = document.getElementById('cart-total');
+            const checkoutBtn = document.getElementById('open-checkout-btn');
+
+            const totalQty = cart.reduce((sum, item) => sum + item.quantity, 0);
+            badge.textContent = totalQty;
+            subtitle.textContent = `${totalQty} ${totalQty === 1 ? 'creation' : 'creations'} selected`;
+
+            if (cart.length === 0) {
+                container.innerHTML = `
+                    <div class="h-full flex flex-col items-center justify-center text-center py-12 space-y-4">
+                        <div class="w-16 h-16 rounded-full bg-cream border border-parchment flex items-center justify-center text-taupe">
+                            <i data-lucide="shopping-bag" class="w-7 h-7"></i>
+                        </div>
+                        <div class="space-y-1">
+                            <p class="font-display text-xl text-espresso">Your Pastry Bag is Empty</p>
+                            <p class="text-xs text-taupe max-w-xs">Explore our signature gateaux and artisan pastries to begin your order.</p>
+                        </div>
+                    </div>
+                `;
+                subtotalEl.textContent = 'Rs. 0';
+                deliveryEl.textContent = 'Rs. 0';
+                hintEl.textContent = '';
+                totalEl.textContent = 'Rs. 0';
+                checkoutBtn.disabled = true;
+                lucide.createIcons();
+                return;
+            }
+
+            checkoutBtn.disabled = false;
+
+            container.innerHTML = cart.map((item, idx) => `
+                <div class="p-4 rounded-2xl bg-cream border border-parchment flex gap-4">
+                    <img src="${item.image}" onerror="this.src='${item.fallback}'" alt="${item.name}" class="w-20 h-20 rounded-xl object-cover shrink-0 border border-parchment">
+                    <div class="flex-1 min-w-0">
+                        <div class="flex items-start justify-between gap-2">
+                            <h4 class="font-display text-lg text-espresso leading-snug truncate">${item.name}</h4>
+                            <button onclick="removeCartItem(${idx})" class="text-taupe hover:text-roseDust transition" aria-label="Remove item">
+                                <i data-lucide="trash-2" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                        <p class="text-[11px] text-taupe mt-0.5">${item.size} &bull; ${item.sponge}</p>
+                        ${item.message ? `<p class="text-[11px] italic text-gold mt-1">Inscription: "${item.message}"</p>` : ''}
+                        <div class="mt-3 flex items-center justify-between">
+                            <div class="inline-flex items-center rounded-full bg-ivory border border-parchment">
+                                <button onclick="updateItemQty(${idx}, -1)" class="px-2.5 py-1 text-xs text-espresso hover:text-gold font-bold">&minus;</button>
+                                <span class="px-2 text-xs font-semibold text-espresso">${item.quantity}</span>
+                                <button onclick="updateItemQty(${idx}, 1)" class="px-2.5 py-1 text-xs text-espresso hover:text-gold font-bold">+</button>
+                            </div>
+                            <span class="font-semibold text-sm text-espresso">${formatLKR(item.unitPrice * item.quantity)}</span>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+
+            const subtotal = cart.reduce((sum, item) => sum + (item.unitPrice * item.quantity), 0);
+            const deliveryFee = subtotal >= 12000 ? 0 : 650;
+            const grandTotal = subtotal + deliveryFee;
+
+            subtotalEl.textContent = formatLKR(subtotal);
+            deliveryEl.textContent = deliveryFee === 0 ? 'Complimentary' : formatLKR(deliveryFee);
+
+            if (deliveryFee > 0) {
+                hintEl.textContent = `Add ${formatLKR(12000 - subtotal)} more for complimentary chilled delivery.`;
+            } else {
+                hintEl.textContent = 'Complimentary chilled courier delivery unlocked.';
+            }
+
+            totalEl.textContent = formatLKR(grandTotal);
+            document.getElementById('checkout-payable').textContent = formatLKR(grandTotal);
+            lucide.createIcons();
+        }
+
+        // Slide-Out Cart Drawer Controls
+        const cartDrawer = document.getElementById('cart-drawer');
+        const cartBackdrop = document.getElementById('cart-backdrop');
+
+        function openCartDrawer() {
+            cartBackdrop.classList.remove('hidden');
+            cartDrawer.classList.remove('translate-x-full');
+        }
+
+        function closeCartDrawer() {
+            cartBackdrop.classList.add('hidden');
+            cartDrawer.classList.add('translate-x-full');
+        }
+
+        document.getElementById('cart-trigger').addEventListener('click', openCartDrawer);
+        document.getElementById('close-cart').addEventListener('click', closeCartDrawer);
+        cartBackdrop.addEventListener('click', closeCartDrawer);
+
+        // Checkout Modal Flow
+        const checkoutModal = document.getElementById('checkout-modal');
+        document.getElementById('open-checkout-btn').addEventListener('click', () => {
+            closeCartDrawer();
+            document.getElementById('checkout-form-view').classList.remove('hidden');
+            document.getElementById('checkout-receipt-view').classList.add('hidden');
+            checkoutModal.classList.remove('hidden');
+            checkoutModal.classList.add('flex');
+        });
+
+        document.getElementById('close-checkout').addEventListener('click', () => {
+            checkoutModal.classList.add('hidden');
+            checkoutModal.classList.remove('flex');
+        });
+
+        document.getElementById('checkout-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const customerName = document.getElementById('order-name').value.trim();
+            const deliveryDate = document.getElementById('order-date').value;
+            const randomOrderNum = '#VC-' + Math.floor(1000 + Math.random() * 9000);
+
+            document.getElementById('receipt-name').textContent = customerName || 'Valued Guest';
+            document.getElementById('receipt-id').textContent = randomOrderNum;
+            document.getElementById('receipt-date').textContent = deliveryDate;
+
+            document.getElementById('checkout-form-view').classList.add('hidden');
+            document.getElementById('checkout-receipt-view').classList.remove('hidden');
+
+            // Clear cart after successful order
+            cart = [];
+            updateCartUI();
+            e.target.reset();
+        });
+
+        document.getElementById('finish-order-btn').addEventListener('click', () => {
+            checkoutModal.classList.add('hidden');
+            checkoutModal.classList.remove('flex');
+        });
+
+        // Bespoke Custom Cake Form Submission
+        const bespokeForm = document.getElementById('bespoke-form');
+        const bespokeSuccess = document.getElementById('bespoke-success');
+
+        bespokeForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('client-name').value.trim();
+            const occasion = document.getElementById('event-type').value;
+            const date = document.getElementById('event-date').value;
+
+            document.getElementById('bespoke-success-text').textContent =
+                `Thank you, ${name}. Our head pâtissier has received your ${occasion} inquiry for ${date} and will reach out shortly with flavor pairings and design sketches.`;
+
+            bespokeForm.classList.add('hidden');
+            bespokeSuccess.classList.remove('hidden');
+            lucide.createIcons();
+        });
+
+        document.getElementById('bespoke-reset').addEventListener('click', () => {
+            bespokeForm.reset();
+            bespokeSuccess.classList.add('hidden');
+            bespokeForm.classList.remove('hidden');
+        });
+
+        // Non-intrusive Toast Helper
+        let toastTimeout;
+        function showToast(msg) {
+            const toast = document.getElementById('toast-notification');
+            document.getElementById('toast-message').textContent = msg;
+            toast.classList.remove('opacity-0', 'translate-y-4');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-4');
+            }, 2800);
+        }
+    </script>
+</body>
+</html>
